@@ -31,7 +31,8 @@ In code, use the SDKs: `pip install tradytics` (`Client("YOUR_API_KEY")`) or `np
 - More pages: resend the same params plus `cursor=<next_cursor>`, or call `next_url` with the key, until it is `null`. A filtered page can hold fewer rows than `limit` and still have more.
 - Time: nothing is live or latest. `date=YYYY-MM-DD` is one New York session as it closed, `from`/`to` a range, `at` a past moment, `since=<id>` only newer prints, oldest first. Never `date` with `from`/`to`.
 - `_usd` is dollars. `_pct` is percent (`1.23` is 1.23%); every other fraction is a decimal (`iv: 0.42` is 42%). Times are UTC with `Z`, dates are New York days, `null` is unknown (never zero).
-- Options: `contract` is the OCC symbol (`NVDA261218C00150000`), `type` is `call` or `put`, a print's `side` is `bought`, `sold` or `mid`.
+- Options: `contract` is the OCC symbol (`NVDA261218C00150000`), `type` is `call` or `put`, a print's `side` is `bought`, `sold`, `mid` or `null`.
+- History: options flow and dark pool prints start on 2022-01-03. Reconstructed options flow through 2025-03-28 has no open interest or opening flag. Dark pool ranks look back 12 months from the print’s session.
 
 ## Errors
 

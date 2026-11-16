@@ -1,12 +1,12 @@
 # Options flow
 
-Every options print of $25K+ as it happens and back to 2025-03-31, with side, sweep or block, opening and outcome, and the flow summed by time, name, strike and contract.
+Every options print of $25K+ as it happens and back to 2022-01-03, with sweep and block classifications and summaries by time, name, strike and contract. Reconstructed sessions through 2025-03-28 have no open interest or opening flag. Bid, ask and inferred side are available from 2022-03-07 where quotes are available.
 
 ## Options flow
 
 `GET /options/flow` (scope `options`, cursor-paged)
 
-Prints newest first: the live session by default, one session with `date`, or a range since 2025-03-31. Pass `since` to poll the live session, oldest first. Cancelled trades are left out.
+Prints newest first: the live session by default, one session with `date`, or a range since 2022-01-03. Pass `since` to poll the live session, oldest first. Cancelled trades are left out. Missing historical quote and open interest fields are null.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -40,14 +40,14 @@ Prints newest first: the live session by default, one session with `date`, or a 
 | `size` | integer | Contracts. |
 | `price` | number | Fill price (a sweep's or split's size-weighted average). |
 | `premium_usd` | integer | Premium paid. |
-| `bid, ask` | number | The NBBO in force just before the print; `ask` null without an offer. |
-| `side` | string | `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
-| `aggression` | integer | `-3` below the bid, `-2` at the bid, `-1` near it, `0` mid, `1` near the ask, `2` at it, `3` above. |
+| `bid, ask` | number | The NBBO in force just before the print; null when the bid or offer is unavailable. |
+| `side` | string | `bought` (`aggression` above 0), `sold` (below 0) or `mid`; null without a quote. |
+| `aggression` | integer | `-3` below the bid, `-2` at the bid, `-1` near it, `0` mid, `1` near the ask, `2` at it, `3` above; null without a quote. |
 | `side_checked` | boolean | `true` once `bid`, `ask`, `side` and `aggression` are checked against the NBBO at the print's exact time, about a minute after it prints; final from then on. |
 | `kind` | string | `sweep` (across exchanges), `block` (a cross or 5,000+ contracts), `split` or `single`. |
 | `condition` | string | `spread`, `complex`, `floor`, `auction`, `iso` or null. |
-| `opening` | boolean | Size above the open interest: new positions. |
-| `open_interest` | integer | Open interest before the session. |
+| `opening` | boolean | Size above the open interest: new positions. Null without open interest. |
+| `open_interest` | integer | Open interest before the session. Null for the reconstructed archive. |
 | `volume` | integer | The contract's volume in the session so far. |
 | `iv` | number | Implied volatility; null for VIX options and where the price allows none. |
 | `delta` | number | Delta (puts negative). |
@@ -79,14 +79,14 @@ One print with the session's flow up to it, and what the contract did after: its
 | `size` | integer | Contracts. |
 | `price` | number | Fill price (a sweep's or split's size-weighted average). |
 | `premium_usd` | integer | Premium paid. |
-| `bid, ask` | number | The NBBO in force just before the print; `ask` null without an offer. |
-| `side` | string | `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
-| `aggression` | integer | `-3` below the bid, `-2` at the bid, `-1` near it, `0` mid, `1` near the ask, `2` at it, `3` above. |
+| `bid, ask` | number | The NBBO in force just before the print; null when the bid or offer is unavailable. |
+| `side` | string | `bought` (`aggression` above 0), `sold` (below 0) or `mid`; null without a quote. |
+| `aggression` | integer | `-3` below the bid, `-2` at the bid, `-1` near it, `0` mid, `1` near the ask, `2` at it, `3` above; null without a quote. |
 | `side_checked` | boolean | `true` once `bid`, `ask`, `side` and `aggression` are checked against the NBBO at the print's exact time, about a minute after it prints; final from then on. |
 | `kind` | string | `sweep` (across exchanges), `block` (a cross or 5,000+ contracts), `split` or `single`. |
 | `condition` | string | `spread`, `complex`, `floor`, `auction`, `iso` or null. |
-| `opening` | boolean | Size above the open interest: new positions. |
-| `open_interest` | integer | Open interest before the session. |
+| `opening` | boolean | Size above the open interest: new positions. Null without open interest. |
+| `open_interest` | integer | Open interest before the session. Null for the reconstructed archive. |
 | `volume` | integer | The contract's volume in the session so far. |
 | `iv` | number | Implied volatility; null for VIX options and where the price allows none. |
 | `delta` | number | Delta (puts negative). |
@@ -186,7 +186,7 @@ Request: `GET https://tradytics.com/api/public/v1/options/flow/strikes?symbol=NV
 
 `GET /options/unusual` (scope `options`, cursor-paged)
 
-Contracts whose session volume ran past their open interest, with volume against their 20-session average, for the latest session or `date`. Largest premium first.
+Contracts whose session volume ran past their open interest, with volume against their 20-session average, for the latest session or `date`. Largest premium first. Requires open interest, so reconstructed sessions through 2025-03-28 return no matches.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -207,7 +207,7 @@ Contracts whose session volume ran past their open interest, with volume against
 | `expiry` | string | Expiration, `YYYY-MM-DD`. |
 | `dte` | integer | Calendar days to expiry from the session. |
 | `volume` | integer | Contracts traded in the session (so far, live). |
-| `open_interest` | integer | Open interest before the session. |
+| `open_interest` | integer | Open interest before the session. Null for the reconstructed archive. |
 | `volume_to_open_interest` | number | Volume over open interest. |
 | `average_volume` | number | Daily volume over the 20 sessions before. |
 | `volume_to_average` | number | Volume over `average_volume`. |

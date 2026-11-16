@@ -143,8 +143,8 @@ Each endpoint lists the ones it takes. `date` together with `from` or `to` answe
 
 | Data | From |
 | --- | --- |
-| Options flow | 2025-03-31 |
-| Dark pool prints | 2025-06-09 |
+| Options flow | 2022-01-03 |
+| Dark pool prints | 2022-01-03 |
 | Daily bars | 2004 |
 | Minute bars | Two years |
 | Dealer positioning, daily | About 18 months |

@@ -1,12 +1,12 @@
 # Dark pool
 
-Block prints of 25,000+ shares and $250K+ on and off exchange, live and since 2025-06-09, each ranked against the stock's own year, with price levels and daily totals.
+Block prints of 25,000+ shares and $250K+ on and off exchange, live and since 2022-01-03, with rolling 12-month ranks and price levels and daily totals.
 
 ## Dark pool prints
 
 `GET /darkpool/prints` (scope `darkpool`, cursor-paged)
 
-Prints newest first (or largest): the live session by default (07:00 to 18:00 New York), one session with `date`, or a range since 2025-06-09. The morning after, each session is final: 04:00 to 20:00, the auctions and ranks, the same ids. Pass `since` to poll the live session as prints arrive.
+Prints newest first (or largest): the live session by default (07:00 to 18:00 New York), one session with `date`, or a range since 2022-01-03. The morning after, each session is final: 04:00 to 20:00, with auction prints and the same ids. Ranks use the rolling 12 months ending on that session and may be null while older sessions are ranked. Pass `since` to poll the live session as prints arrive.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Prints newest first (or largest): the live session by default (07:00 to 18:00 Ne
 | `venue` | string | `dark_pool` or the exchange: `nyse`, `nasdaq`, `nyse_arca`, `cboe_bzx` … |
 | `conditions` | array | Sale conditions: `form_t`, `average_price`, `prior_reference_price`, `contingent`, `qualified_contingent`, `derivatively_priced`, `cross`, `closing`, `intermarket_sweep`, `seller`, `sold_out_of_sequence`, `stock_option`. |
 | `kind` | string | `trade`, `close` or `open`. |
-| `rank` | integer | Its place by notional among the stock's prints of its kind over the 12 months to its session (1 is the largest); null until the morning after. |
+| `rank` | integer | Its place by notional among the stock's prints of its kind in the rolling 12 months ending on that session (1 is the largest). Null for live prints and historical sessions awaiting a rank. |
 
 Request: `GET https://tradytics.com/api/public/v1/darkpool/prints?symbol=AAPL&from=2026-10-28&to=2026-11-04&limit=3&apiKey=YOUR_API_KEY`
 
@@ -66,7 +66,7 @@ Request: `GET https://tradytics.com/api/public/v1/darkpool/levels?symbol=AAPL&wi
 
 `GET /darkpool/daily` (scope `darkpool`, cursor-paged)
 
-Session totals newest first: one stock's sessions (default the last year, zeros on a session it traded without blocks), or without `symbol` one session's names by dark pool notional. Each session ranked against the stock's own year.
+Session totals newest first: one stock's sessions (default the last year, zeros on a session it traded without blocks), or without `symbol` one session's names by dark pool notional. Daily ranks use the rolling 12 months ending on each session.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
