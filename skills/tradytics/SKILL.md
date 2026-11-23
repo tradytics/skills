@@ -11,7 +11,7 @@ If the Tradytics connector's tools are available (`get_options_flow`, `get_deale
 
 ## Key
 
-- Every call takes the user's Tradytics API key as the `apiKey` query parameter. Ask the user for it; they copy it from https://tradytics.com/developer/keys. Calls answer on Tradytics Pro.
+- Every call takes the user's Tradytics API key as the `apiKey` query parameter. Ask the user for it; they copy it from https://tradytics.com/developer/keys. Every dataset is available on every plan. Free gets 5 calls a minute and 50 a day; Plus gets 10 a minute and 1,000 a day; Pro gets 300 a minute and 50,000 a day. All keys and MCP connections share the account allowance.
 - Never print the key, log it or write it into a file. In code you write for the user, load it from their own config.
 
 Request: `GET https://tradytics.com/api/public/v1/options/flow?symbol=NVDA&min_premium=1000000&limit=5&apiKey=YOUR_API_KEY`
@@ -41,7 +41,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | Code | Do |
 | --- | --- |
 | `missing_key`, `invalid_key` (401) | Ask the user for a valid key |
-| `pro_required` (403) | Tell the user the API needs Tradytics Pro |
+| `account_disabled` (403) | Tell the user the account cannot use the API |
 | `missing_scope` (403) | Ask the user to add the scope on the keys page |
 | `invalid_parameter`, `symbol_required`, `conflicting_parameters` (400) | Fix the call |
 | `rate_limited` (429), `warming_up`, `unavailable` (503) | Wait `Retry-After` seconds, then retry |
@@ -73,7 +73,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 
 ## Endpoints
 
-79 endpoints. Each reference file has its endpoints' params, fields and a sample call.
+82 endpoints. Each reference file has its endpoints' params, fields and a sample call.
 
 | Call | What | Reference |
 | --- | --- | --- |
@@ -96,6 +96,9 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /darkpool/prints` | Dark pool prints | [darkpool](references/darkpool.md) |
 | `GET /darkpool/levels` | Dark pool levels | [darkpool](references/darkpool.md) |
 | `GET /darkpool/daily` | Dark pool by day | [darkpool](references/darkpool.md) |
+| `GET /perps/markets` | Markets | [perps](references/perps.md) |
+| `GET /perps/markets/{symbol}` | Market | [perps](references/perps.md) |
+| `GET /perps/prints` | Prints | [perps](references/perps.md) |
 | `GET /stocks/quotes` | Quotes | [stocks](references/stocks.md) |
 | `GET /stocks/bars` | Bars | [stocks](references/stocks.md) |
 | `GET /stocks/snapshot` | Market snapshot | [stocks](references/stocks.md) |

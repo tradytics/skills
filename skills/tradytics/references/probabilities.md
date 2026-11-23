@@ -1,17 +1,19 @@
 # Probabilities
 
-Every live finance question on Kalshi and Polymarket, each outcome's chance through time, the S&P 500 outlook and the settled archive since 2021.
+Every live finance question on [Kalshi and Polymarket](https://tradytics.com/learn/tradytics-probabilities), each outcome's chance through time, the S&P 500 outlook and the settled archive since 2021.
 
 ## List questions
 
 `GET /probabilities` (scope `probabilities`, cursor-paged)
 
-Every live question with a tight book and trades in the last day, with its leading outcomes.
+Every [live question](https://tradytics.com/learn/prediction-market-data-api) with a tight book and trades in the last day, with its leading outcomes.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
 | `group` | query | string | `close`, `range`, `hit` or `earnings`. |
 | `symbol` | query | string | One underlying, e.g. `SPX`, `NDX`, `NVDA`. |
+| `limit` | query | integer | Rows per page, up to 1000. Omit to return all rows. |
+| `cursor` | query | string | `next_cursor` from the previous page. Start again if the live question list changes. |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -30,7 +32,7 @@ Request: `GET https://tradytics.com/api/public/v1/probabilities?apiKey=YOUR_API_
 
 `GET /probabilities/{id}` (scope `probabilities`)
 
-One open question with every outcome, and for an earnings question the stock's past reports and moves.
+One open question with every outcome, and for an [earnings question](https://tradytics.com/learn/tradytics-probabilities) the stock's past reports and moves.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -54,7 +56,7 @@ Request: `GET https://tradytics.com/api/public/v1/probabilities/nvda-close-2026-
 
 `GET /probabilities/{id}/history` (scope `probabilities`)
 
-One outcome's chance through time, live or settled: the last trade in each hour or day.
+One outcome's [chance through time](https://tradytics.com/learn/prediction-market-data-api), live or settled: the last trade in each hour or day.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -77,7 +79,7 @@ Request: `GET https://tradytics.com/api/public/v1/probabilities/KXINXU-26NOV04H1
 
 `GET /probabilities/outlook` (scope `probabilities`)
 
-Where Kalshi and Polymarket put the S&P 500 at each date they price, from the next close to year end, and the last 30 sessions' 10 AM calls on the S&P 500 and Nasdaq-100 against the close.
+[Where Kalshi and Polymarket put the S&P 500](https://tradytics.com/learn/what-do-prediction-markets-say-about-the-sp-500) at each date they price, from the next close to year end, and the last 30 sessions' 10 AM calls on the S&P 500 and Nasdaq-100 against the close.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -91,7 +93,7 @@ Request: `GET https://tradytics.com/api/public/v1/probabilities/outlook?apiKey=Y
 
 `GET /probabilities/settled` (scope `probabilities`, cursor-paged)
 
-Every finance market Kalshi has settled since June 2021, and Polymarket's, the latest to close first. Default the last 30 days unless `series` is set.
+Every [finance market Kalshi has settled](https://tradytics.com/learn/kalshi-data-api) since June 2021, and Polymarket's, the latest to close first. Default the last 30 days unless `series` is set.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

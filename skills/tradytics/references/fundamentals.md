@@ -1,12 +1,12 @@
 # Fundamentals
 
-Every US filer's income statements, balance sheets and cash flow since 2009, built from its own filings the day they are filed, ratios at the price now or any close, and what analysts expect, report by report.
+Every US filer's [income statements, balance sheets and cash flow](https://tradytics.com/learn/stock-market-data-api) since 2009, built from its own filings the day they are filed, ratios at the price now or any close, and what analysts expect, report by report.
 
 ## Company profile
 
 `GET /fundamentals/profile` (scope `research`)
 
-The company, its size and its valuation at the price now.
+The company, its size and its [valuation](https://tradytics.com/learn/tradytics-research-pages) at the price now.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/profile?symbol=AA
 
 `GET /fundamentals/income-statement` (scope `research`, cursor-paged)
 
-Quarterly, annual or trailing-twelve-month income statements from the 10-Qs and 10-Ks, newest first, at the latest filed figures; a renamed ticker keeps its history (`META` includes its years as `FB`). Q4 is the year less nine months. A line the filing doesn't show, or shows as zero, is `null`.
+Quarterly, annual or trailing-twelve-month [income statements](https://tradytics.com/learn/stock-market-data-api) from the 10-Qs and 10-Ks, newest first, at the latest filed figures; a renamed ticker keeps its history (`META` includes its years as `FB`). Q4 is the year less nine months. A line the filing doesn't show, or shows as zero, is `null`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/income-statement?
 
 `GET /fundamentals/balance-sheet` (scope `research`, cursor-paged)
 
-Quarterly or annual balance sheets from the 10-Qs and 10-Ks, newest first, at the latest filed figures. A line the filing doesn't show, or shows as zero, is `null`.
+Quarterly or annual [balance sheets](https://tradytics.com/learn/stock-market-data-api) from the 10-Qs and 10-Ks, newest first, at the latest filed figures. A line the filing doesn't show, or shows as zero, is `null`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -167,7 +167,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/balance-sheet?sym
 
 `GET /fundamentals/cash-flow` (scope `research`, cursor-paged)
 
-Quarterly, annual or trailing-twelve-month cash flow statements, newest first: a quarter is the filing's year to date less the quarter before's. A line the filing doesn't show, or shows as zero, is `null`.
+Quarterly, annual or trailing-twelve-month [cash flow statements](https://tradytics.com/learn/stock-market-data-api), newest first: a quarter is the filing's year to date less the quarter before's. A line the filing doesn't show, or shows as zero, is `null`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -222,7 +222,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/cash-flow?symbol=
 
 `GET /fundamentals/ratios` (scope `research`, cursor-paged)
 
-Valuation, margin, return and balance sheet ratios on the trailing twelve months: at the price now, or at each close since 2009 with `from` and `to`, on the statements on file that day.
+[Valuation, margin, return and balance sheet ratios](https://tradytics.com/learn/tradytics-research-pages) on the trailing twelve months: at the price now, or at each close since 2009 with `from` and `to`, on the statements on file that day.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -255,7 +255,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/ratios?symbol=AAP
 
 ## Revenue segments
 
-`GET /fundamentals/segments` (scope `research`)
+`GET /fundamentals/segments` (scope `research`, cursor-paged)
 
 Revenue by product line or by region as reported, newest period first, largest segment first.
 
@@ -264,6 +264,8 @@ Revenue by product line or by region as reported, newest period first, largest s
 | `symbol` | query | string | Ticker symbol, e.g. `AAPL`. Required. |
 | `by` | query | string | `product` or `region`. Default `product`. |
 | `period` | query | string | `annual` or `quarter`. Default `annual`. |
+| `limit` | query | integer | Rows per page, up to 1000. Omit to return all rows. |
+| `cursor` | query | string | `next_cursor` from the previous page. |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -280,7 +282,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/segments?symbol=A
 
 `GET /fundamentals/earnings` (scope `research`, cursor-paged)
 
-Every report with EPS and revenue against the estimates, newest first. The next report comes first, its actuals `null`.
+Every report with [EPS and revenue against the estimates](https://tradytics.com/learn/tradytics-research-pages), newest first. The next report comes first, its actuals `null`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -305,7 +307,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/earnings?symbol=A
 
 `GET /fundamentals/estimates` (scope `research`)
 
-Consensus for each fiscal period not reported yet, nearest first.
+[Analyst estimates](https://tradytics.com/learn/tradytics-research-pages) for each fiscal period the company has yet to report, nearest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -330,7 +332,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/estimates?symbol=
 
 `GET /fundamentals/analysts` (scope `research`)
 
-Ratings consensus, price targets and the latest 50 calls by firm.
+[Ratings consensus, price targets](https://tradytics.com/learn/tradytics-research-pages) and the latest 50 calls by firm.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -349,7 +351,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/analysts?symbol=A
 
 `GET /fundamentals/transcripts` (scope `research`)
 
-Earnings call transcripts: the latest, one quarter, or every quarter of a fiscal year.
+Earnings call transcripts: the latest, one quarter, or every quarter of a fiscal year. A 404 for a requested fiscal period means its transcript is unavailable.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -371,7 +373,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/transcripts?symbo
 
 `GET /fundamentals/etf-holdings` (scope `research`, cursor-paged)
 
-Everything a fund holds, largest weight first, as its issuer last published.
+[ETF holdings](https://tradytics.com/learn/stock-market-data-api), largest weight first, as its issuer last published.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

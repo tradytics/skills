@@ -6,7 +6,7 @@ Send your API key in the URL as the `apiKey` query parameter.
 https://tradytics.com/api/public/v1/options/flow?symbol=NVDA&apiKey=tdy_3cK...
 ```
 
-Your key is on the [API keys](https://tradytics.com/developer/keys) page, readable any time. Calls answer on Pro. The libraries add it for you.
+Your key is on the [API keys](https://tradytics.com/developer/keys) page, readable any time. Every plan can call every dataset. The libraries add it for you.
 
 ## Scopes
 
@@ -26,16 +26,18 @@ A key opens only the data its scopes cover. A call outside them answers `403 mis
 
 ## Keeping keys safe
 
-- Keep it secret: anyone with the key uses your quota.
+- Keep it secret: anyone with the key uses your account quota.
 - Leaked? Revoke it on the keys page and make a new one. A revoked key stops within 15 seconds.
 - An account can hold up to 10 live keys.
 
 
 # Rate limits
 
-The API is included with Pro. Each key gets 300 calls a minute and 50,000 a day.
+Every account can use every dataset. Free gets 5 calls a minute and 50 a day. Plus gets 10 calls a minute and 1,000 a day. Pro gets 300 calls a minute and 50,000 a day. All keys and MCP connections share one account allowance.
 
 The minute limit counts every call. The daily quota counts answered calls only: errors are handed back. The day resets at 00:00 UTC.
+
+See [Tradytics pricing](https://tradytics.com/learn/tradytics-pricing) for plan details. For commercial use, redistribution or higher-volume access, see [Enterprise](https://tradytics.com/enterprise).
 
 ## Headers
 
@@ -61,7 +63,7 @@ HTTP/1.1 429 Too Many Requests
 Retry-After: 41
 X-RateLimit-Remaining: 0
 
-{"error": {"status": 429, "code": "rate_limited", "message": "Over 300 calls a minute. Slow down and retry after the reset."}, "request_id": "5b415ac3ea78"}
+{"error": {"status": 429, "code": "rate_limited", "message": "Your account allows 5 calls a minute. Retry in 41 seconds. Upgrade for higher limits: https://tradytics.com/#pricing."}, "request_id": "5b415ac3ea78"}
 ```
 
 
@@ -85,7 +87,7 @@ A failed call answers a 4xx or 5xx status with the same JSON shape every time.
 | 400 | `invalid_cursor` | The cursor wasn't taken from a previous response |
 | 401 | `missing_key` | No key was sent |
 | 401 | `invalid_key` | The key is unknown or revoked |
-| 403 | `pro_required` | The key's account isn't on Pro |
+| 403 | `account_disabled` | The account cannot use the API |
 | 403 | `missing_scope` | The key lacks the scope this endpoint needs |
 | 404 | `not_found` | No such endpoint, symbol or record |
 | 429 | `rate_limited` | Over the per-minute limit |
