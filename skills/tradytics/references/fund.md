@@ -1,12 +1,12 @@
 # AI Fund
 
-The Tradytics AI Fund, an options book run by AI: its exposure, positions, trades and the portfolio manager's posts, sized as fractions of the fund.
+The [Tradytics AI Fund](https://tradytics.com/learn/what-is-the-tradytics-ai-fund), an options book run by AI: its exposure, positions, trades and the portfolio manager's posts, sized as fractions of the fund.
 
 ## The fund
 
 `GET /fund` (scope `fund`)
 
-Exposure, open positions and the latest 20 posts and letters.
+[Exposure](https://tradytics.com/learn/tradytics-ai-fund), open positions and the latest 20 posts and letters. Broad-market ETF hedges have their own exposure group.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Request: `GET https://tradytics.com/api/public/v1/fund?apiKey=YOUR_API_KEY`
 
 `GET /fund/trades` (scope `fund`, cursor-paged)
 
-Every trade, open and closed, newest first.
+Every trade, open and closed, newest first. See [how the fund picks trades](https://tradytics.com/learn/how-the-tradytics-ai-fund-picks-trades).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

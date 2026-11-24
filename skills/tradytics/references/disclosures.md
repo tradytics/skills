@@ -1,12 +1,12 @@
 # Disclosures
 
-Insider trades, institutional holdings, activist stakes and Congress trades.
+[Insider trades](https://tradytics.com/learn/stock-market-data-api), institutional holdings, activist stakes and Congress trades.
 
 ## Insider trades
 
 `GET /disclosures/insiders` (scope `research`, cursor-paged)
 
-Every Form 4 transaction, newest filing first: officers, directors and 10% owners buying, selling, exercising and receiving stock. Two years back, new ones within a minute of filing.
+Every Form 4 transaction, newest filing first: [officers, directors and 10% owners](https://tradytics.com/learn/stock-market-data-api) buying, selling, exercising and receiving stock. Two years back, new ones within a minute of filing.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ Request: `GET https://tradytics.com/api/public/v1/disclosures/activists?form=13d
 
 `GET /disclosures/congress` (scope `research`, cursor-paged)
 
-Stock trades members of the House and Senate disclosed, newest disclosure first. Three years back.
+[Stock trades members of the House and Senate disclosed](https://tradytics.com/learn/stock-market-data-api), newest disclosure first. Three years back.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

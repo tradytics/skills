@@ -2,6 +2,12 @@
 
 Options flow, dark pool prints, dealer exposure, volatility, prices, fundamentals, SEC filings, insider and Congress trades, and Kalshi and Polymarket odds, from Tradytics. One plugin for Claude (chat, Cowork and Claude Code) and one skill for any agent that reads `SKILL.md`.
 
+## Notice
+
+Not investment advice. Signals and AI answers are for information only. Every subscriber gets the same signals, Free a day late. They are not a recommendation to buy, sell or hold anything, and they don't account for your finances or goals. Options carry risk; trade only what you can afford to lose.
+
+Tradytics is not paid by any third party to promote anything, including the stocks and ETFs it covers. Tradytics holds no positions in those stocks and ETFs. The Tradytics AI Fund is a model portfolio of simulated options trades, so its positions are simulated, not real holdings. Tradytics staff may hold or trade securities discussed in research.
+
 ## Install
 
 In Claude, add **Tradytics** from the plugin directory. In Claude Code:

@@ -1,6 +1,6 @@
 # Filings
 
-Every SEC filing of the last three years and each new one seconds after EDGAR accepts it, with 10-K, 10-Q and 8-K sections as text and full-text search.
+List recent SEC filings, read filing sections as text, and search indexed passages by meaning. See how [Tradytics Research](https://tradytics.com/learn/tradytics-research-pages) uses filed reports.
 
 ## List filings
 
@@ -38,28 +38,35 @@ Request: `GET https://tradytics.com/api/public/v1/filings?symbol=AAPL&form=10-K%
 
 `GET /filings/search` (scope `research`, cursor-paged)
 
-Full-text search of every filing and exhibit since 2001: the documents that match.
+Find [SEC filings](https://tradytics.com/learn/tradytics-research-pages) by meaning. Each result includes the best matching passage in that EDGAR document. The five-year index covers 10-K, 10-Q, and 8-K filings that report Item 2.02 results, including amendments. During backfill, search covers completed issuers and `meta.coverage.complete` is false.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
-| `q` | query | string | Words, or an exact phrase in quotes; `AND`, `OR`, `NOT`, e.g. `"supply agreement" AND China`. Required. |
-| `symbol` | query | string | Tickers, comma separated, e.g. `AAPL,NVDA`. Default every filer. |
-| `form` | query | string | Form types, comma separated, e.g. `10-K,10-Q,8-K`, `4`, `SCHEDULE 13D`. |
-| `from` | query | string | Filed on or after, `YYYY-MM-DD`. |
-| `to` | query | string | Filed on or before, `YYYY-MM-DD`. |
-| `limit` | query | integer | Rows per page, up to 100. Default `100`. |
+| `q` | query | string | A question or topic in plain language, 2 to 1,000 characters. Required. |
+| `symbol` | query | string | Tickers, comma separated, e.g. `AAPL,NVDA`. Omit to search all indexed issuers. |
+| `form` | query | string | Form types, comma separated, e.g. `10-K,10-Q,8-K`. Omit for all indexed forms. |
+| `from` | query | string | First filing date, inclusive, `YYYY-MM-DD`. |
+| `to` | query | string | Last filing date, inclusive, `YYYY-MM-DD`. |
+| `limit` | query | integer | Rows per page, up to 100. Default `25`. |
 | `cursor` | query | string | `next_cursor` from the previous page. |
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `accession, symbol, cik, company, form` | mixed | The filing, as in List filings. |
+| `accession` | string | SEC accession number. |
+| `symbol` | string | Ticker for the issuer. |
+| `cik` | integer | SEC issuer identifier. |
+| `company` | string | Issuer name when available. |
+| `form` | string | Form type of the filing. |
 | `filed_date` | string | Filing date, `YYYY-MM-DD`. |
-| `document_type` | string | The matching document, e.g. `8-K`, `EX-99.1`. |
-| `description` | string | Its description as filed. |
-| `url` | string | The matching document. |
-| `filing_url` | string | The filing on EDGAR. |
+| `document_type` | string | SEC document type, e.g. `10-K` or `EX-99.1`. |
+| `description` | string | Description of the document when available. |
+| `url` | string | Source document on EDGAR. |
+| `filing_url` | string | Filing index on EDGAR. |
+| `passage` | string | Best matching text from this document, or null if the text is unavailable. |
+| `meta.total` | integer | Number of distinct documents available to page through for this search. |
+| `meta.coverage` | object | Pinned index dates in `from` and `to`, inclusive, and `complete`, which indicates whether the backfill is complete. |
 
-Request: `GET https://tradytics.com/api/public/v1/filings/search?q=%22supply%20agreement%22%20AND%20China&form=8-K&apiKey=YOUR_API_KEY`
+Request: `GET https://tradytics.com/api/public/v1/filings/search?q=How%20does%20Apple%20manage%20supply%20chain%20risks%3F&symbol=AAPL&form=10-K&limit=3&apiKey=YOUR_API_KEY`
 
 ## Filing
 

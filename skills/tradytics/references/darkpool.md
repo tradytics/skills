@@ -1,12 +1,12 @@
 # Dark pool
 
-Block prints of 25,000+ shares and $250K+ on and off exchange, live and since 2022-01-03, with rolling 12-month ranks and price levels and daily totals.
+[Block prints](https://tradytics.com/learn/block-trades-vs-dark-pool-prints) of 25,000+ shares and $250K+ on and off exchange, live and since 2022-01-03, with ranks based on each symbol’s rolling 12 months, with [price levels](https://tradytics.com/learn/what-are-dark-pool-levels) and daily totals.
 
 ## Dark pool prints
 
 `GET /darkpool/prints` (scope `darkpool`, cursor-paged)
 
-Prints newest first (or largest): the live session by default (07:00 to 18:00 New York), one session with `date`, or a range since 2022-01-03. The morning after, each session is final: 04:00 to 20:00, with auction prints and the same ids. Ranks use the rolling 12 months ending on that session and may be null while older sessions are ranked. Pass `since` to poll the live session as prints arrive.
+[Off-exchange block prints](https://tradytics.com/learn/what-are-dark-pool-prints), newest or largest first. Use `venue=exchange` for exchange blocks or `venue=all` for both. Opening and closing auction requests default to exchange venues. Gross price outliers are excluded using quote or unadjusted session prices. Ranks appear after a session is ranked. Pass `since` to poll the live session as prints arrive.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Prints newest first (or largest): the live session by default (07:00 to 18:00 Ne
 | `since` | query | integer | Only prints that arrived after the one with this `id`, as they arrived. |
 | `min_notional` | query | integer | Minimum notional, USD. Default `0`. |
 | `kind` | query | string | `trade`, `close` or `open` (the auctions). |
-| `venue` | query | string | `dark_pool` or `exchange`. Dark pool prints are off exchange. |
+| `venue` | query | string | `dark_pool`, `exchange` or `all`. Defaults to dark_pool, or exchange for `kind=open` and `kind=close`. |
 | `max_rank` | query | integer | Only prints ranked this high or better. |
 | `sort` | query | string | `time` or `notional`. Default `time`. |
 | `limit` | query | integer | Rows per page, up to 1000. Default `100`. |
@@ -32,17 +32,18 @@ Prints newest first (or largest): the live session by default (07:00 to 18:00 Ne
 | `size` | integer | Shares. |
 | `notional_usd` | integer | Price times shares. |
 | `venue` | string | `dark_pool` or the exchange: `nyse`, `nasdaq`, `nyse_arca`, `cboe_bzx` … |
-| `conditions` | array | Sale conditions: `form_t`, `average_price`, `prior_reference_price`, `contingent`, `qualified_contingent`, `derivatively_priced`, `cross`, `closing`, `intermarket_sweep`, `seller`, `sold_out_of_sequence`, `stock_option`. |
+| `conditions` | array | [Sale conditions](https://tradytics.com/learn/how-to-read-dark-pool-prints): `form_t`, `average_price`, `prior_reference_price`, `contingent`, `qualified_contingent`, `derivatively_priced`, `cross`, `closing`, `intermarket_sweep`, `seller`, `sold_out_of_sequence`, `stock_option`. |
 | `kind` | string | `trade`, `close` or `open`. |
-| `rank` | integer | Its place by notional among the stock's prints of its kind in the rolling 12 months ending on that session (1 is the largest). Null for live prints and historical sessions awaiting a rank. |
+| `rank` | integer | [Its place by notional](https://tradytics.com/learn/ranked-dark-pool-prints) among the stock's prints of its kind in the rolling 12 months ending on that session (1 is largest). Null before ranking. |
+| `meta.rank_status` | string | For the returned page. `ready` if all prints have a rank, `partial` if some do, `unavailable` if none do, or `empty` if no prints match. |
 
 Request: `GET https://tradytics.com/api/public/v1/darkpool/prints?symbol=AAPL&from=2026-10-28&to=2026-11-04&limit=3&apiKey=YOUR_API_KEY`
 
 ## Dark pool levels
 
-`GET /darkpool/levels` (scope `darkpool`, cursor-paged)
+`GET /darkpool/levels` (scope `darkpool`)
 
-The price levels with the most dark pool block money over the last `window` sessions to `date`, biggest first: off-exchange block trades in bins of 0.25% of the last close.
+The [price levels](https://tradytics.com/learn/what-are-dark-pool-levels) with the most dark pool block money over the last `window` sessions to `date`, biggest first: off-exchange block trades in bins of 0.25% of the last close.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -66,7 +67,7 @@ Request: `GET https://tradytics.com/api/public/v1/darkpool/levels?symbol=AAPL&wi
 
 `GET /darkpool/daily` (scope `darkpool`, cursor-paged)
 
-Session totals newest first: one stock's sessions (default the last year, zeros on a session it traded without blocks), or without `symbol` one session's names by dark pool notional. Daily ranks use the rolling 12 months ending on each session.
+[Session totals](https://tradytics.com/learn/ranked-dark-pool-prints) newest first: one stock's sessions (default the last year, zeros on a session it traded without blocks), or without `symbol` one session's names by dark pool notional. Daily ranks use the rolling 12 months ending on each session.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

@@ -1,12 +1,12 @@
 # Screener
 
-Every US stock and fund on 99 fields across price, technicals, fundamentals, options flow, dark pool and events, with 117 labels, rebuilt after each close.
+Every US stock and fund on 99 fields across price, technicals, fundamentals, [options flow, dark pool](https://tradytics.com/learn/stock-scanner-api) and events, with 117 labels, rebuilt after each close.
 
 ## Screen stocks
 
 `GET /screener/stocks` (scope `scanner`, cursor-paged)
 
-Filter on any numeric field with `min_<field>` and `max_<field>` (`min_relative_volume=2&max_rsi=30`), require labels and sort by any field; or pass `symbol` for those rows. Metadata separates the scan build time (`scan_as_of`) from the quote snapshot time (`quote_as_of`).
+The [stock screener](https://tradytics.com/learn/stock-scanner-api) filters any numeric field with `min_<field>` and `max_<field>` (`min_relative_volume=2&max_rsi=30`). Prices, volume and labels all come from the same completed scan. For current prices, use [Quotes](https://tradytics.com/docs/stocks/stocks-quotes).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -25,13 +25,16 @@ Filter on any numeric field with `min_<field>` and `max_<field>` (`min_relative_
 | --- | --- | --- |
 | `symbol, name, kind` | string | Ticker, name, `stock`, `etf` or `adr`. |
 | `sector, industry` | string | The company's sector and industry, named as on every endpoint; null for funds. |
-| `date` | string | The session the price and change are from; returned with any of them. |
-| `price, change, change_pct, gap_pct, after_hours_change_pct` | number | Last trade, its change in dollars and percent, the opening gap, the after-hours move. |
+| `date` | string | The session of the completed scan. Returned with price, change, gap or dollar volume. |
+| `price, change, change_pct, gap_pct, after_hours_change_pct` | number | Scan price, its change in dollars and percent, the opening gap and the after-hours move recorded by the scan. |
 | `open, high, low` | number | The session's prices. |
 | `return_1w_pct, return_1m_pct, return_3m_pct, return_6m_pct, return_ytd_pct, return_1y_pct` | number | Returns. |
 | `from_52w_high_pct, from_52w_low_pct` | number | Distance from the 52-week high and low. |
-| `dollar_volume_usd` | number | Dollars traded in the quote session. Null when no session quote is available. |
-| `volume, average_volume, average_dollar_volume_usd, relative_volume` | number | Shares, the 20-session average, its dollars, and the session over the average. |
+| `dollar_volume_usd` | number | Scan price times scan volume. |
+| `volume, average_volume, average_dollar_volume_usd, relative_volume` | number | Shares, the 20-session average, its dollars, and session volume divided by average volume. |
+| `volume_date` | string | The session used for volume, dollar volume and relative volume. Returned with any of these fields. |
+| `meta.volume_basis` | string | `last_completed_scan`. |
+| `meta.quote_as_of` | string | Null because this endpoint reads the completed scan. |
 | `average_true_range, average_true_range_pct, average_daily_range_pct, beta` | number | ATR in dollars and percent, average daily range, beta. |
 | `rsi, stochastic, adx` | number | RSI (14), stochastic %K, ADX (14). |
 | `macd_histogram_pct` | number | MACD histogram as a percent of price. |
@@ -73,7 +76,7 @@ Request: `GET https://tradytics.com/api/public/v1/screener/stocks?min_relative_v
 
 `GET /screener/fields` (scope `scanner`)
 
-Every field with its group and type, and every label with its group and lean.
+Every field with its group and type, and [every label](https://tradytics.com/learn/tradytics-scanner) with its group and lean.
 
 | Field | Type | Description |
 | --- | --- | --- |

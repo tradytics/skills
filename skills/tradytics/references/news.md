@@ -1,12 +1,12 @@
 # News
 
-Market news with short summaries, tagged by ticker.
+[Market news](https://tradytics.com/learn/stock-market-data-api) with short summaries, tagged by ticker.
 
 ## News
 
 `GET /news` (scope `market`, cursor-paged)
 
-Stories newest first, all of them or one symbol's. Default the last 30 days.
+[Stories](https://tradytics.com/learn/stock-market-data-api) newest first, all of them or one symbol's. Default the last 30 days.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

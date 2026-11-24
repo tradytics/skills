@@ -1,12 +1,12 @@
 # Volatility
 
-Implied against realized volatility for every optionable stock and ETF: IV rank, term structure, skew, expected moves and a daily history.
+[Implied](https://tradytics.com/learn/what-is-implied-volatility) against realized volatility for every optionable stock and ETF: [IV rank](https://tradytics.com/learn/iv-rank-vs-iv-percentile), term structure, skew, expected moves and a daily history.
 
 ## Volatility
 
 `GET /options/volatility` (scope `options`)
 
-One symbol's 30-day ATM IV against its past year and its realized vol, the ATM term structure, 25-delta skew and the moves options price. Live in regular hours until the close is stored (about 16:25 New York), then that close.
+One symbol's 30-day ATM IV against its past year and its realized vol, [the ATM term structure, 25-delta skew](https://tradytics.com/learn/options-volatility-surface) and the moves options price. Live in regular hours until the close is stored (about 16:25 New York), then that close.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -20,11 +20,11 @@ One symbol's 30-day ATM IV against its past year and its realized vol, the ATM t
 | `underlying_price` | number | The stock's price. |
 | `atm_iv_30d` | number | 30-day constant-maturity at-the-money IV. |
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
-| `iv_percentile` | number | Share of the past year's sessions with lower `atm_iv_30d`. |
+| `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |
 | `realized_vol_20d, realized_vol_30d` | number | Close-to-close volatility, annualized. |
 | `vrp` | number | `atm_iv_30d` minus `realized_vol_30d`. |
-| `expected_move` | object | The 1-sd move to the next expiry: `expiry`, `dte`, `move_usd`, `move_pct`. |
-| `earnings_move` | object | The same to the first expiry after `earnings_date`; null without a date. |
+| `expected_move` | object | The one-standard-deviation [expected move](https://tradytics.com/learn/what-is-the-expected-move) to the next expiry: `expiry`, `dte`, `move_usd`, `move_pct`. |
+| `earnings_move` | object | The [expected move around earnings](https://tradytics.com/learn/what-is-the-expected-move) through the first expiry that covers the next report. A closing snapshot uses the schedule known at that close. Null when that date or expiry is unavailable. |
 | `term[]` | array | `expiry`, `dte`, `atm_iv`. |
 | `skew[]` | array | `expiry`, `dte`, `put_25d_iv`, `call_25d_iv`, `skew` (put minus call). |
 
@@ -34,7 +34,7 @@ Request: `GET https://tradytics.com/api/public/v1/options/volatility?symbol=NVDA
 
 `GET /options/volatility/history` (scope `options`, cursor-paged)
 
-Daily 30-day ATM IV with its rank and percentile, realized vol and the close, oldest first, from November 2025.
+Daily 30-day ATM IV with its [rank and percentile](https://tradytics.com/learn/iv-rank-vs-iv-percentile), realized vol and the close, oldest first, from November 2025.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -47,10 +47,10 @@ Daily 30-day ATM IV with its rank and percentile, realized vol and the close, ol
 | Field | Type | Description |
 | --- | --- | --- |
 | `date` | string | Session, `YYYY-MM-DD`. |
-| `close` | number | The stock's close. |
+| `close` | number | The closing price from daily bars when available. The stored snapshot price is used until the daily bar arrives. |
 | `atm_iv_30d` | number | 30-day constant-maturity at-the-money IV. |
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
-| `iv_percentile` | number | Share of the past year's sessions with lower `atm_iv_30d`. |
+| `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |
 | `realized_vol_20d, realized_vol_30d` | number | Close-to-close volatility, annualized. |
 
 Request: `GET https://tradytics.com/api/public/v1/options/volatility/history?symbol=NVDA&from=2026-10-01&to=2026-10-31&apiKey=YOUR_API_KEY`

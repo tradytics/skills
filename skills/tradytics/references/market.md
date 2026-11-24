@@ -1,6 +1,6 @@
 # Market
 
-The US stock market at a glance: whether it's open, the headline indices, breadth, and every sector and theme.
+The [US stock market](https://tradytics.com/learn/stock-market-data-api) at a glance: whether it's open, the headline indices, breadth, and every sector and theme.
 
 ## Market status
 
@@ -20,9 +20,9 @@ Request: `GET https://tradytics.com/api/public/v1/market/status?apiKey=YOUR_API_
 
 ## Indices
 
-`GET /market/indices` (scope `market`, cursor-paged)
+`GET /market/indices` (scope `market`)
 
-The S&P 500, Nasdaq 100, Russell 2000, Dow Jones Industrial Average and VIX, live in the session.
+[Live index quotes](https://tradytics.com/learn/stock-market-data-api) for the S&P 500, Nasdaq 100, Russell 2000, Dow Jones Industrial Average and VIX.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ Request: `GET https://tradytics.com/api/public/v1/market/indices?apiKey=YOUR_API
 
 `GET /market/breadth` (scope `market`)
 
-How many liquid stocks and ADRs ($20M+ traded today, funds left out) are up and down, how today's moves spread, and the equal-weight S&P 500 against the cap-weighted one.
+[Market breadth](https://tradytics.com/learn/stock-market-data-api) for liquid stocks and ADRs ($20M+ traded today, funds left out): how many rose or fell, the distribution of returns, and the equal-weight S&P 500 against the cap-weighted one.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -52,9 +52,9 @@ Request: `GET https://tradytics.com/api/public/v1/market/breadth?apiKey=YOUR_API
 
 ## Sectors and themes
 
-`GET /market/sectors` (scope `market`, cursor-paged)
+`GET /market/sectors` (scope `market`)
 
-The 11 sectors through their SPDR ETFs, or two dozen investing themes as equal-weight baskets, with returns over six periods and today's best and worst members.
+The 11 [sectors](https://tradytics.com/learn/stock-market-data-api) through their SPDR ETFs, or investing themes as equal-weight baskets. Daily moves, member counts and rankings use quotes from the session in `meta.date`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -67,9 +67,13 @@ The 11 sectors through their SPDR ETFs, or two dozen investing themes as equal-w
 | `basket` | array | Themes: the member tickers. Null for sectors. |
 | `description` | string | Themes: what it holds. |
 | `price` | number | Sectors: the ETF's price. |
-| `change_pct` | number | Today. |
+| `meta.date` | string | The session used for daily returns and rankings. |
+| `date` | string | Session of the ETF price, or the theme return. |
+| `stale` | boolean | True when the ETF price is from an earlier session. Null for themes or a missing quote. |
+| `change_pct` | number | Daily return. Null without a quote from the session, or without current quotes for any theme member. |
 | `return_1w_pct, return_1m_pct, return_3m_pct, return_ytd_pct, return_1y_pct` | number | Returns over a week, a month, three months, the year so far and a year (sectors). |
-| `members, members_up, members_down, members_flat` | integer | Members ($10B+ companies for sectors) and counts with positive, negative and unchanged returns. |
+| `members` | integer | Members ($10B+ companies for sectors). |
+| `members_quoted, members_up, members_down, members_flat` | integer | Members quoted in the session, and those with positive, negative and unchanged returns. |
 | `best[], worst[]` | array | The top and bottom three members today: `symbol`, `name`, `change_pct`. |
 
 Request: `GET https://tradytics.com/api/public/v1/market/sectors?type=sector&apiKey=YOUR_API_KEY`

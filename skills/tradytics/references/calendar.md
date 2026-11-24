@@ -1,12 +1,12 @@
 # Calendar
 
-Earnings reports and economic releases, past and ahead.
+[Earnings reports](https://tradytics.com/learn/stock-market-data-api) and economic releases, past and ahead.
 
 ## Earnings calendar
 
 `GET /calendar/earnings` (scope `market`, cursor-paged)
 
-Reports by date then company size, with estimates and results. Actuals use the same filed figures and verified releases as `/fundamentals/earnings`. Without `symbol`, every US listing in the range, past or ahead (default the next 7 days, up to 93 a call); with it, the company's whole history, newest first.
+Reports by date then company size, with [estimates and results](https://tradytics.com/learn/stock-market-data-api). Actuals use the same filed figures and verified releases as `/fundamentals/earnings`. Without `symbol`, every US listing in the range, past or ahead (default the next 7 days, up to 93 a call); with it, the company's whole history, newest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

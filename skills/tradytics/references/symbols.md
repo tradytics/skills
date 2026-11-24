@@ -27,7 +27,7 @@ Request: `GET https://tradytics.com/api/public/v1/symbols?q=apple&apiKey=YOUR_AP
 
 `GET /symbols/{symbol}` (scope `market`)
 
-One symbol: its name, kind, sector, industry, size and live quote.
+One symbol: its name, kind, sector, industry, size and [live quote](https://tradytics.com/learn/stock-market-data-api).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

@@ -1,12 +1,12 @@
 # Stocks
 
-Live quotes, chart bars down to the second, the whole market in one call, technicals, short data and corporate actions for every US stock.
+[Live quotes](https://tradytics.com/learn/stock-market-data-api), chart bars down to the second, the whole market in one call, technicals, short data and corporate actions for every US stock.
 
 ## Quotes
 
 `GET /stocks/quotes` (scope `market`, cursor-paged)
 
-Quotes for up to 100 distinct tickers, or the full market ranked by dollar volume. Refreshes about every 30 seconds. meta.as_of is the snapshot time; price_at is the source minute.
+[Quotes](https://tradytics.com/learn/stock-market-data-api) for up to 100 distinct tickers, or the full market ranked by dollar volume. Refreshes about every 30 seconds. meta.as_of is the snapshot time; price_at is the source minute.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Request: `GET https://tradytics.com/api/public/v1/stocks/quotes?symbol=AAPL%2CMS
 
 `GET /stocks/bars` (scope `market`, cursor-paged)
 
-Split-adjusted OHLCV bars with VWAP, oldest first, including the forming bar. Daily and weekly bars go back to 2004 for every US stock; intraday bars cover two years of the ~3,000 most traded symbols and the four major indices, 1-second bars the last 7 days.
+Split-adjusted [OHLCV bars](https://tradytics.com/learn/stock-market-data-api) with VWAP, oldest first, including the forming bar. Daily and weekly bars go back to 2004 for every US stock; intraday bars cover two years of the ~3,000 most traded symbols and the four major indices, 1-second bars the last 7 days.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Request: `GET https://tradytics.com/api/public/v1/stocks/bars?symbol=SPY&timefra
 
 `GET /stocks/snapshot` (scope `market`, cursor-paged)
 
-Every listed stock, fund and index at once with its move, volume and size, sorted any way: movers, most active and the heatmap from one call.
+Rank stocks, funds and indices by [move, volume or size](https://tradytics.com/learn/stock-market-data-api). All rows have a price from the session in `meta.date`. Use [Quotes](https://tradytics.com/docs/stocks/stocks-quotes) for the last price even when it is from an earlier session.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Every listed stock, fund and index at once with its move, volume and size, sorte
 | `symbol, name, kind` | string | Ticker, short name, `stock`, `etf`, `adr` or `index`. |
 | `sector, industry` | string | The company's sector and industry, named as on every endpoint; null for funds and indices. |
 | `market_cap_usd` | integer | Shares outstanding at the price. |
-| `date` | string | The session the price, change and volume are from. |
+| `meta.date` | string | The session the price, change and volume are from. |
 | `price, change, change_pct` | number | Last trade and its change from the previous close. |
 | `volume, dollar_volume_usd` | integer | Shares and dollars traded that session. |
 | `relative_volume` | number | Today's volume over the 20-session average; null before the first trade. |
@@ -90,7 +90,7 @@ Request: `GET https://tradytics.com/api/public/v1/stocks/snapshot?sort=change_pc
 
 `GET /stocks/technicals` (scope `market`)
 
-A technical rating with the signals, moving averages and oscillators behind it, and monthly seasonality, on daily bars through today.
+A [technical rating](https://tradytics.com/learn/stock-market-data-api) with the signals, moving averages and oscillators behind it, and monthly seasonality, on daily bars through today.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -112,7 +112,7 @@ Request: `GET https://tradytics.com/api/public/v1/stocks/technicals?symbol=AAPL&
 
 `GET /stocks/short-interest` (scope `market`, cursor-paged)
 
-Short interest at every FINRA settlement date, twice a month, newest first.
+[Short interest](https://tradytics.com/learn/tradytics-research-pages) at every FINRA settlement date, twice a month, newest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ Request: `GET https://tradytics.com/api/public/v1/stocks/short-interest?symbol=A
 
 `GET /stocks/short-volume` (scope `market`, cursor-paged)
 
-Daily off-exchange short sale volume reported to FINRA, newest first.
+Daily [off-exchange short sale volume](https://tradytics.com/learn/dark-pool-volume-vs-short-volume) reported to FINRA, newest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

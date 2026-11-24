@@ -1,12 +1,12 @@
 # Your account
 
-Your own linked portfolio, backtests, dashboards and watchlists; a key reads only its own account, and another account's id answers 404.
+Your own [linked portfolio](https://tradytics.com/learn/tradytics-portfolio-tracker), backtests, dashboards and watchlists; a key reads only its own account, and another account's id answers 404.
 
 ## Your portfolio
 
 `GET /account/portfolio` (scope `account`)
 
-Your linked brokerage accounts, read only: holdings, options and recent orders, in each account's currency.
+Your [linked brokerage accounts](https://tradytics.com/learn/tradytics-portfolio-tracker), read only: holdings, options and recent orders, in each account's currency.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Request: `GET https://tradytics.com/api/public/v1/account/portfolio?apiKey=YOUR_
 
 `GET /account/portfolio/trades` (scope `account`)
 
-A year of closed round trips, newest first, with dividends and fees per account.
+A year of [closed round trips](https://tradytics.com/learn/tradytics-portfolio-tracker), newest first, with dividends and fees per account.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Request: `GET https://tradytics.com/api/public/v1/account/portfolio/trades?apiKe
 
 `GET /account/portfolio/factors` (scope `account`)
 
-Your book's risk by source, beta, value at risk and tracking error, each holding's share, crash replays, and returns split into market, sectors, styles and stock picking. `404 not_connected` before a brokerage is linked.
+Your book's [risk by source](https://tradytics.com/learn/tradytics-portfolio-factors), beta, value at risk and tracking error, each holding's share, crash replays, and returns split into market, sectors, styles and stock picking. `404 not_connected` before a brokerage is linked.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -53,9 +53,9 @@ Request: `GET https://tradytics.com/api/public/v1/account/portfolio/factors?apiK
 
 ## Your backtests
 
-`GET /account/backtests` (scope `account`, cursor-paged)
+`GET /account/backtests` (scope `account`)
 
-Your backtests, the latest first.
+Your [backtests](https://tradytics.com/learn/tradytics-backtester), the latest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Request: `GET https://tradytics.com/api/public/v1/account/backtests?apiKey=YOUR_
 
 `GET /account/backtests/{id}` (scope `account`)
 
-One backtest: the conversation and every run it made.
+One [backtest](https://tradytics.com/learn/tradytics-backtester): the conversation and every run it made.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -91,9 +91,9 @@ Request: `GET https://tradytics.com/api/public/v1/account/backtests/{id}?apiKey=
 
 ## Your dashboards
 
-`GET /account/dashboards` (scope `account`, cursor-paged)
+`GET /account/dashboards` (scope `account`)
 
-Your dashboards.
+Your [dashboards](https://tradytics.com/learn/tradytics-custom-dashboards).
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Request: `GET https://tradytics.com/api/public/v1/account/dashboards?apiKey=YOUR
 
 `GET /account/dashboards/{id}` (scope `account`)
 
-One dashboard's layout on a 12-column grid.
+One dashboard's [layout](https://tradytics.com/learn/how-to-build-an-options-trading-dashboard) on a 12-column grid.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Request: `GET https://tradytics.com/api/public/v1/account/dashboards/{id}?apiKey
 
 ## Your watchlists
 
-`GET /account/watchlists` (scope `account`, cursor-paged)
+`GET /account/watchlists` (scope `account`)
 
 Your watchlists, the default first, each with its symbols in the order added.
 

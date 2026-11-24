@@ -1,12 +1,12 @@
 # Signals
 
-Live orders matching one of seven flow patterns tested on years of options flow, each the contract the flow bought, priced at the ask and marked every five minutes to expiry.
+Live orders matching one of [seven flow patterns](https://tradytics.com/learn/tradytics-signal-patterns) tested on years of options flow, each the contract the flow bought, priced at the ask and marked every five minutes to expiry.
 
 ## List signals
 
 `GET /signals` (scope `signals`, cursor-paged)
 
-Signals newest first, today's live.
+[Signals](https://tradytics.com/learn/tradytics-signals) newest first, today's live.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Request: `GET https://tradytics.com/api/public/v1/signals?limit=10&apiKey=YOUR_A
 
 `GET /signals/{id}` (scope `signals`)
 
-One signal with the numbers its pattern read, the prints behind it and every mark.
+One signal with the numbers its [pattern](https://tradytics.com/learn/how-tradytics-signals-are-built) read, the prints behind it and every mark.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -64,9 +64,9 @@ Request: `GET https://tradytics.com/api/public/v1/signals/513?apiKey=YOUR_API_KE
 
 ## Signal performance
 
-`GET /signals/performance` (scope `signals`, cursor-paged)
+`GET /signals/performance` (scope `signals`)
 
-Each pattern's record from every signal's latest mark or settlement, losers included, over the last 7, 30 and 90 days and all time.
+[Each pattern's record](https://tradytics.com/learn/options-flow-signals-api) from every signal's latest mark or settlement, losers included, over the last 7, 30 and 90 days and all time.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
