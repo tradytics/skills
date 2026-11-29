@@ -35,6 +35,9 @@
 | `conditions` | array | [Sale conditions](https://tradytics.com/learn/how-to-read-dark-pool-prints): `form_t`, `average_price`, `prior_reference_price`, `contingent`, `qualified_contingent`, `derivatively_priced`, `cross`, `closing`, `intermarket_sweep`, `seller`, `sold_out_of_sequence`, `stock_option`. |
 | `kind` | string | `trade`, `close` or `open`. |
 | `rank` | integer | [Its place by notional](https://tradytics.com/learn/ranked-dark-pool-prints) among the stock's prints of its kind in the rolling 12 months ending on that session (1 is largest). Null before ranking. |
+| `bid` | number | Saved bid at the print, or null if unavailable. |
+| `ask` | number | Saved ask at the print, or null if unavailable. |
+| `filled` | string | Print price relative to the saved bid and ask. `below_bid`, `near_bid`, `mid`, `near_ask`, `above_ask`, or null if no usable quote was saved. |
 | `meta.rank_status` | string | For the returned page. `ready` if all prints have a rank, `partial` if some do, `unavailable` if none do, or `empty` if no prints match. |
 
 Request: `GET https://tradytics.com/api/public/v1/darkpool/prints?symbol=AAPL&from=2026-10-28&to=2026-11-04&limit=3&apiKey=YOUR_API_KEY`

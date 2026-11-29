@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tradytics",
-  "version": "1.0.8",
-  "description": "Options flow, dark pool prints, dealer exposure, volatility, prices, fundamentals, SEC filings, insider and Congress trades, and Kalshi and Polymarket odds, from Tradytics.",
+  "version": "1.0.9",
+  "description": "Options flow, dark pool prints, dealer exposure, stock perpetuals, Crowd positioning, thematic Takes, Stock DNA, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics.",
   "author": {
     "name": "Tradytics",
     "email": "hello@tradytics.com",

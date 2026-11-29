@@ -1,6 +1,6 @@
 ---
 name: tradytics
-description: "Pull live and historical market data from the Tradytics API: options flow (sweeps, blocks, unusual activity), dark pool prints and levels, dealer gamma and delta exposure, option chains, implied volatility, stock quotes and bars, technicals, short interest, fundamentals, SEC filings, insider, institutional and Congress trades, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options or dark pool money is doing in a ticker or the market, wants market data pulled, screened, charted or backtested, or writes code against the Tradytics API or its Python/JavaScript SDKs."
+description: "Pull live and historical market data from the Tradytics API: options flow (sweeps, blocks, unusual activity), dark pool prints and levels, dealer gamma and delta exposure, option chains, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, SEC-backed thematic Takes, stock quotes, bars, technicals, Stock DNA factor scores, short interest, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened, charted or backtested, or writes code against the Tradytics API or its Python/JavaScript SDKs."
 ---
 
 # Tradytics API
@@ -70,7 +70,12 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | Earnings beats and the next report | `GET /fundamentals/earnings?symbol=AAPL` | [fundamentals](references/fundamentals.md) |
 | Income statements | `GET /fundamentals/income-statement?symbol=AAPL&period=annual` | [fundamentals](references/fundamentals.md) |
 | Large insider buys | `GET /disclosures/insiders?type=buy&min_value=1000000` | [disclosures](references/disclosures.md) |
-| Congress trades | `GET /disclosures/congress?symbol=NVDA` | [disclosures](references/disclosures.md) |
+| Tracked hedge fund copy portfolios | `GET /disclosures/funds?sort=cagr&limit=15` | [disclosures](references/disclosures.md) |
+| Congress trades and copy portfolios | `GET /disclosures/congress?symbol=NVDA` | [disclosures](references/disclosures.md) |
+| Crowd verified trader positioning | `GET /crowd/positioning?scope=all&limit=15` | [crowd](references/crowd.md) |
+| SEC-backed thematic Takes | `GET /takes?status=active&limit=15` | [takes](references/takes.md) |
+| 24/7 stock perpetuals positioning | `GET /perps/positioning` | [perps](references/perps.md) |
+| Stock DNA factor rankings | `GET /stocks/dna?min_grade=A&limit=15` | [stocks](references/stocks.md) |
 | Who reports this week | `GET /calendar/earnings` | [calendar](references/calendar.md) |
 | Screen stocks | `GET /screener/stocks?min_relative_volume=2&min_market_cap_usd=1000000000&sort=change_pct` | [screener](references/screener.md) |
 | Why a stock is moving | `GET /insights/movers?symbol=NVDA` | [insights](references/insights.md) |
@@ -79,7 +84,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 
 ## Endpoints
 
-82 endpoints. Each reference file has its endpoints' params, fields and a sample call.
+99 endpoints. Each reference file has its endpoints' params, fields and a sample call.
 
 | Call | What | Reference |
 | --- | --- | --- |
@@ -105,6 +110,9 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /perps/markets` | Markets | [perps](references/perps.md) |
 | `GET /perps/markets/{symbol}` | Market | [perps](references/perps.md) |
 | `GET /perps/prints` | Prints | [perps](references/perps.md) |
+| `GET /perps/positioning` | Live positioning | [perps](references/perps.md) |
+| `GET /perps/wallets` | Top wallets | [perps](references/perps.md) |
+| `GET /perps/wallets/{wallet}` | Wallet profile | [perps](references/perps.md) |
 | `GET /stocks/quotes` | Quotes | [stocks](references/stocks.md) |
 | `GET /stocks/bars` | Bars | [stocks](references/stocks.md) |
 | `GET /stocks/snapshot` | Market snapshot | [stocks](references/stocks.md) |
@@ -112,6 +120,8 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /stocks/short-interest` | Short interest | [stocks](references/stocks.md) |
 | `GET /stocks/short-volume` | Short volume | [stocks](references/stocks.md) |
 | `GET /stocks/corporate-actions` | Dividends and splits | [stocks](references/stocks.md) |
+| `GET /stocks/dna` | Stock DNA rankings | [stocks](references/stocks.md) |
+| `GET /stocks/dna/{symbol}` | Stock DNA detail | [stocks](references/stocks.md) |
 | `GET /fundamentals/profile` | Company profile | [fundamentals](references/fundamentals.md) |
 | `GET /fundamentals/income-statement` | Income statement | [fundamentals](references/fundamentals.md) |
 | `GET /fundamentals/balance-sheet` | Balance sheet | [fundamentals](references/fundamentals.md) |
@@ -132,6 +142,16 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /disclosures/institutions/{cik}` | Institution holdings | [disclosures](references/disclosures.md) |
 | `GET /disclosures/activists` | Activist stakes | [disclosures](references/disclosures.md) |
 | `GET /disclosures/congress` | Congress trades | [disclosures](references/disclosures.md) |
+| `GET /disclosures/funds` | Tracked hedge funds | [disclosures](references/disclosures.md) |
+| `GET /disclosures/funds/{slug}` | Tracked hedge fund book | [disclosures](references/disclosures.md) |
+| `GET /disclosures/congress/portfolios` | Congress portfolios | [disclosures](references/disclosures.md) |
+| `GET /disclosures/congress/portfolios/{slug}` | Congress member portfolio | [disclosures](references/disclosures.md) |
+| `GET /crowd/positioning` | Crowd positioning | [crowd](references/crowd.md) |
+| `GET /crowd/traders` | Top verified traders | [crowd](references/crowd.md) |
+| `GET /crowd/traders/{id}` | Verified trader | [crowd](references/crowd.md) |
+| `GET /crowd/activity` | Crowd activity tape | [crowd](references/crowd.md) |
+| `GET /takes` | List takes | [takes](references/takes.md) |
+| `GET /takes/{id}` | One take | [takes](references/takes.md) |
 | `GET /kpis` | KPIs | [kpis](references/kpis.md) |
 | `GET /kpis/definitions` | KPI definitions | [kpis](references/kpis.md) |
 | `GET /market/status` | Market status | [market](references/market.md) |
@@ -146,6 +166,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /signals` | List signals | [signals](references/signals.md) |
 | `GET /signals/{id}` | Signal | [signals](references/signals.md) |
 | `GET /signals/performance` | Signal performance | [signals](references/signals.md) |
+| `GET /signals/regime` | Market regime | [signals](references/signals.md) |
 | `GET /insights/market` | Market digest | [insights](references/insights.md) |
 | `GET /insights/movers` | Why it's moving | [insights](references/insights.md) |
 | `GET /probabilities` | List questions | [probabilities](references/probabilities.md) |
@@ -160,6 +181,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /account/portfolio` | Your portfolio | [account](references/account.md) |
 | `GET /account/portfolio/trades` | Your trades | [account](references/account.md) |
 | `GET /account/portfolio/factors` | Your factors | [account](references/account.md) |
+| `GET /account/portfolio/versus` | Portfolio vs market | [account](references/account.md) |
 | `GET /account/backtests` | Your backtests | [account](references/account.md) |
 | `GET /account/backtests/{id}` | A backtest | [account](references/account.md) |
 | `GET /account/dashboards` | Your dashboards | [account](references/account.md) |

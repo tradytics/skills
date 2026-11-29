@@ -6,7 +6,7 @@ Send your API key in the URL as the `apiKey` query parameter.
 https://tradytics.com/api/public/v1/options/flow?symbol=NVDA&apiKey=tdy_3cK...
 ```
 
-Your key is on the [API keys](https://tradytics.com/developer/keys) page, readable any time. Every plan can call every dataset. The libraries add it for you.
+Your key is on the [API keys](https://tradytics.com/developer/keys) page, readable any time. Every plan can call every dataset (today's live stock perpetuals require Pro or x402). The libraries add it for you.
 
 ## Scopes
 
@@ -16,6 +16,7 @@ A key opens only the data its scopes cover. A call outside them answers `403 mis
 | --- | --- |
 | `options` | Options flow, contracts and chains, dealer positioning, volatility |
 | `darkpool` | Dark pool prints, levels and daily totals |
+| `perps` | Stock perpetual markets and prints (today live on Pro; latest completed session on Free/Plus) |
 | `market` | Stocks, the market, calendars, news, symbols and insights |
 | `research` | Fundamentals, filings, disclosures and KPIs |
 | `scanner` | The stock screener |
@@ -33,11 +34,11 @@ A key opens only the data its scopes cover. A call outside them answers `403 mis
 
 # Rate limits
 
-Every account can use every dataset. Free gets 5 calls a minute and 50 a day. Plus gets 10 calls a minute and 1,000 a day. Pro gets 300 calls a minute and 50,000 a day. All keys and MCP connections share one account allowance.
+Every account can call every market dataset (today's live stock perpetuals require Pro or x402). Free gets 5 calls a minute and 50 a day. Plus gets 10 calls a minute and 1,000 a day. Pro gets 300 calls a minute and 50,000 a day. All keys and MCP connections share one account allowance.
 
 The minute limit counts every call. The daily quota counts answered calls only: errors are handed back. The day resets at 00:00 UTC.
 
-See [Tradytics pricing](https://tradytics.com/learn/tradytics-pricing) for plan details. For commercial use, redistribution or higher-volume access, see [Enterprise](https://tradytics.com/enterprise).
+See [Pricing and limits](https://tradytics.com/docs/pricing) for plan comparisons, [Datasets and coverage](https://tradytics.com/docs/coverage) for freshness and history depth, or [Enterprise](https://tradytics.com/enterprise) for commercial redistribution.
 
 ## Headers
 

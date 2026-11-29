@@ -83,3 +83,63 @@ Opening and adding prints, newest first. A print is one order group, a sweep or 
 | `wallet` | string | The trader's on-chain address (pseudonymous). |
 
 Request: `GET https://tradytics.com/api/public/v1/perps/prints?symbol=NVDA&limit=5&apiKey=YOUR_API_KEY`
+
+## Live positioning
+
+`GET /perps/positioning` (scope `perps`)
+
+Current marked open exposure across profitable stock perpetual traders with verified 30-day ticker records, largest gross notional first. Requires Pro or pay-per-call.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `symbol` | query | string | One ticker. Default every market. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `symbol, sector` | string | Ticker and sector. |
+| `long_usd, short_usd, net_usd` | number | Marked long, short and net open exposure in USD. |
+| `wallets, unverified_wallets` | integer | Verified profitable wallets counted, and additional wallets without a full 30-day record. |
+| `positions[]` | array | Up to 5 largest open positions: `wallet`, `price_unit` (`share` or `valuation_bn`), `value_usd` (signed directional notional), `entry` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.). |
+
+Request: `GET https://tradytics.com/api/public/v1/perps/positioning?apiKey=YOUR_API_KEY`
+
+## Top wallets
+
+`GET /perps/wallets` (scope `perps`, cursor-paged)
+
+Top profitable stock perpetual traders ranked by 30-day realized PnL after fees. Pro reads live rankings; other plans read the latest completed New York session.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `limit` | query | integer | Rows per page, up to 100. Default `25`. |
+| `cursor` | query | string | `next_cursor` from the previous page. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `wallet` | string | The trader's on-chain address (pseudonymous). |
+| `pnl_30d_usd, volume_30d_usd` | number | 30-day realized PnL after fees and traded notional volume, USD. |
+| `rating` | number | Composite trader rating score. |
+| `closed_positions, wins` | integer | Completed positions and profitable positions in the 30-day window. |
+| `win_rate` | number | Profitable share of completed positions, decimal. |
+| `since, through` | string | Start and end timestamps of the 30-day record, UTC. |
+
+Request: `GET https://tradytics.com/api/public/v1/perps/wallets?limit=10&apiKey=YOUR_API_KEY`
+
+## Wallet profile
+
+`GET /perps/wallets/{wallet}` (scope `perps`)
+
+One stock perpetual trader's 30-day record, open positions valued at latest mark, and recent prints. Requires Pro or pay-per-call.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `wallet` | path | string | The trader's 42-character `0x` wallet address. Required. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `wallet` | string | The trader's on-chain address (pseudonymous). |
+| `record` | object | `label`, `account_value_usd`, `pnl_30d_usd`, `volume_30d_usd`, `fills_30d`, `closed_positions`, `wins`, `win_rate`, `maker_share`, `median_hold_seconds`, `stats_from`, `updated_at`. |
+| `positions[]` | array | Open stock perpetual positions: `symbol`, `name`, `kind`, `price_unit` (`share` or `valuation_bn`), `size`, `entry` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.), `mark` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.), `leverage`, `liquidation_price`, `margin_usd`, `value_usd`, `unrealized_pnl_usd`, `updated_at`. |
+| `activity[]` | array | Latest stock perpetual prints: `id`, `time`, `symbol`, `name`, `kind`, `price_unit` (`share` or `valuation_bn`), `role`, `side`, `action`, `price` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.), `size`, `value_usd`, `position_before`, `position_after`. |
+
+Request: `GET https://tradytics.com/api/public/v1/perps/wallets/{wallet}?apiKey=YOUR_API_KEY`

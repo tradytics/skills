@@ -168,3 +168,89 @@ Request: `GET https://tradytics.com/api/public/v1/disclosures/activists?form=13d
 | `link` | string | The report. |
 
 Request: `GET https://tradytics.com/api/public/v1/disclosures/congress?symbol=NVDA&apiKey=YOUR_API_KEY`
+
+## Tracked hedge funds
+
+`GET /disclosures/funds` (scope `research`, cursor-paged)
+
+Tracked 13F hedge fund copy portfolios with CAGR vs SPY, multi-year returns, max drawdown, AUM, top holdings and latest quarter top buys and sells.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `sort` | query | string | `cagr`, `return_1y`, `return_3y`, `return_5y`, `return_since` or `value_usd`. Default `cagr`. |
+| `limit` | query | integer | Rows per page, up to 100. Default `50`. |
+| `cursor` | query | string | `next_cursor` from the previous page. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `slug, name, manager, quarter, start_date, as_of` | string | Fund slug, name, manager, latest 13F quarter end, inception date and as-of date. |
+| `value_usd, positions, top20_weight` | number | Latest reported 13F equity value in USD, position count and weight in top 20 holdings (decimal). |
+| `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio returns, SPY CAGR benchmark and max drawdown (decimals), plus tracked years. |
+| `top_holdings[]` | array | Top 5 positions: `symbol` and `weight` (decimal). |
+| `top_buys[], top_sells[]` | array | Largest quarter-over-quarter buys/new stakes and trims/exits: `symbol`, `weight`, `change`, `shares_change`. |
+
+Request: `GET https://tradytics.com/api/public/v1/disclosures/funds?limit=10&apiKey=YOUR_API_KEY`
+
+## Tracked hedge fund book
+
+`GET /disclosures/funds/{slug}` (scope `research`)
+
+One tracked hedge fund's performance stats, full latest 13F holdings with weights and quarter-over-quarter changes, top buys/sells and fully sold positions.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `slug` | path | string | Fund slug, e.g. `berkshire-hathaway`. Required. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `slug, name, manager, quarter, filed_date, start_date, as_of` | string | Fund identity, latest 13F quarter, filing date and track dates. |
+| `value_usd, positions, top20_weight` | number | Reported 13F equity value in USD, position count and top 20 concentration. |
+| `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio performance vs SPY (decimals). |
+| `top_holdings[], top_buys[], top_sells[]` | array | Top 5 positions and biggest QoQ buys and sells. |
+| `holdings[]` | array | Full latest 13F book: `symbol`, `name`, `weight`, `shares`, `estimated_value_usd`, `change` (`new`, `added`, `trimmed`, `held`), `shares_change`. |
+| `sold[]` | array | Positions completely exited since the prior quarter: `symbol`, `name`. |
+
+Request: `GET https://tradytics.com/api/public/v1/disclosures/funds/berkshire-hathaway?apiKey=YOUR_API_KEY`
+
+## Congress portfolios
+
+`GET /disclosures/congress/portfolios` (scope `research`, cursor-paged)
+
+Top 50 tracked Congress member copy portfolios ranked by CAGR or disclosed stock volume, with returns vs SPY and recent top buys and sells.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `chamber` | query | string | `house` or `senate`. Default both. |
+| `sort` | query | string | `cagr`, `return_1y`, `return_3y`, `return_since` or `volume_usd`. Default `cagr`. |
+| `limit` | query | integer | Rows per page, up to 100. Default `50`. |
+| `cursor` | query | string | `next_cursor` from the previous page. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `slug, name, party, state, chamber, start_date, as_of, last_trade_date` | string | Member slug, identity, chamber and track dates. |
+| `volume_usd, positions, trades_count, top20_weight` | number | Disclosed stock trade dollar volume, current estimated holdings count, trades count and top 20 concentration. |
+| `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio returns vs SPY (decimals). |
+| `top_holdings[], top_buys[], top_sells[]` | array | Top 5 estimated holdings (`symbol`, `weight`) and 1Y top buys/sells (`symbol`, `estimated_usd`). |
+
+Request: `GET https://tradytics.com/api/public/v1/disclosures/congress/portfolios?limit=10&apiKey=YOUR_API_KEY`
+
+## Congress member portfolio
+
+`GET /disclosures/congress/portfolios/{slug}` (scope `research`)
+
+One Congress member's copy-portfolio stats, estimated current holdings and disclosed trades with post-disclosure returns vs SPY.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `slug` | path | string | Member slug, e.g. `nancy-pelosi`. Required. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `slug, name, party, state, chamber, start_date, as_of, last_trade_date` | string | Member identity and track dates. |
+| `volume_usd, positions, trades_count, top20_weight` | number | Disclosed dollar volume and portfolio counts. |
+| `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio returns vs SPY (decimals). |
+| `top_holdings[], top_buys[], top_sells[]` | array | Top 5 holdings and 1Y top buys/sells. |
+| `holdings[]` | array | Estimated current holdings: `symbol`, `name`, `weight`. |
+| `trades[]` | array | Disclosed trades: `transaction_date`, `disclosure_date`, `symbol`, `type`, `option`, `amount`, `amount_min_usd`, `amount_max_usd`, `owner`, `return`, `spy_return`. |
+
+Request: `GET https://tradytics.com/api/public/v1/disclosures/congress/portfolios/nancy-pelosi?apiKey=YOUR_API_KEY`

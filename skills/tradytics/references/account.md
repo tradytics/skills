@@ -51,6 +51,21 @@ Your book's [risk by source](https://tradytics.com/learn/tradytics-portfolio-fac
 
 Request: `GET https://tradytics.com/api/public/v1/account/portfolio/factors?apiKey=YOUR_API_KEY`
 
+## Portfolio vs market
+
+`GET /account/portfolio/versus` (scope `account`)
+
+Your portfolio compared metric by metric (valuation, margins, growth, leverage, volatility, options flow and dark pool) against the cap-weighted US market and its typical stock. `404 not_connected` before a brokerage is linked.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `as_of, empty` | mixed | Base scan date and whether the book has no priced holdings. |
+| `metrics[]` | array | `metric`, `portfolio`, `market` (cap-weighted US market), `typical` (median stock) and `coverage` (share of portfolio weight covered, decimal). |
+| `holdings[]` | array | `symbol`, `weight`, `fund` (whether looked through as an ETF/fund) and `values` (per-metric readings). |
+| `unmodeled` | object | `symbols` and `weight` of non-company holdings (bonds, commodities, crypto) left out of company metrics. |
+
+Request: `GET https://tradytics.com/api/public/v1/account/portfolio/versus?apiKey=YOUR_API_KEY`
+
 ## Your backtests
 
 `GET /account/backtests` (scope `account`)
