@@ -25,7 +25,7 @@ npx skills add tradytics/skills
 
 ## Use it
 
-Ask in plain words: what the options flow says about NVDA today, where SPY's gamma walls are, the largest dark pool prints in TSLA this week, who reports earnings this week, or why a stock is moving. Claude answers from the Tradytics connector's tools. In code, the `tradytics` skill teaches the agent all 92 endpoints of the [Tradytics API](https://tradytics.com/docs), their parameters and fields.
+Ask in plain words: what the options flow says about NVDA today, where SPY's gamma walls are, the largest dark pool prints in TSLA this week, who reports earnings this week, or why a stock is moving. Claude answers from the Tradytics connector's tools. In code, the `tradytics` skill teaches the agent all 89 endpoints of the [Tradytics API](https://tradytics.com/docs), their parameters and fields.
 
 | Piece | What it does |
 | --- | --- |

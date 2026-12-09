@@ -1,6 +1,6 @@
 ---
 name: tradytics
-description: "Pull live and historical market data from the Tradytics API: smart-aggregated options flow (multi-fill sweeps, splits and unusual activity), dark pool prints and levels, dealer gamma and delta exposure, option chains, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened or analyzed, or writes code against the Tradytics API or its Python/JavaScript SDKs."
+description: "Pull live and historical market data from the Tradytics API: smart-aggregated options flow (multi-fill sweeps, splits and unusual activity), dark pool prints and levels, dealer gamma and delta exposure, options contract analytics and open interest, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened or analyzed, or writes code against the Tradytics API or its Python/JavaScript SDKs."
 ---
 
 # Tradytics API
@@ -63,7 +63,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | Unusual options activity | `GET /options/unusual?limit=20` | [options-flow](references/options-flow.md) |
 | Gamma walls, flip and max pain | `GET /options/exposure?symbol=SPY&greek=gamma` | [options-positioning](references/options-positioning.md) |
 | IV, expected move and skew | `GET /options/volatility?symbol=NVDA` | [options-volatility](references/options-volatility.md) |
-| Option chain near the money | `GET /options/chain?symbol=AAPL&max_dte=30&min_otm_pct=-5&max_otm_pct=5` | [options-contracts](references/options-contracts.md) |
+| Screen options contracts by OI and Greeks | `GET /options/contracts?symbol=AAPL&max_dte=30&min_otm_pct=-5&max_otm_pct=5` | [options-contracts](references/options-contracts.md) |
 | Dark pool levels | `GET /darkpool/levels?symbol=AAPL&window=20` | [darkpool](references/darkpool.md) |
 | Largest dark pool prints | `GET /darkpool/prints?symbol=TSLA&sort=notional&limit=20` | [darkpool](references/darkpool.md) |
 | Stock technicals and moving averages | `GET /stocks/technicals?symbol=AAPL` | [stocks](references/stocks.md) |
@@ -83,7 +83,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 
 ## Endpoints
 
-92 endpoints. Each reference file has its endpoints' params, fields and a sample call.
+89 endpoints. Each reference file has its endpoints' params, fields and a sample call.
 
 | Call | What | Reference |
 | --- | --- | --- |
@@ -93,11 +93,8 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /options/flow/leaders` | Flow leaders | [options-flow](references/options-flow.md) |
 | `GET /options/flow/strikes` | Flow by strike | [options-flow](references/options-flow.md) |
 | `GET /options/unusual` | Unusual contracts | [options-flow](references/options-flow.md) |
-| `GET /options/chain` | Option chain | [options-contracts](references/options-contracts.md) |
 | `GET /options/expirations` | Expirations | [options-contracts](references/options-contracts.md) |
 | `GET /options/contracts` | Contracts | [options-contracts](references/options-contracts.md) |
-| `GET /options/contracts/{contract}` | Contract | [options-contracts](references/options-contracts.md) |
-| `GET /options/contracts/{contract}/bars` | Contract bars | [options-contracts](references/options-contracts.md) |
 | `GET /options/open-interest` | Open interest | [options-contracts](references/options-contracts.md) |
 | `GET /options/exposure` | Dealer exposure | [options-positioning](references/options-positioning.md) |
 | `GET /options/exposure/history` | Exposure history | [options-positioning](references/options-positioning.md) |

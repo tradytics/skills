@@ -1,48 +1,6 @@
 # Options contracts
 
-Every listed contract with quotes, [greeks](https://tradytics.com/learn/options-greeks-explained) and IV, the market-wide contract screener, one contract's bars and open interest by strike or expiry.
-
-## Option chain
-
-`GET /options/chain` (scope `options`, cursor-paged)
-
-A symbol's standard contracts (100 shares) with quotes, volume, [open interest](https://tradytics.com/learn/what-is-open-interest), IV and greeks, live (refreshed every 30 seconds) or any session since 2026-11-06 at its close. Sorted by expiry, strike, calls first.
-
-| Param | In | Type | Description |
-| --- | --- | --- | --- |
-| `symbol` | query | string | Underlying, e.g. `AAPL`. Required. |
-| `expiry` | query | string | One expiry, `YYYY-MM-DD`. |
-| `type` | query | string | `call` or `put`. |
-| `min_dte` | query | integer | Fewest days to expiry. |
-| `max_dte` | query | integer | Most days to expiry. |
-| `min_otm_pct` | query | number | Least [out of the money](https://tradytics.com/learn/itm-atm-otm), % (negative is in the money). |
-| `max_otm_pct` | query | number | Most out of the money, %. |
-| `min_delta` | query | number | Lowest absolute delta, 0 to 1. |
-| `max_delta` | query | number | Highest absolute delta, 0 to 1. |
-| `min_strike` | query | number | Lowest strike. |
-| `max_strike` | query | number | Highest strike. |
-| `date` | query | string | A past session, `YYYY-MM-DD`: as it stood at the close. Default the latest. |
-| `limit` | query | integer | Rows per page, up to 1000. Default `100`. |
-| `cursor` | query | string | `next_cursor` from the previous page. |
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `contract` | string | OCC symbol. |
-| `type` | string | `call` or `put`. |
-| `strike` | number | Strike. |
-| `expiry` | string | Expiration, `YYYY-MM-DD`. |
-| `dte` | integer | Calendar days to expiry. |
-| `bid, ask, mid` | number | The quote; null without an offer. |
-| `last` | number | Last trade. |
-| `volume` | integer | Contracts traded in the session. |
-| `open_interest` | integer | Open contracts as of the session before. |
-| `iv` | number | [Implied volatility](https://tradytics.com/learn/what-is-implied-volatility). Black-Scholes on the mid with a 4% rate and an underlying price matched to the quote. Stored chains estimate carry from put-call parity. Live views use zero carry and return null when aligned inputs are unavailable. |
-| `delta, gamma, theta, vega` | number | [Greeks](https://tradytics.com/learn/options-greeks-explained); theta per day, vega per vol point. |
-| `underlying_price` | number | The underlying price at the quote time. A dated chain gives the stored session close. |
-| `underlying_price_at` | string | UTC time of the underlying price, when available for a live quote. |
-| `updated_at` | string | Time of the quote, UTC. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/chain?symbol=SPY&max_dte=7&min_otm_pct=-1&max_otm_pct=1&apiKey=YOUR_API_KEY`
+Listed expirations, the market-wide options contract screener with [greeks](https://tradytics.com/learn/options-greeks-explained), IV and vol/OI ratios, and [open interest](https://tradytics.com/learn/what-is-open-interest) by strike or expiry.
 
 ## Expirations
 
@@ -68,25 +26,24 @@ Request: `GET https://tradytics.com/api/public/v1/options/expirations?symbol=TSL
 
 `GET /options/contracts` (scope `options`, cursor-paged)
 
-Contracts of the ~4,000 most traded stocks and ETFs at the latest close (or `date`'s), ranked by [volume, premium](https://tradytics.com/learn/options-premium-vs-contracts), IV, open interest or the change in either: the [options screener](https://tradytics.com/learn/options-market-data-api).
+Option contracts across US stocks, ETFs and indices at the latest close (or `date`'s), ranked by open interest, open interest change, IV, IV change or vol/OI ratio: the [options screener](https://tradytics.com/learn/options-market-data-api).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
 | `symbol` | query | string | Comma-separated underlyings, up to 100. Default the whole market. |
-| `sort` | query | string | `volume`, `premium`, `iv`, `iv_change`, `open_interest` or `open_interest_change`. Default `volume`. |
+| `sort` | query | string | `open_interest`, `open_interest_change`, `iv`, `iv_change` or `volume_to_open_interest`. Default `open_interest`. |
 | `order` | query | string | `desc` or `asc`. Default `desc`. |
 | `type` | query | string | `call` or `put`. |
 | `expiry` | query | string | One expiry, `YYYY-MM-DD`. |
 | `min_dte` | query | integer | Fewest days to expiry. |
 | `max_dte` | query | integer | Most days to expiry. |
+| `min_strike` | query | number | Lowest strike. |
+| `max_strike` | query | number | Highest strike. |
 | `min_otm_pct` | query | number | Least [out of the money](https://tradytics.com/learn/itm-atm-otm), % (negative is in the money). |
 | `max_otm_pct` | query | number | Most out of the money, %. |
 | `min_delta` | query | number | Lowest absolute delta, 0 to 1. |
 | `max_delta` | query | number | Highest absolute delta, 0 to 1. |
-| `min_volume` | query | integer | Fewest contracts traded. |
 | `min_open_interest` | query | integer | Least open interest. |
-| `min_price` | query | number | Lowest mid (the last trade without a quote). |
-| `max_price` | query | number | Highest mid. |
 | `date` | query | string | A past session, `YYYY-MM-DD`: as it stood at the close. Default the latest. |
 | `limit` | query | integer | Rows per page, up to 1000. Default `100`. |
 | `cursor` | query | string | `next_cursor` from the previous page. |
@@ -99,85 +56,15 @@ Contracts of the ~4,000 most traded stocks and ETFs at the latest close (or `dat
 | `strike` | number | Strike. |
 | `expiry` | string | Expiration, `YYYY-MM-DD`. |
 | `dte` | integer | Calendar days to expiry. |
-| `underlying_price` | number | The stock's close. |
-| `otm_pct` | number | Out of the money, % (negative is in the money). |
-| `bid, ask, mid` | number | The quote; null without an offer. |
-| `last` | number | Last trade. |
-| `vwap` | number | The session's volume-weighted price. |
-| `volume` | integer | Contracts traded. |
-| `premium_usd` | integer | Dollars traded. |
+| `otm_pct` | number | Out of the money, % rounded to the nearest 0.5% (negative is in the money). |
 | `open_interest` | integer | Open contracts as of the session before. |
 | `open_interest_change` | integer | Change since the session before. |
 | `volume_to_open_interest` | number | [Volume over open interest](https://tradytics.com/learn/volume-vs-open-interest). |
 | `iv_change` | number | IV change since the session before. |
-| `iv` | number | [Implied volatility](https://tradytics.com/learn/what-is-implied-volatility). Black-Scholes on the mid with a 4% rate and an underlying price matched to the quote. Stored chains estimate carry from put-call parity. Live views use zero carry and return null when aligned inputs are unavailable. |
+| `iv` | number | [Implied volatility](https://tradytics.com/learn/what-is-implied-volatility). Black-Scholes with carry estimated from put-call parity. |
 | `delta, gamma, theta, vega` | number | [Greeks](https://tradytics.com/learn/options-greeks-explained); theta per day, vega per vol point. |
 
-Request: `GET https://tradytics.com/api/public/v1/options/contracts?sort=premium&limit=5&apiKey=YOUR_API_KEY`
-
-## Contract
-
-`GET /options/contracts/{contract}` (scope `options`)
-
-One contract with its latest quote, trades and open interest. It uses the saved closing quote outside regular hours or while waiting for a new two-sided quote. IV and [greeks](https://tradytics.com/learn/options-greeks-explained) use the official stock close for that snapshot.
-
-| Param | In | Type | Description |
-| --- | --- | --- | --- |
-| `contract` | path | string | OCC symbol, e.g. `SPY271217C00750000` (`O:` prefix optional). Required. |
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `contract` | string | OCC symbol. |
-| `symbol` | string | Underlying. |
-| `type` | string | `call` or `put`. |
-| `strike` | number | Strike. |
-| `expiry` | string | Expiration, `YYYY-MM-DD`. |
-| `dte` | integer | Calendar days to expiry. |
-| `shares_per_contract` | integer | Shares delivered. |
-| `adjusted` | boolean | A non-standard deliverable after a split, spin-off or special dividend (BABA2: 100 shares and $95): no IV, greeks or break-even. |
-| `bid, ask, mid` | number | The quote; null without an offer. |
-| `last` | number | Last trade. |
-| `bid_size, ask_size` | integer | Contracts at the bid and ask. |
-| `last_size` | integer | Contracts in the last trade. |
-| `last_trade_at` | string | Time of the last trade, UTC. |
-| `open, high, low, close` | number | The session's prices. |
-| `previous_close` | number | The session before's close. |
-| `change_pct` | number | Change from `previous_close`, %. |
-| `volume` | integer | Contracts traded in the session. |
-| `open_interest` | integer | Open contracts as of the session before. |
-| `quote_source` | string | `vendor` for the vendor quote or `closing_snapshot` for the saved closing quote. Null if there is no quote. |
-| `underlying_price` | number | The underlying price matched to a vendor quote, or the official stock close for a saved quote. |
-| `underlying_price_at` | string | UTC time of the underlying price. For a closing snapshot, this is the regular session close. |
-| `iv, delta, gamma, theta, vega` | number | Black-Scholes on the mid at the option quote time for a vendor quote, or at the regular session close for a saved quote. Theta per day, vega per vol point. Null when inputs are unavailable. |
-| `break_even_price` | number | Strike plus (call) or minus (put) the mid. |
-| `updated_at` | string | Time of the quote, UTC. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/contracts/SPY271217C00750000?apiKey=YOUR_API_KEY`
-
-## Contract bars
-
-`GET /options/contracts/{contract}/bars` (scope `options`, cursor-paged)
-
-[OHLCV bars](https://tradytics.com/learn/options-market-data-api) with VWAP for one contract, oldest first. Without `from`: 5 days of `1m`, 10 of `5m`, 20 of `15m`, 60 of `1h`, a year of `1d`.
-
-| Param | In | Type | Description |
-| --- | --- | --- | --- |
-| `contract` | path | string | OCC symbol, e.g. `SPY271217C00750000` (`O:` prefix optional). Required. |
-| `timeframe` | query | string | `1m`, `5m`, `15m`, `1h` or `1d`. Default `1d`. |
-| `from` | query | string | Earliest bar, `YYYY-MM-DD` or an RFC 3339 time. |
-| `to` | query | string | Latest bar, `YYYY-MM-DD` or an RFC 3339 time. Default now. |
-| `limit` | query | integer | Rows per page, up to 5000. Default `500`. |
-| `cursor` | query | string | `next_cursor` from the previous page. |
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `time` | string | Bar start, UTC; daily bars carry the session date at 00:00 UTC. |
-| `open, high, low, close` | number | Prices. |
-| `volume` | integer | Contracts. |
-| `vwap` | number | Volume-weighted average price. |
-| `trades` | integer | Trades in the bar. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/contracts/SPY271217C00750000/bars?timeframe=1d&limit=5&apiKey=YOUR_API_KEY`
+Request: `GET https://tradytics.com/api/public/v1/options/contracts?sort=open_interest&limit=5&apiKey=YOUR_API_KEY`
 
 ## Open interest
 

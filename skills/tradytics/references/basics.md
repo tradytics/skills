@@ -14,7 +14,7 @@ A key opens only the data its scopes cover. A call outside them answers `403 mis
 
 | Scope | Covers |
 | --- | --- |
-| `options` | Options flow, contracts and chains, dealer positioning, volatility |
+| `options` | Options flow, contract analytics, dealer positioning, volatility |
 | `darkpool` | Dark pool prints, levels and daily totals |
 | `perps` | Stock perpetual markets and prints (today live on Pro; latest completed session on Free/Plus) |
 | `market` | Stocks, the market, calendars, news, symbols and insights |
