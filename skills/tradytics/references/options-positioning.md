@@ -31,7 +31,7 @@
 | `unit` | string | `usd_per_1pct_move` (gamma), `shares` (delta), `usd_per_vol_point` (vanna), `shares_per_day` (charm). |
 | `model` | string | [Who the dealers are short and long](https://tradytics.com/learn/how-tradytics-models-dealer-positioning). |
 | `total` | number | Net across the full result, before pagination. |
-| `levels` | object | `call_wall` and `put_wall` (the [call and put walls](https://tradytics.com/learn/call-wall-and-put-wall) in the view), `flip` (the [gamma flip](https://tradytics.com/learn/what-is-the-gamma-flip) within 5% of spot, else null), `max_pain` ([max pain](https://tradytics.com/learn/what-is-max-pain): the strike where the expiry's open contracts pay holders least: the expiry asked, else the nearest). |
+| `levels` | object | `call_wall` and `put_wall` (the [call and put walls](https://tradytics.com/learn/call-wall-and-put-wall): spot-sided open-interest gamma peaks at or above and at or below spot), `major_positive` and `major_negative` (the strikes with the largest positive and most negative net dealer gamma in the view, else null), `flip` (the [gamma flip](https://tradytics.com/learn/what-is-the-gamma-flip) within 5% of spot, else null), `max_pain` ([max pain](https://tradytics.com/learn/what-is-max-pain): the strike where the expiry's open contracts pay holders least: the expiry asked, else the nearest). |
 | `rows[]` | array | Rows ordered by strike or expiry. Each row contains call, put and net exposure. |
 | `next_cursor` | string | Cursor for the next page of rows, pinned to this run. Present when paging. Null on the last page. |
 | `next_url` | string | URL for the next page, without an API key. Present when paging. |

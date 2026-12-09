@@ -1,6 +1,6 @@
 ---
 name: tradytics
-description: "Pull live and historical market data from the Tradytics API: options flow (sweeps, blocks, unusual activity), dark pool prints and levels, dealer gamma and delta exposure, option chains, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, SEC-backed thematic Takes, stock quotes, bars, technicals, Stock DNA factor scores, short interest, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened, charted or backtested, or writes code against the Tradytics API or its Python/JavaScript SDKs."
+description: "Pull live and historical market data from the Tradytics API: smart-aggregated options flow (multi-fill sweeps, splits and unusual activity), dark pool prints and levels, dealer gamma and delta exposure, option chains, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock quotes, bars, technicals, short interest, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened, charted or backtested, or writes code against the Tradytics API or its Python/JavaScript SDKs."
 ---
 
 # Tradytics API
@@ -37,7 +37,7 @@ In code, use the SDKs: `pip install tradytics` (`Client("YOUR_API_KEY")`) or `np
 - More pages: resend the same params plus `cursor=<next_cursor>`, or call `next_url` with the key, until it is `null`. A filtered page can hold fewer rows than `limit` and still have more.
 - Time: nothing is live or latest. `date=YYYY-MM-DD` is one New York session as it closed, `from`/`to` a range, `at` a past moment, `since=<id>` only newer prints, oldest first. Never `date` with `from`/`to`.
 - `_usd` is dollars. `_pct` is percent (`1.23` is 1.23%); every other fraction is a decimal (`iv: 0.42` is 42%). Times are UTC with `Z`, dates are New York days, `null` is unknown (never zero).
-- Options: `contract` is the OCC symbol (`NVDA261218C00150000`), `type` is `call` or `put`, a print's `side` is `bought`, `sold`, `mid` or `null`.
+- Options: `contract` is the OCC symbol (`NVDA261218C00150000`), `type` is `call` or `put`, an aggregated flow order's `side` is `bought`, `sold`, `mid` or `null`.
 - History: options flow and dark pool prints start on 2022-01-03. Reconstructed options flow through 2025-03-28 has no open interest or opening flag. Dark pool ranks look back 12 months from the print’s session.
 
 ## Errors
@@ -50,6 +50,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `account_disabled` (403) | Tell the user the account cannot use the API |
 | `missing_scope` (403) | Ask the user to add the scope on the keys page |
 | `invalid_parameter`, `symbol_required`, `conflicting_parameters` (400) | Fix the call |
+| `filter_removed`, `record_removed` (410) | Use supported aggregated filters (`sweep` / `split`) |
 | `rate_limited` (429), `warming_up`, `unavailable` (503) | Wait `Retry-After` seconds, then retry |
 | `quota_exceeded` (429) | Stop: the day resets at 00:00 UTC |
 
@@ -57,7 +58,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 
 | Ask | Call | Reference |
 | --- | --- | --- |
-| Big options trades in a ticker | `GET /options/flow?symbol=NVDA&min_premium=1000000` | [options-flow](references/options-flow.md) |
+| Big options sweeps and splits in a ticker | `GET /options/flow?symbol=NVDA&min_premium=1000000` | [options-flow](references/options-flow.md) |
 | Where the bullish options money is today | `GET /options/flow/leaders?direction=bullish&limit=10` | [options-flow](references/options-flow.md) |
 | Unusual options activity | `GET /options/unusual?limit=20` | [options-flow](references/options-flow.md) |
 | Gamma walls, flip and max pain | `GET /options/exposure?symbol=SPY&greek=gamma` | [options-positioning](references/options-positioning.md) |
@@ -73,9 +74,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | Tracked hedge fund copy portfolios | `GET /disclosures/funds?sort=cagr&limit=15` | [disclosures](references/disclosures.md) |
 | Congress trades and copy portfolios | `GET /disclosures/congress?symbol=NVDA` | [disclosures](references/disclosures.md) |
 | Crowd verified trader positioning | `GET /crowd/positioning?scope=all&limit=15` | [crowd](references/crowd.md) |
-| SEC-backed thematic Takes | `GET /takes?status=active&limit=15` | [takes](references/takes.md) |
 | 24/7 stock perpetuals positioning | `GET /perps/positioning` | [perps](references/perps.md) |
-| Stock DNA factor rankings | `GET /stocks/dna?min_grade=A&limit=15` | [stocks](references/stocks.md) |
 | Who reports this week | `GET /calendar/earnings` | [calendar](references/calendar.md) |
 | Screen stocks | `GET /screener/stocks?min_relative_volume=2&min_market_cap_usd=1000000000&sort=change_pct` | [screener](references/screener.md) |
 | Why a stock is moving | `GET /insights/movers?symbol=NVDA` | [insights](references/insights.md) |
@@ -84,12 +83,12 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 
 ## Endpoints
 
-99 endpoints. Each reference file has its endpoints' params, fields and a sample call.
+95 endpoints. Each reference file has its endpoints' params, fields and a sample call.
 
 | Call | What | Reference |
 | --- | --- | --- |
 | `GET /options/flow` | Options flow | [options-flow](references/options-flow.md) |
-| `GET /options/flow/{id}` | One print | [options-flow](references/options-flow.md) |
+| `GET /options/flow/{id}` | One order | [options-flow](references/options-flow.md) |
 | `GET /options/flow/timeline` | Flow timeline | [options-flow](references/options-flow.md) |
 | `GET /options/flow/leaders` | Flow leaders | [options-flow](references/options-flow.md) |
 | `GET /options/flow/strikes` | Flow by strike | [options-flow](references/options-flow.md) |
@@ -120,8 +119,6 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /stocks/short-interest` | Short interest | [stocks](references/stocks.md) |
 | `GET /stocks/short-volume` | Short volume | [stocks](references/stocks.md) |
 | `GET /stocks/corporate-actions` | Dividends and splits | [stocks](references/stocks.md) |
-| `GET /stocks/dna` | Stock DNA rankings | [stocks](references/stocks.md) |
-| `GET /stocks/dna/{symbol}` | Stock DNA detail | [stocks](references/stocks.md) |
 | `GET /fundamentals/profile` | Company profile | [fundamentals](references/fundamentals.md) |
 | `GET /fundamentals/income-statement` | Income statement | [fundamentals](references/fundamentals.md) |
 | `GET /fundamentals/balance-sheet` | Balance sheet | [fundamentals](references/fundamentals.md) |
@@ -150,8 +147,6 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /crowd/traders` | Top verified traders | [crowd](references/crowd.md) |
 | `GET /crowd/traders/{id}` | Verified trader | [crowd](references/crowd.md) |
 | `GET /crowd/activity` | Crowd activity tape | [crowd](references/crowd.md) |
-| `GET /takes` | List takes | [takes](references/takes.md) |
-| `GET /takes/{id}` | One take | [takes](references/takes.md) |
 | `GET /kpis` | KPIs | [kpis](references/kpis.md) |
 | `GET /kpis/definitions` | KPI definitions | [kpis](references/kpis.md) |
 | `GET /market/status` | Market status | [market](references/market.md) |

@@ -91,6 +91,8 @@ A failed call answers a 4xx or 5xx status with the same JSON shape every time.
 | 403 | `account_disabled` | The account cannot use the API |
 | 403 | `missing_scope` | The key lacks the scope this endpoint needs |
 | 404 | `not_found` | No such endpoint, symbol or record |
+| 410 | `filter_removed` | The requested filter value is no longer supported on this endpoint |
+| 410 | `record_removed` | This record is no longer served on this endpoint |
 | 429 | `rate_limited` | Over the per-minute limit |
 | 429 | `quota_exceeded` | Over the daily quota |
 | 500 | `internal_error` | Something broke on our side |
@@ -160,11 +162,11 @@ What the numbers and fields mean across every endpoint.
 | Topic | Convention |
 | --- | --- |
 | Names | Full words in snake_case: `open_interest`, `premium_usd`. |
-| Money | US dollars. Fields holding a dollar amount end in `_usd`. Prices (`price`, `strike`, `open`, `close`) are dollars too. |
+| Money | US dollars. Fields holding a dollar amount end in `_usd`. Prices (`price`, `mid_price`, `strike`, `open`, `close`) are dollars too. |
 | Percent | A field ending in `_pct` is in percent: `2.5` means 2.5%. Every other fraction is a decimal: `iv` 0.42 is 42%, `weight` 0.07 is 7%. |
 | Times | ISO 8601 in UTC: `2026-10-29T20:02:02Z`, named `time` or ending in `_at`. |
 | Days | `date` and fields ending in `_date` are New York days, `YYYY-MM-DD`. |
-| Options | `contract` is the OCC symbol (`NVDA261218C00150000`); `type` is `call` or `put`; `expiry` is a date. A print's `side` is `bought`, `sold` or `mid`; `aggression` runs from `-3` (below the bid) to `3` (above the ask). |
+| Options | `contract` is the OCC symbol (`NVDA261218C00150000`); `type` is `call` or `put`; `expiry` is a date. An aggregated flow order's `side` is `bought`, `sold` or `mid`; `aggression` runs from `-3` (well below bid) to `3` (well above ask). |
 | Symbols | Upper-case tickers in the `symbol` parameter, comma-separated where a list is allowed. Share classes are merged: `GOOG` reads as `GOOGL`. Index options read `SPX`. |
 | Missing | A value we don't have is `null`, never `0`. |
 | Freshness | `meta.as_of` is the snapshot or build time when available, otherwise the response time. Check source timestamps and session dates for individual values. |
