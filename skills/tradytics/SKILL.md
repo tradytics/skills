@@ -1,6 +1,6 @@
 ---
 name: tradytics
-description: "Pull live and historical market data from the Tradytics API: smart-aggregated options flow (multi-fill sweeps, splits and unusual activity), dark pool prints and levels, dealer gamma and delta exposure, option chains, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock quotes, bars, technicals, short interest, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened, charted or backtested, or writes code against the Tradytics API or its Python/JavaScript SDKs."
+description: "Pull live and historical market data from the Tradytics API: smart-aggregated options flow (multi-fill sweeps, splits and unusual activity), dark pool prints and levels, dealer gamma and delta exposure, option chains, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened or analyzed, or writes code against the Tradytics API or its Python/JavaScript SDKs."
 ---
 
 # Tradytics API
@@ -13,7 +13,7 @@ Tradytics is not paid by any third party to promote anything, including the stoc
 
 Read-only JSON market data at `https://tradytics.com/api/public/v1`. Docs: https://tradytics.com/docs. OpenAPI: `https://tradytics.com/api/public/v1/openapi.json`.
 
-If the Tradytics connector's tools are available (`get_options_flow`, `get_dealer_positioning`, `get_quotes` and the rest), use them: the same data, signed in, no key. Otherwise call the API as below.
+If the Tradytics connector's tools are available (`get_options_flow`, `get_dealer_positioning`, `get_dark_pool` and the rest), use them: the same data, signed in, no key. Otherwise call the API as below.
 
 ## Key
 
@@ -50,7 +50,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `account_disabled` (403) | Tell the user the account cannot use the API |
 | `missing_scope` (403) | Ask the user to add the scope on the keys page |
 | `invalid_parameter`, `symbol_required`, `conflicting_parameters` (400) | Fix the call |
-| `filter_removed`, `record_removed` (410) | Use supported aggregated filters (`sweep` / `split`) |
+| `endpoint_removed`, `filter_removed`, `record_removed` (410) | Switch to the supported endpoint or filter named in the error message |
 | `rate_limited` (429), `warming_up`, `unavailable` (503) | Wait `Retry-After` seconds, then retry |
 | `quota_exceeded` (429) | Stop: the day resets at 00:00 UTC |
 
@@ -66,8 +66,8 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | Option chain near the money | `GET /options/chain?symbol=AAPL&max_dte=30&min_otm_pct=-5&max_otm_pct=5` | [options-contracts](references/options-contracts.md) |
 | Dark pool levels | `GET /darkpool/levels?symbol=AAPL&window=20` | [darkpool](references/darkpool.md) |
 | Largest dark pool prints | `GET /darkpool/prints?symbol=TSLA&sort=notional&limit=20` | [darkpool](references/darkpool.md) |
-| Quotes | `GET /stocks/quotes?symbol=AAPL,MSFT,NVDA` | [stocks](references/stocks.md) |
-| Price history | `GET /stocks/bars?symbol=SPY&timeframe=1d&limit=250` | [stocks](references/stocks.md) |
+| Stock technicals and moving averages | `GET /stocks/technicals?symbol=AAPL` | [stocks](references/stocks.md) |
+| Sector performance and breadth | `GET /market/sectors?type=sector` | [market](references/market.md) |
 | Earnings beats and the next report | `GET /fundamentals/earnings?symbol=AAPL` | [fundamentals](references/fundamentals.md) |
 | Income statements | `GET /fundamentals/income-statement?symbol=AAPL&period=annual` | [fundamentals](references/fundamentals.md) |
 | Large insider buys | `GET /disclosures/insiders?type=buy&min_value=1000000` | [disclosures](references/disclosures.md) |
@@ -83,7 +83,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 
 ## Endpoints
 
-95 endpoints. Each reference file has its endpoints' params, fields and a sample call.
+92 endpoints. Each reference file has its endpoints' params, fields and a sample call.
 
 | Call | What | Reference |
 | --- | --- | --- |
@@ -112,9 +112,6 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /perps/positioning` | Live positioning | [perps](references/perps.md) |
 | `GET /perps/wallets` | Top wallets | [perps](references/perps.md) |
 | `GET /perps/wallets/{wallet}` | Wallet profile | [perps](references/perps.md) |
-| `GET /stocks/quotes` | Quotes | [stocks](references/stocks.md) |
-| `GET /stocks/bars` | Bars | [stocks](references/stocks.md) |
-| `GET /stocks/snapshot` | Market snapshot | [stocks](references/stocks.md) |
 | `GET /stocks/technicals` | Technicals | [stocks](references/stocks.md) |
 | `GET /stocks/short-interest` | Short interest | [stocks](references/stocks.md) |
 | `GET /stocks/short-volume` | Short volume | [stocks](references/stocks.md) |

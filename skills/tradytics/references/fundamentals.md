@@ -1,12 +1,12 @@
 # Fundamentals
 
-Every US filer's [income statements, balance sheets and cash flow](https://tradytics.com/learn/stock-market-data-api) since 2009, built from its own filings the day they are filed, ratios at the price now or any close, and what analysts expect, report by report.
+Every US filer's [income statements, balance sheets and cash flow](https://tradytics.com/learn/stock-market-data-api) since 2009, built from its own filings the day they are filed, valuation and financial ratios through the latest session, and what analysts expect, report by report.
 
 ## Company profile
 
 `GET /fundamentals/profile` (scope `research`)
 
-The company, its size and its [valuation](https://tradytics.com/learn/tradytics-research-pages) at the price now.
+The company, its size and its [valuation](https://tradytics.com/learn/tradytics-research-pages).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -24,9 +24,7 @@ The company, its size and its [valuation](https://tradytics.com/learn/tradytics-
 | `website` | string | Company site. |
 | `ipo_date` | string | First trading day, `YYYY-MM-DD`. |
 | `is_etf` | boolean | Whether it is a fund. |
-| `price` | number | Price now, as `/stocks/quotes` has it. |
-| `price_date` | string | Session of the price. |
-| `market_cap_usd, enterprise_value_usd` | number | Market cap (every share class) and enterprise value at that price. |
+| `market_cap_usd, enterprise_value_usd` | number | Market cap (every share class) and enterprise value. |
 | `shares_outstanding, float_shares` | integer | Shares outstanding and free float. |
 | `valuation` | object | `pe`, `forward_pe` (on the next fiscal year's average EPS estimate), `ps`, `pb`, `ev_to_ebitda`. |
 | `margins` | object | `gross`, `operating`, `net` over the trailing twelve months, decimals. |
@@ -222,7 +220,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/cash-flow?symbol=
 
 `GET /fundamentals/ratios` (scope `research`, cursor-paged)
 
-[Valuation, margin, return and balance sheet ratios](https://tradytics.com/learn/tradytics-research-pages) on the trailing twelve months: at the price now, or at each close since 2009 with `from` and `to`, on the statements on file that day.
+[Valuation, margin, return and balance sheet ratios](https://tradytics.com/learn/tradytics-research-pages) on the trailing twelve months: the latest session, or historical sessions since 2009 with `from` and `to`, on the statements on file that day.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -236,7 +234,6 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/cash-flow?symbol=
 | --- | --- | --- |
 | `symbol` | string | Ticker. |
 | `date` | string | Session, `YYYY-MM-DD`. |
-| `price` | number | Price now, as `/stocks/quotes` has it, or the close. |
 | `market_cap_usd` | number | Market cap across all share classes. Historical values use the close and filed shares, with the historical issuer market cap series for Berkshire Hathaway. |
 | `enterprise_value_usd` | number | Market cap plus total debt less cash and equivalents. |
 | `eps` | number | Trailing net income to common per share outstanding, $. |
@@ -249,7 +246,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/cash-flow?symbol=
 | `debt_to_equity` | number | Total debt over stockholders' equity. |
 | `current_ratio, quick_ratio, cash_ratio` | number | Current assets; cash, short-term investments and receivables; and cash, over current liabilities. |
 | `free_cash_flow_usd` | number | Trailing free cash flow. |
-| `average_volume` | integer | Average daily volume of the 30 sessions to the date, shares (`null` at the price now). |
+| `average_volume` | integer | Average daily volume of the 30 sessions to the date, shares (`null` on the latest session). |
 
 Request: `GET https://tradytics.com/api/public/v1/fundamentals/ratios?symbol=AAPL&apiKey=YOUR_API_KEY`
 

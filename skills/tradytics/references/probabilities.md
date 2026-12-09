@@ -21,7 +21,7 @@ Every [live question](https://tradytics.com/learn/prediction-market-data-api) wi
 | `source` | string | `kalshi` or `polymarket`. |
 | `symbol, name` | string | The underlying, e.g. `SPX`, `NVDA`. |
 | `resolves_at` | string | When it resolves, UTC. |
-| `underlying_price` | number | The underlying's price. |
+| `underlying_price` | number | Index level for index questions (`SPX`, `NDX`, `RUT`, `VIX`); null for single stocks. |
 | `report_date, report_timing` | string | Earnings questions: the report day, `before_open` or `after_close`. |
 | `outcomes[]` | array | `market` (Kalshi ticker or Polymarket condition id), `label`, `kind`, `level`, `level_high`, `resolves_at`, `chance` (0.62 is 62%). |
 | `distribution` | object | `kind` and `bins` (`low`, `high`, `chance`): the crowd's distribution of the outcome. |
@@ -44,7 +44,7 @@ One open question with every outcome, and for an [earnings question](https://tra
 | `source` | string | `kalshi` or `polymarket`. |
 | `symbol, name` | string | The underlying, e.g. `SPX`, `NVDA`. |
 | `resolves_at` | string | When it resolves, UTC. |
-| `underlying_price` | number | The underlying's price. |
+| `underlying_price` | number | Index level for index questions (`SPX`, `NDX`, `RUT`, `VIX`); null for single stocks. |
 | `report_date, report_timing` | string | Earnings questions: the report day, `before_open` or `after_close`. |
 | `outcomes[]` | array | `market` (Kalshi ticker or Polymarket condition id), `label`, `kind`, `level`, `level_high`, `resolves_at`, `chance` (0.62 is 62%). |
 | `distribution` | object | `kind` and `bins` (`low`, `high`, `chance`): the crowd's distribution of the outcome. |

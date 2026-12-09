@@ -54,7 +54,7 @@ Request: `GET https://tradytics.com/api/public/v1/market/breadth?apiKey=YOUR_API
 
 `GET /market/sectors` (scope `market`)
 
-The 11 [sectors](https://tradytics.com/learn/stock-market-data-api) through their SPDR ETFs, or investing themes as equal-weight baskets. Daily moves, member counts and rankings use quotes from the session in `meta.date`.
+The 11 [sectors](https://tradytics.com/learn/stock-market-data-api) through their SPDR ETFs, or investing themes as equal-weight baskets. Daily moves, member counts and rankings reflect the session in `meta.date`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -66,14 +66,13 @@ The 11 [sectors](https://tradytics.com/learn/stock-market-data-api) through thei
 | `etf` | string | Sectors: the SPDR ETF. Null for themes. |
 | `basket` | array | Themes: the member tickers. Null for sectors. |
 | `description` | string | Themes: what it holds. |
-| `price` | number | Sectors: the ETF's price. |
 | `meta.date` | string | The session used for daily returns and rankings. |
-| `date` | string | Session of the ETF price, or the theme return. |
-| `stale` | boolean | True when the ETF price is from an earlier session. Null for themes or a missing quote. |
-| `change_pct` | number | Daily return. Null without a quote from the session, or without current quotes for any theme member. |
+| `date` | string | Session of the sector or theme return. |
+| `stale` | boolean | True when the sector return is from an earlier session. Null for themes. |
+| `change_pct` | number | Daily return. Null when no return is available for the session. |
 | `return_1w_pct, return_1m_pct, return_3m_pct, return_ytd_pct, return_1y_pct` | number | Returns over a week, a month, three months, the year so far and a year (sectors). |
 | `members` | integer | Members ($10B+ companies for sectors). |
-| `members_quoted, members_up, members_down, members_flat` | integer | Members quoted in the session, and those with positive, negative and unchanged returns. |
+| `members_quoted, members_up, members_down, members_flat` | integer | Members active in the session, and those with positive, negative and unchanged returns. |
 | `best[], worst[]` | array | The top and bottom three members today: `symbol`, `name`, `change_pct`. |
 
 Request: `GET https://tradytics.com/api/public/v1/market/sectors?type=sector&apiKey=YOUR_API_KEY`

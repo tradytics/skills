@@ -6,7 +6,7 @@ Every US stock and fund on 99 fields across price, technicals, fundamentals, [op
 
 `GET /screener/stocks` (scope `scanner`, cursor-paged)
 
-The [stock screener](https://tradytics.com/learn/stock-scanner-api) filters any numeric field with `min_<field>` and `max_<field>` (`min_relative_volume=2&max_rsi=30`). Prices, volume and labels all come from the same completed scan. For current prices, use [Quotes](https://tradytics.com/docs/stocks/stocks-quotes).
+The [stock screener](https://tradytics.com/learn/stock-scanner-api) filters any numeric field with `min_<field>` and `max_<field>` (`min_relative_volume=2&max_rsi=30`). Technicals, fundamentals, options flow, dark pool metrics and labels all come from the latest completed scan.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

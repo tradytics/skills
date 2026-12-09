@@ -91,6 +91,7 @@ A failed call answers a 4xx or 5xx status with the same JSON shape every time.
 | 403 | `account_disabled` | The account cannot use the API |
 | 403 | `missing_scope` | The key lacks the scope this endpoint needs |
 | 404 | `not_found` | No such endpoint, symbol or record |
+| 410 | `endpoint_removed` | This endpoint has been retired; see the message for supported alternatives |
 | 410 | `filter_removed` | The requested filter value is no longer supported on this endpoint |
 | 410 | `record_removed` | This record is no longer served on this endpoint |
 | 429 | `rate_limited` | Over the per-minute limit |
@@ -150,8 +151,8 @@ Each endpoint lists the ones it takes. `date` together with `from` or `to` answe
 | --- | --- |
 | Options flow | 2022-01-03 |
 | Dark pool prints | 2022-01-03 |
-| Daily bars | 2004 |
-| Minute bars | Two years |
+| SEC financial statements | 2009 |
+| Prediction markets | 2021-06-30 |
 | Dealer positioning, daily | About 18 months |
 
 
