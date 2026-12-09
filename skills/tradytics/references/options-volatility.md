@@ -17,14 +17,14 @@ One symbol's 30-day ATM IV against its past year and its realized vol, [the ATM 
 | --- | --- | --- |
 | `symbol` | string | Underlying. |
 | `date` | string | Session, `YYYY-MM-DD`. |
-| `underlying_price` | number | The stock's price. |
+| `underlying_price` | number | Index level (`SPX`, `NDX`, `RUT`, `VIX`); omitted for stocks and ETFs. |
 | `atm_iv_30d` | number | 30-day constant-maturity at-the-money IV. |
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
 | `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |
 | `realized_vol_20d, realized_vol_30d` | number | Close-to-close volatility, annualized. |
 | `vrp` | number | `atm_iv_30d` minus `realized_vol_30d`. |
-| `expected_move` | object | The one-standard-deviation [expected move](https://tradytics.com/learn/what-is-the-expected-move) to the next expiry: `expiry`, `dte`, `move_usd`, `move_pct`. |
-| `earnings_move` | object | The [expected move around earnings](https://tradytics.com/learn/what-is-the-expected-move) through the first expiry that covers the next report. A closing snapshot uses the schedule known at that close. Null when that date or expiry is unavailable. |
+| `expected_move` | object | The one-standard-deviation [expected move](https://tradytics.com/learn/what-is-the-expected-move) to the next expiry: `expiry`, `dte`, `move_pct` (plus `move_usd` for index underlyings). |
+| `earnings_move` | object | The [expected move around earnings](https://tradytics.com/learn/what-is-the-expected-move) through the first expiry that covers the next report (`earnings_date`, `expiry`, `dte`, `move_pct`). A closing snapshot uses the schedule known at that close. Null when that date or expiry is unavailable. |
 | `term[]` | array | `expiry`, `dte`, `atm_iv`. |
 | `skew[]` | array | `expiry`, `dte`, `put_25d_iv`, `call_25d_iv`, `skew` (put minus call). |
 
@@ -34,7 +34,7 @@ Request: `GET https://tradytics.com/api/public/v1/options/volatility?symbol=NVDA
 
 `GET /options/volatility/history` (scope `options`, cursor-paged)
 
-Daily 30-day ATM IV with its [rank and percentile](https://tradytics.com/learn/iv-rank-vs-iv-percentile), realized vol and the close, oldest first, from November 2025.
+Daily 30-day ATM IV with its [rank and percentile](https://tradytics.com/learn/iv-rank-vs-iv-percentile) and realized vol, oldest first, from November 2025.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -47,7 +47,6 @@ Daily 30-day ATM IV with its [rank and percentile](https://tradytics.com/learn/i
 | Field | Type | Description |
 | --- | --- | --- |
 | `date` | string | Session, `YYYY-MM-DD`. |
-| `close` | number | The closing price from daily bars when available. The stored snapshot price is used until the daily bar arrives. |
 | `atm_iv_30d` | number | 30-day constant-maturity at-the-money IV. |
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
 | `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |

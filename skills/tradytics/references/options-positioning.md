@@ -6,7 +6,7 @@
 
 `GET /options/exposure` (scope `options`)
 
-[Gamma exposure](https://tradytics.com/learn/what-is-gamma-exposure-gex) estimates how much dealer hedging changes per 1% move. Use `symbol=SPX&greek=gamma&dte=0` for SPX [0DTE GEX](https://tradytics.com/learn/what-is-0dte-gex), updated every 30 seconds during regular market hours. Use `date` for a session’s latest run or `at` for a specific instant. The spot and levels come from that run. Pass `limit` to page through `data.rows` and follow `data.next_cursor`.
+[Gamma exposure](https://tradytics.com/learn/what-is-gamma-exposure-gex) estimates how much dealer hedging changes per 1% move. Use `symbol=SPX&greek=gamma&dte=0` for SPX [0DTE GEX](https://tradytics.com/learn/what-is-0dte-gex), updated every 30 seconds during regular market hours. Use `date` for a session’s latest run or `at` for a specific instant. The levels come from that run. Pass `limit` to page through `data.rows` and follow `data.next_cursor`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@
 | `symbol` | string | Underlying. |
 | `time` | string | When the run was written, UTC. |
 | `date` | string | The model's session. |
-| `spot` | number | The underlying price used by the returned model run. |
+| `spot` | number | Index level used by the returned model run (`SPX`, `NDX`, `RUT`, `VIX`); omitted for stocks and ETFs. |
 | `spot_at` | string | UTC timestamp of the price used. Present on 30-second SPX same-day gamma snapshots. |
 | `greek` | string | As asked. |
 | `unit` | string | `usd_per_1pct_move` (gamma), `shares` (delta), `usd_per_vol_point` (vanna), `shares_per_day` (charm). |
@@ -42,7 +42,7 @@ Request: `GET https://tradytics.com/api/public/v1/options/exposure?symbol=SPY&gr
 
 `GET /options/exposure/history` (scope `options`, cursor-paged)
 
-Daily dealer net delta and [net gamma](https://tradytics.com/learn/what-is-gamma-exposure-gex) against the close, each session of about 18 months, oldest first.
+Daily dealer net delta and [net gamma](https://tradytics.com/learn/what-is-gamma-exposure-gex) for each session over about 18 months, oldest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -55,7 +55,6 @@ Daily dealer net delta and [net gamma](https://tradytics.com/learn/what-is-gamma
 | Field | Type | Description |
 | --- | --- | --- |
 | `date` | string | Session. |
-| `close` | number | Close. |
 | `net_delta` | integer | Dealer delta, shares, every expiry. |
 | `net_gamma_usd` | integer | Dealer gamma, dollars of delta per 1% move. |
 

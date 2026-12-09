@@ -37,7 +37,7 @@ Every trade, open and closed, newest first. See [how the fund picks trades](http
 | `catalyst, idea_title, post_title` | string | Why it was opened, and its post. |
 | `net_premium, max_loss` | number | Premium paid (negative when collected) and the most it can lose at expiry, as fractions of the fund. |
 | `loss_unbounded` | boolean | Whether the loss has no cap. |
-| `legs[]` | array | `name`, `contract`, `symbol`, `type`, `strike`, `expiry`, `side` (`long` or `short`), `quantity`, `entry_price`, `bid`, `ask`, `mid`. |
+| `legs[]` | array | `name`, `contract`, `symbol`, `type`, `strike`, `expiry`, `side` (`long` or `short`), `quantity`, `entry_price`, `mid`. |
 | `fills[]` | array | `name`, `contract`, `symbol`, `type`, `strike`, `expiry`, `side` (`bought` or `sold`), `quantity`, `price`, `time`. |
 
 Request: `GET https://tradytics.com/api/public/v1/fund/trades?limit=10&apiKey=YOUR_API_KEY`

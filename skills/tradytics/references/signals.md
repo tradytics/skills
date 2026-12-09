@@ -1,6 +1,6 @@
 # Signals
 
-Live orders matching one of [eight tested flow patterns](https://tradytics.com/learn/tradytics-signal-patterns) validated across five years of real OPRA quotes, priced at the ask and tracked every five minutes with structured profit targets and time stops.
+Live orders matching [tested flow patterns](https://tradytics.com/learn/tradytics-signal-patterns) validated across five years of historical market data, powered by real-time pricing and tracked every five minutes with structured profit targets and time stops.
 
 ## List signals
 
@@ -25,12 +25,12 @@ Live orders matching one of [eight tested flow patterns](https://tradytics.com/l
 | `source, pattern` | string | The pattern's id and name. |
 | `symbol, contract` | string | The underlying and the contract the flow bought (OCC). |
 | `type, strike, expiry` | mixed | `call` or `put`, strike, expiry. |
-| `price, bid, ask` | number | The print's price and the NBBO at its second; the signal is bought at `ask`. |
-| `premium_usd, size, open_interest` | integer | The order's premium, contracts, and open interest before today. |
-| `iv, delta, spot` | number | IV and delta (decimals), and the stock's price. |
+| `mid` | number | Contract midpoint price from real-time pricing when the signal fired. |
+| `premium_usd, size, open_interest` | integer | The order's midpoint premium, contracts, and open interest before today. |
+| `iv, delta` | number | IV and delta (decimals). |
 | `title, body` | string | The signal in a line and a paragraph. |
 | `status` | string | `open` or `settled` (closed by its exit plan or settled at expiry). |
-| `return, raw_return, best_return` | number | Blended exit-plan return, raw contract return, and peak mark so far against the ask, as decimals (0.25 is 25%). |
+| `return, raw_return, best_return` | number | Blended exit-plan return, raw contract return, and peak mark so far from entry, as decimals (0.25 is 25%). |
 | `exit_reason, max_hold_days, exit_by` | mixed | Why a settled signal closed (`t2_hit`, `runner_be`, `time_stop`, `expired`), its max trading-day hold, and its scheduled exit date. |
 
 Request: `GET https://tradytics.com/api/public/v1/signals?limit=10&apiKey=YOUR_API_KEY`
@@ -51,16 +51,16 @@ One signal with its contract context, the prints behind it and every five-minute
 | `source, pattern` | string | The pattern's id and name. |
 | `symbol, contract` | string | The underlying and the contract the flow bought (OCC). |
 | `type, strike, expiry` | mixed | `call` or `put`, strike, expiry. |
-| `price, bid, ask` | number | The print's price and the NBBO at its second; the signal is bought at `ask`. |
-| `premium_usd, size, open_interest` | integer | The order's premium, contracts, and open interest before today. |
-| `iv, delta, spot` | number | IV and delta (decimals), and the stock's price. |
+| `mid` | number | Contract midpoint price from real-time pricing when the signal fired. |
+| `premium_usd, size, open_interest` | integer | The order's midpoint premium, contracts, and open interest before today. |
+| `iv, delta` | number | IV and delta (decimals). |
 | `title, body` | string | The signal in a line and a paragraph. |
 | `status` | string | `open` or `settled` (closed by its exit plan or settled at expiry). |
-| `return, raw_return, best_return` | number | Blended exit-plan return, raw contract return, and peak mark so far against the ask, as decimals (0.25 is 25%). |
+| `return, raw_return, best_return` | number | Blended exit-plan return, raw contract return, and peak mark so far from entry, as decimals (0.25 is 25%). |
 | `exit_reason, max_hold_days, exit_by` | mixed | Why a settled signal closed (`t2_hit`, `runner_be`, `time_stop`, `expired`), its max trading-day hold, and its scheduled exit date. |
-| `facts` | object | `days_to_expiry`, `out_of_the_money` (share of spot, negative in the money), `bid_ask_spread` (fraction of mid), `dollar_volume_20d_usd`, `max_hold_days`. |
-| `prints[]` | array | The contract's prints and the underlying's flow in the 15 minutes before it fired: `role`, `time`, `symbol`, `type`, `strike`, `expiry`, `price`, `bid`, `ask`, `size`, `premium_usd`, `side` (`bought`, `sold` or `mid`), `sweep`, `open_interest`, `iv`. |
-| `marks[]` | array | `time` and `value`: the NBBO mid every five minutes, then the exit or settlement price. |
+| `facts` | object | `days_to_expiry`, `out_of_the_money` (rounded to the nearest 0.5%, negative in the money), `dollar_volume_20d_usd`, `max_hold_days`. |
+| `prints[]` | array | The contract's prints and the underlying's flow in the 15 minutes before it fired: `role`, `time`, `symbol`, `type`, `strike`, `expiry`, `mid`, `size`, `premium_usd`, `side` (`bought`, `sold` or `mid`), `sweep`, `open_interest`, `iv`. |
+| `marks[]` | array | `time` and `value`: the midpoint mark every five minutes, then the exit or settlement price. |
 
 Request: `GET https://tradytics.com/api/public/v1/signals/432?apiKey=YOUR_API_KEY`
 
@@ -82,7 +82,7 @@ Request: `GET https://tradytics.com/api/public/v1/signals/432?apiKey=YOUR_API_KE
 | `window` | string | `7d`, `30d`, `90d` or `all`, by the day it fired. |
 | `signals, settled` | integer | Signals, and how many have settled. |
 | `win_rate` | number | Share with a gain, decimal. |
-| `average_return, median_return, best_return, worst_return` | number | Blended returns against the ask, decimals. |
+| `average_return, median_return, best_return, worst_return` | number | Blended returns from entry, decimals. |
 
 Request: `GET https://tradytics.com/api/public/v1/signals/performance?apiKey=YOUR_API_KEY`
 

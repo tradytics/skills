@@ -1,7 +1,7 @@
 {
   "name": "tradytics",
   "displayName": "Tradytics",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Options flow, dark pool prints, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics.",
   "author": {
     "name": "Tradytics",
