@@ -22,8 +22,6 @@ A [technical rating](https://tradytics.com/learn/stock-market-data-api) with the
 | `macd, macd_signal, adx, atr` | number | MACD (12, 26, 9) and its signal line, ADX, average true range in dollars. |
 | `seasonality[]` | array | `month`, `up_years`, `down_years`. |
 
-Request: `GET https://tradytics.com/api/public/v1/stocks/technicals?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## Short interest
 
 `GET /stocks/short-interest` (scope `market`, cursor-paged)
@@ -45,8 +43,6 @@ Request: `GET https://tradytics.com/api/public/v1/stocks/technicals?symbol=AAPL&
 | `average_daily_volume` | integer | Average daily shares traded. |
 | `days_to_cover` | number | Short interest over average daily volume. |
 
-Request: `GET https://tradytics.com/api/public/v1/stocks/short-interest?symbol=AAPL&limit=5&apiKey=YOUR_API_KEY`
-
 ## Short volume
 
 `GET /stocks/short-volume` (scope `market`, cursor-paged)
@@ -67,8 +63,6 @@ Daily [off-exchange short sale volume](https://tradytics.com/learn/dark-pool-vol
 | `short_volume, short_exempt_volume` | integer | Shares sold short, and those exempt. |
 | `total_volume` | integer | All shares reported. |
 | `short_volume_ratio` | number | Short volume over total volume, decimal. |
-
-Request: `GET https://tradytics.com/api/public/v1/stocks/short-volume?symbol=AAPL&limit=5&apiKey=YOUR_API_KEY`
 
 ## Dividends and splits
 
@@ -96,5 +90,3 @@ Dividends and splits, newest first: one symbol's whole history, or the whole mar
 | `split_from, split_to` | number | Splits: old shares for new (1 to 4 is a 4-for-1). |
 | `split_type` | string | `forward_split`, `reverse_split` or `stock_dividend`. |
 | `adjustment_factor` | number | What earlier prices are multiplied by for this action. |
-
-Request: `GET https://tradytics.com/api/public/v1/stocks/corporate-actions?symbol=AAPL&limit=5&apiKey=YOUR_API_KEY`

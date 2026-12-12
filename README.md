@@ -1,6 +1,6 @@
-# Tradytics for Claude and coding agents
+# Tradytics for Claude
 
-Options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics. One plugin for Claude (chat, Cowork and Claude Code) and one skill for any agent that reads `SKILL.md`.
+Options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics. Connects Claude to the hosted Tradytics MCP server with OAuth sign-in and a market-research skill.
 
 ## Notice
 
@@ -17,23 +17,15 @@ In Claude, add **Tradytics** from the plugin directory. In Claude Code:
 /plugin install tradytics@tradytics
 ```
 
-For Codex, Cursor and other agents:
-
-```bash
-npx skills add tradytics/skills
-```
-
 ## Use it
 
-Ask in plain words: what the options flow says about NVDA today, where SPY's gamma walls are, the dark pool flow and key levels in TSLA this week, who reports earnings this week, or why a stock is moving. Claude answers from the Tradytics connector's tools. In code, the `tradytics` skill teaches the agent all 97 endpoints of the [Tradytics API](https://tradytics.com/docs), their parameters and fields.
+Ask in plain words: what today's options flow says about NVDA, where SPY's gamma walls and flip sit, the intraday dark pool flow and key levels in AAPL, who reports earnings this week, or what tracked hedge funds and verified Crowd traders are positioned in. Claude answers from the Tradytics MCP connector's tools.
 
 | Piece | What it does |
 | --- | --- |
-| [Connector](.mcp.json) | The Tradytics MCP server, https://tradytics.com/mcp. You sign in with your Tradytics account |
-| [Skill](skills/tradytics/SKILL.md) | When and how to call each endpoint, with one reference file per data area |
+| [Connector](.mcp.json) | The hosted Tradytics MCP server (https://tradytics.com/mcp), authenticated via OAuth |
+| [Skill](skills/tradytics/SKILL.md) | Tool routing, market data conventions, and field reference files |
 
-## Data
+## Data and privacy
 
-The connector sends the tickers, dates and filters of each request to tradytics.com and returns market data; you sign in through Tradytics' OAuth page, and the connection shows on your [API keys](https://tradytics.com/developer/keys) page, where you can end it. Without the connector, the skill sends requests to `https://tradytics.com/api/public/v1` with the API key you give it. Nothing is sent anywhere else, and the plugin stores nothing. [Privacy policy](https://tradytics.com/privacy-policy).
-
-Generated from the Tradytics docs, so it changes with the API.
+The connector sends the tickers, dates, and filters of each request to tradytics.com over HTTPS and returns read-only market data. You sign in through Tradytics' OAuth consent page and can review or revoke access at any time on your [account connections page](https://tradytics.com/developer/keys). Full developer documentation is available at https://tradytics.com/docs. [Privacy policy](https://tradytics.com/privacy-policy).

@@ -16,8 +16,6 @@ Whether the market is open now, the next open and close, and the holidays and ea
 | `next_open_at, next_close_at` | string | The next regular open and close, UTC. |
 | `holidays[]` | array | `date`, `name`, `status` (`closed` or `early_close`), and an early close's `open_at` and `close_at`, UTC. |
 
-Request: `GET https://tradytics.com/api/public/v1/market/status?apiKey=YOUR_API_KEY`
-
 ## Indices
 
 `GET /market/indices` (scope `market`)
@@ -32,8 +30,6 @@ Request: `GET https://tradytics.com/api/public/v1/market/status?apiKey=YOUR_API_
 | `previous_close` | number | The previous close. |
 | `time` | string | When the level was taken, UTC. |
 
-Request: `GET https://tradytics.com/api/public/v1/market/indices?apiKey=YOUR_API_KEY`
-
 ## Breadth
 
 `GET /market/breadth` (scope `market`)
@@ -47,8 +43,6 @@ Request: `GET https://tradytics.com/api/public/v1/market/indices?apiKey=YOUR_API
 | `buckets[]` | array | `min_change_pct`, `max_change_pct` (null at the open ends) and `count`, from below -4% to above 4%. |
 | `equal_weight_change_pct` | number | The equal-weight S&P 500 (RSP) today. |
 | `cap_weight_change_pct` | number | The S&P 500 (SPY) today. |
-
-Request: `GET https://tradytics.com/api/public/v1/market/breadth?apiKey=YOUR_API_KEY`
 
 ## Sectors and themes
 
@@ -74,5 +68,3 @@ The 11 [sectors](https://tradytics.com/learn/stock-market-data-api) through thei
 | `members` | integer | Members ($10B+ companies for sectors). |
 | `members_quoted, members_up, members_down, members_flat` | integer | Members active in the session, and those with positive, negative and unchanged returns. |
 | `best[], worst[]` | array | The top and bottom three members today: `symbol`, `name`, `change_pct`. |
-
-Request: `GET https://tradytics.com/api/public/v1/market/sectors?type=sector&apiKey=YOUR_API_KEY`

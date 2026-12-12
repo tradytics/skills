@@ -21,8 +21,6 @@ Listed US stocks, ETFs, ADRs and indices Tradytics tracks, most traded first. Se
 | `name` | string | Short company or fund name. |
 | `kind` | string | `stock`, `etf`, `adr` or `index`. |
 
-Request: `GET https://tradytics.com/api/public/v1/symbols?q=apple&apiKey=YOUR_API_KEY`
-
 ## Symbol
 
 `GET /symbols/{symbol}` (scope `market`)
@@ -38,5 +36,3 @@ One symbol: its name, kind, sector, industry and market cap.
 | `symbol, name, kind` | string | Ticker, short name, `stock`, `etf`, `adr` or `index`. |
 | `sector, industry` | string | Company sector and industry classification. |
 | `market_cap_usd` | integer | Market capitalization in USD. |
-
-Request: `GET https://tradytics.com/api/public/v1/symbols/NVDA?apiKey=YOUR_API_KEY`

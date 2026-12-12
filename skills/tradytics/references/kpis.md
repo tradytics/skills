@@ -33,8 +33,6 @@ One company's leading operating KPI readings, newest first, deduplicated by repo
 | `primary_source` | boolean | `true` when read directly from the official primary publisher (company IR, government agency, exchange or official tracker). |
 | `quote` | string | Short excerpt from the source holding the number. |
 
-Request: `GET https://tradytics.com/api/public/v1/kpis?symbol=AAPL&kpi=tsmc_monthly_revenue&apiKey=YOUR_API_KEY`
-
 ## KPI definitions
 
 `GET /kpis/definitions` (scope `research`, cursor-paged)
@@ -62,5 +60,3 @@ The operating KPIs covered for one company or across every covered company, with
 | `first_date` | string | Earliest reading date, `YYYY-MM-DD`. |
 | `last_date` | string | Latest reading date, `YYYY-MM-DD`. |
 | `readings` | integer | Distinct period readings available for this series. |
-
-Request: `GET https://tradytics.com/api/public/v1/kpis/definitions?symbol=AAPL&apiKey=YOUR_API_KEY`

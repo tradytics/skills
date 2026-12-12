@@ -26,5 +26,3 @@ Proprietary company stories and market digests, newest first. Major US equities,
 | `title, summary` | string | Headline and concise summary. |
 | `body` | string | The full story in Markdown. Market digests include titled sections and upcoming catalysts. |
 | `change_pct` | number | Session percentage change when published (S&P 500 for market digests). |
-
-Request: `GET https://tradytics.com/api/public/v1/news?symbol=NVDA&limit=10&apiKey=YOUR_API_KEY`

@@ -19,8 +19,6 @@ Live [market digest](https://tradytics.com/learn/stock-market-data-api) with a h
 | `sections[]` | array | `title`, `summary` and `symbols` per story. |
 | `events` | array | Upcoming events, one line each. |
 
-Request: `GET https://tradytics.com/api/public/v1/insights/market?apiKey=YOUR_API_KEY`
-
 ## Why it's moving
 
 `GET /insights/movers` (scope `market`, cursor-paged)
@@ -38,5 +36,3 @@ Latest [catalyst summary behind each stock's move](https://tradytics.com/learn/t
 | `symbol, name` | string | Ticker and short name. |
 | `title, summary` | string | The story in a line and a paragraph. |
 | `time` | string | Written, UTC. |
-
-Request: `GET https://tradytics.com/api/public/v1/insights/movers?symbol=NVDA%2CAAPL&apiKey=YOUR_API_KEY`

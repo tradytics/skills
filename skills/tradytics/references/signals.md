@@ -35,8 +35,6 @@ Live options flow orders matching [tested flow patterns](https://tradytics.com/l
 | `return, raw_return, best_return` | number | Blended exit-plan return, raw contract return, and peak mark so far from entry, as decimals (0.25 is 25%). |
 | `exit_reason, max_hold_days, exit_by` | mixed | Why a settled signal closed (`t2_hit`, `runner_be`, `time_stop`, `expired`), its max trading-day hold, and its scheduled exit date. |
 
-Request: `GET https://tradytics.com/api/public/v1/signals?limit=10&apiKey=YOUR_API_KEY`
-
 ## Signal
 
 `GET /signals/{id}` (scope `signals`)
@@ -65,8 +63,6 @@ One signal with its contract context, the prints behind it and every five-minute
 | `prints[]` | array | The contract's prints and the underlying's flow in the 15 minutes before it fired: `role`, `time`, `symbol`, `type`, `strike`, `expiry`, `mid`, `size`, `premium_usd`, `side` (`bought`, `sold` or `mid`), `sweep`, `open_interest`, `iv`. |
 | `marks[]` | array | `time` and `value`: the midpoint mark every five minutes, then the exit or settlement price. |
 
-Request: `GET https://tradytics.com/api/public/v1/signals/432?apiKey=YOUR_API_KEY`
-
 ## Signal performance
 
 `GET /signals/performance` (scope `signals`)
@@ -87,5 +83,3 @@ Full [pattern performance record](https://tradytics.com/learn/options-flow-signa
 | `signals, settled` | integer | Signals, and how many have settled. |
 | `win_rate` | number | Share with a gain, decimal. |
 | `average_return, median_return, best_return, worst_return` | number | Blended returns from entry, decimals. |
-
-Request: `GET https://tradytics.com/api/public/v1/signals/performance?apiKey=YOUR_API_KEY`

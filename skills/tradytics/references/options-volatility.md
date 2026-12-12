@@ -28,8 +28,6 @@ One symbol's 30-day ATM IV against its past year and its realized vol, [the ATM 
 | `term[]` | array | `expiry`, `dte`, `atm_iv`. |
 | `skew[]` | array | `expiry`, `dte`, `put_25d_iv`, `call_25d_iv`, `skew` (put minus call). |
 
-Request: `GET https://tradytics.com/api/public/v1/options/volatility?symbol=NVDA&apiKey=YOUR_API_KEY`
-
 ## Volatility history
 
 `GET /options/volatility/history` (scope `options`, cursor-paged)
@@ -51,5 +49,3 @@ Daily 30-day ATM IV with [IV rank, IV percentile](https://tradytics.com/learn/iv
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
 | `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |
 | `realized_vol_20d, realized_vol_30d` | number | Close-to-close volatility, annualized. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/volatility/history?symbol=NVDA&from=2026-10-01&to=2026-10-31&apiKey=YOUR_API_KEY`

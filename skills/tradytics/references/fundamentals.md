@@ -32,8 +32,6 @@ The company, its size and its [valuation](https://tradytics.com/learn/tradytics-
 | `beta` | number | Beta. |
 | `year_high, year_low` | number | Highest and lowest price of the last 52 weeks. |
 
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/profile?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## Income statement
 
 `GET /fundamentals/income-statement` (scope `research`, cursor-paged)
@@ -92,8 +90,6 @@ Quarterly, annual or trailing-twelve-month [income statements](https://tradytics
 | `premiums_earned_usd, net_investment_income_usd` | number | Insurers: net premiums earned and net investment income. |
 | `claims_usd` | number | Insurers: losses, claims and policy benefits. |
 | `as_first_filed` | object | Lines a later filing changed, as first filed (`{"revenue_usd": …}`), or `null`. |
-
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/income-statement?symbol=AAPL&apiKey=YOUR_API_KEY`
 
 ## Balance sheet
 
@@ -159,8 +155,6 @@ Quarterly or annual [balance sheets](https://tradytics.com/learn/stock-market-da
 | `real_estate_investments_usd` | number | REITs: real estate, net. |
 | `as_first_filed` | object | Lines a later filing changed, as first filed (`{"revenue_usd": …}`), or `null`. |
 
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/balance-sheet?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## Cash flow statement
 
 `GET /fundamentals/cash-flow` (scope `research`, cursor-paged)
@@ -214,8 +208,6 @@ Quarterly, annual or trailing-twelve-month [cash flow statements](https://tradyt
 | `free_cash_flow_usd` | number | Operating cash flow plus capital expenditure. |
 | `as_first_filed` | object | Lines a later filing changed, as first filed (`{"revenue_usd": …}`), or `null`. |
 
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/cash-flow?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## Ratios
 
 `GET /fundamentals/ratios` (scope `research`, cursor-paged)
@@ -248,8 +240,6 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/cash-flow?symbol=
 | `free_cash_flow_usd` | number | Trailing free cash flow. |
 | `average_volume` | integer | Average daily share volume over the 30 sessions ending on the date. |
 
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/ratios?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## Revenue segments
 
 `GET /fundamentals/segments` (scope `research`, cursor-paged)
@@ -272,8 +262,6 @@ Revenue by product line or by region as reported, newest period first, largest s
 | `fiscal_period` | string | `Q1` to `Q4` or `FY`. |
 | `segment` | string | Segment as the company names it. |
 | `revenue_usd` | number | Its revenue. |
-
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/segments?symbol=AAPL&by=product&apiKey=YOUR_API_KEY`
 
 ## Earnings
 
@@ -298,8 +286,6 @@ Historical and upcoming [earnings reports](https://tradytics.com/learn/tradytics
 | `revenue_usd, revenue_estimate_usd` | number | Reported revenue and the consensus. |
 | `revenue_surprise_pct` | number | Revenue against the consensus, %. |
 
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/earnings?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## Analyst estimates
 
 `GET /fundamentals/estimates` (scope `research`)
@@ -323,8 +309,6 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/earnings?symbol=A
 | `net_income_low_usd, net_income_average_usd, net_income_high_usd` | number | Net income. |
 | `revenue_analysts, eps_analysts` | integer | Analysts behind the revenue and EPS estimates. |
 
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/estimates?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## Analysts
 
 `GET /fundamentals/analysts` (scope `research`)
@@ -341,8 +325,6 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/estimates?symbol=
 | `consensus` | object | `rating` (`strong_buy` to `strong_sell`, the firms' average) and the firms at each on their latest call of the last 12 months: `strong_buy`, `buy`, `hold`, `sell`, `strong_sell`. |
 | `price_target` | object | `low`, `median`, `average`, `high`, $. |
 | `grades[]` | array | `date`, `firm`, `action` (`upgrade`, `downgrade`, `maintain` …), `previous_grade`, `grade` in the firm's own words. |
-
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/analysts?symbol=AAPL&apiKey=YOUR_API_KEY`
 
 ## Call transcripts
 
@@ -364,8 +346,6 @@ Earnings call transcripts: the latest call, one fiscal quarter, or every quarter
 | `date` | string | Call date. |
 | `content` | string | The whole call, one speaker per paragraph. |
 
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/transcripts?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## ETF holdings
 
 `GET /fundamentals/etf-holdings` (scope `research`, cursor-paged)
@@ -385,5 +365,3 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/transcripts?symbo
 | `weight` | number | Share of the fund, decimal. |
 | `shares` | integer | Shares held. |
 | `market_value_usd` | number | Value of the position. |
-
-Request: `GET https://tradytics.com/api/public/v1/fundamentals/etf-holdings?symbol=QQQ&apiKey=YOUR_API_KEY`

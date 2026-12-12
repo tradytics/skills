@@ -32,8 +32,6 @@ Filings newest first, for the whole market or a few companies, by form, 8-K item
 | `url` | string | The filing on EDGAR. |
 | `document_url` | string | Its main document. |
 
-Request: `GET https://tradytics.com/api/public/v1/filings?symbol=AAPL&form=10-K%2C10-Q%2C8-K&apiKey=YOUR_API_KEY`
-
 ## Search filings
 
 `GET /filings/search` (scope `research`, cursor-paged)
@@ -66,8 +64,6 @@ Search [SEC filings](https://tradytics.com/learn/tradytics-research-pages) (10-K
 | `meta.total` | integer | Total matching documents available to page through for this search. |
 | `meta.coverage` | object | Date window (`from`, `to`) covered by the search index. |
 
-Request: `GET https://tradytics.com/api/public/v1/filings/search?q=How%20does%20Apple%20manage%20supply%20chain%20risks%3F&symbol=AAPL&form=10-K&limit=3&apiKey=YOUR_API_KEY`
-
 ## Filing
 
 `GET /filings/{accession}` (scope `research`)
@@ -93,8 +89,6 @@ One filing with every document and exhibit in it.
 | `document_url` | string | Its main document. |
 | `documents[]` | array | `sequence`, `type` (e.g. `10-K`, `EX-99.1`, `EX-101.INS`), `description`, `url` and `size_bytes`. |
 
-Request: `GET https://tradytics.com/api/public/v1/filings/0000320193-25-000079?apiKey=YOUR_API_KEY`
-
 ## Filing sections
 
 `GET /filings/{accession}/sections` (scope `research`)
@@ -111,5 +105,3 @@ Extracted plain-text sections of a 10-K, 10-Q or 8-K filing (such as Risk Factor
 | `section` | string | Its name, e.g. `risk_factors` or `2.02`. |
 | `title` | string | Its heading, e.g. `Risk factors`. |
 | `text` | string | The section's text. |
-
-Request: `GET https://tradytics.com/api/public/v1/filings/0000320193-25-000079/sections?section=risk_factors&apiKey=YOUR_API_KEY`

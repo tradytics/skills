@@ -70,8 +70,6 @@ The [stock screener](https://tradytics.com/learn/stock-scanner-api) filters any 
 | `dark_pool_ask_share_pct, off_exchange_share_pct` | number | Ask-side share of classified prints, and off-exchange share of block value, over five sessions. |
 | `labels` | array | Label ids the row carries. |
 
-Request: `GET https://tradytics.com/api/public/v1/screener/stocks?min_relative_volume=2&min_market_cap_usd=1000000000&sort=change_pct&limit=10&apiKey=YOUR_API_KEY`
-
 ## Screener fields
 
 `GET /screener/fields` (scope `scanner`)
@@ -82,5 +80,3 @@ Every field with its group and type, and [every label](https://tradytics.com/lea
 | --- | --- | --- |
 | `fields[]` | array | `name`, `group` (Price, Technical, Options, Dark pool …), `type` (`number`, `string`, `date` or `array`). |
 | `labels[]` | array | `id`, `name`, `group`, `lean` (1 bullish, -1 bearish, 0 neither). |
-
-Request: `GET https://tradytics.com/api/public/v1/screener/fields?apiKey=YOUR_API_KEY`

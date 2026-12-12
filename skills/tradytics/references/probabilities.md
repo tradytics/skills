@@ -26,8 +26,6 @@ Every [live question](https://tradytics.com/learn/prediction-market-data-api) wi
 | `outcomes[]` | array | `market` (Kalshi ticker or Polymarket condition id), `label`, `kind`, `level`, `level_high`, `resolves_at`, `chance` (0.62 is 62%). |
 | `distribution` | object | `kind` and `bins` (`low`, `high`, `chance`): the crowd's distribution of the outcome. |
 
-Request: `GET https://tradytics.com/api/public/v1/probabilities?apiKey=YOUR_API_KEY`
-
 ## Question
 
 `GET /probabilities/{id}` (scope `probabilities`)
@@ -50,8 +48,6 @@ One open question with every outcome, and for an [earnings question](https://tra
 | `distribution` | object | `kind` and `bins` (`low`, `high`, `chance`): the crowd's distribution of the outcome. |
 | `reports` | object | Earnings questions: `beats` of `rated`, `up`, `median_move_pct`, and `rows` (`date`, `eps`, `eps_estimate`, `beat`, `surprise_pct`, `move_pct`). |
 
-Request: `GET https://tradytics.com/api/public/v1/probabilities/nvda-close-2026-11-30?apiKey=YOUR_API_KEY`
-
 ## Outcome history
 
 `GET /probabilities/{id}/history` (scope `probabilities`)
@@ -73,8 +69,6 @@ One outcome's [chance through time](https://tradytics.com/learn/prediction-marke
 | `interval` | string | `hour` or `day`. |
 | `points[]` | array | `time` (UTC) and `chance`. |
 
-Request: `GET https://tradytics.com/api/public/v1/probabilities/KXINXU-26NOV04H1600-T7769.9999/history?apiKey=YOUR_API_KEY`
-
 ## S&P 500 outlook
 
 `GET /probabilities/outlook` (scope `probabilities`)
@@ -86,8 +80,6 @@ Request: `GET https://tradytics.com/api/public/v1/probabilities/KXINXU-26NOV04H1
 | `symbol, price` | mixed | `SPX` and its level. |
 | `horizons[]` | array | `resolves_at`, `horizon` (`close`, `week`, `month`, `year`), `basis` (`close` or `touch`), `levels` (`level`, `chance_at_or_above`). |
 | `track[]` | array | `symbol` (`SPX` or `NDX`), `date`, `called_low`, `called_middle`, `called_high` (the crowd at 10 AM) and `close`. |
-
-Request: `GET https://tradytics.com/api/public/v1/probabilities/outlook?apiKey=YOUR_API_KEY`
 
 ## Settled markets
 
@@ -113,5 +105,3 @@ Settled [finance markets on Kalshi and Polymarket](https://tradytics.com/learn/k
 | `opened_at, closed_at, settled_at` | string | UTC. |
 | `result` | string | Kalshi `yes` or `no`; Polymarket the winning outcome. |
 | `settled_value` | number | Kalshi: the value it settled on. |
-
-Request: `GET https://tradytics.com/api/public/v1/probabilities/settled?source=kalshi&series=KXINXU&limit=10&apiKey=YOUR_API_KEY`

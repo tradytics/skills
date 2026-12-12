@@ -32,8 +32,6 @@
 | `transaction_date, disclosure_date` | string | `YYYY-MM-DD`. |
 | `link` | string | The report. |
 
-Request: `GET https://tradytics.com/api/public/v1/disclosures/congress?symbol=NVDA&apiKey=YOUR_API_KEY`
-
 ## Congress portfolios
 
 `GET /disclosures/congress/portfolios` (scope `research`, cursor-paged)
@@ -54,8 +52,6 @@ Tracked Congress member copy portfolios ranked by CAGR or disclosed stock volume
 | `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio returns vs SPY (decimals). |
 | `top_holdings[], top_buys[], top_sells[]` | array | Top 5 estimated holdings (`symbol`, `weight`) and 1Y top buys/sells (`symbol`, `estimated_usd`). |
 
-Request: `GET https://tradytics.com/api/public/v1/disclosures/congress/portfolios?limit=10&apiKey=YOUR_API_KEY`
-
 ## Congress member portfolio
 
 `GET /disclosures/congress/portfolios/{slug}` (scope `research`)
@@ -74,5 +70,3 @@ One Congress member's copy-portfolio stats, estimated current holdings and discl
 | `top_holdings[], top_buys[], top_sells[]` | array | Top 5 holdings and 1Y top buys/sells. |
 | `holdings[]` | array | Estimated current holdings: `symbol`, `name`, `weight`. |
 | `trades[]` | array | Disclosed trades: `transaction_date`, `disclosure_date`, `symbol`, `type`, `option`, `amount`, `amount_min_usd`, `amount_max_usd`, `owner`, `return`, `spy_return`. |
-
-Request: `GET https://tradytics.com/api/public/v1/disclosures/congress/portfolios/nancy-pelosi?apiKey=YOUR_API_KEY`

@@ -16,8 +16,6 @@ Your [linked brokerage accounts](https://tradytics.com/learn/tradytics-portfolio
 | `options[]` | array | `account_id`, `contract`, `symbol`, `type`, `strike`, `expiry`, `days_to_expiry`, `contracts`, `multiplier`, `price`, `average_cost`, `value`, `cost`, `pnl`, `pnl_pct`, `underlying_price`, `underlying_change_pct`. |
 | `orders[]` | array | The latest 80 order legs: `id`, `account_id`, `time`, `status`, `open`, `action`, `symbol`, `type`, `strike`, `expiry`, `quantity`, `filled`, `price`, `order_type`. |
 
-Request: `GET https://tradytics.com/api/public/v1/account/portfolio?apiKey=YOUR_API_KEY`
-
 ## Your trades
 
 `GET /account/portfolio/trades` (scope `account`)
@@ -30,8 +28,6 @@ Closed [round-trip trades](https://tradytics.com/learn/tradytics-portfolio-track
 | `unmatched_closes` | integer | Closing trades carried over from prior positions. |
 | `income` | object | Per account id: `dividends` and `fees`. |
 | `trips[]` | array | `id`, `account_id`, `kind`, `symbol`, `type`, `strike`, `expiry`, `side`, `quantity`, `opened_date`, `closed_date`, `open_price`, `close_price`, `pnl`, `pnl_pct`, `days_held`. |
-
-Request: `GET https://tradytics.com/api/public/v1/account/portfolio/trades?apiKey=YOUR_API_KEY`
 
 ## Your factors
 
@@ -49,8 +45,6 @@ Your book's [risk decomposition](https://tradytics.com/learn/tradytics-portfolio
 | `stress_tests[]` | array | `name`, `story`, `start_date`, `end_date`, `sp500_return`, `portfolio_return`, `market_part`, `other_part`, `change` (in money). |
 | `attribution[]` | array | `window` (`1D` to `1Y`), `days`, `portfolio_return`, `sp500_return`, `market_part`, `style_part`, `sector_part`, `specific_part`, `options_part`. |
 
-Request: `GET https://tradytics.com/api/public/v1/account/portfolio/factors?apiKey=YOUR_API_KEY`
-
 ## Portfolio vs market
 
 `GET /account/portfolio/versus` (scope `account`)
@@ -63,8 +57,6 @@ Your portfolio compared metric by metric (valuation, margins, growth, leverage, 
 | `metrics[]` | array | `metric`, `portfolio`, `market` (cap-weighted US market), `typical` (median stock) and `coverage` (share of portfolio weight covered, decimal). |
 | `holdings[]` | array | `symbol`, `weight`, `fund` (whether looked through as an ETF/fund) and `values` (per-metric readings). |
 | `unmodeled` | object | `symbols` and `weight` of non-equity holdings (bonds, commodities, crypto) tracked separately from company ratios. |
-
-Request: `GET https://tradytics.com/api/public/v1/account/portfolio/versus?apiKey=YOUR_API_KEY`
 
 ## Your backtests
 
@@ -84,8 +76,6 @@ Your [backtests](https://tradytics.com/learn/tradytics-backtester), the latest f
 | `updated_at` | string | Last activity, UTC. |
 | `match` | string | With `q`: the words around the first hit. |
 
-Request: `GET https://tradytics.com/api/public/v1/account/backtests?apiKey=YOUR_API_KEY`
-
 ## A backtest
 
 `GET /account/backtests/{id}` (scope `account`)
@@ -102,8 +92,6 @@ One [backtest](https://tradytics.com/learn/tradytics-backtester): the conversati
 | `messages[]` | array | `role`, `content`, `time`. |
 | `runs[]` | array | `run_id`, `name`, `summary`, `spec`; `stats` (`strategy` and `benchmark`: `total_return`, `cagr`, `volatility`, `sharpe`, `sortino`, `max_drawdown`, `max_drawdown_start`, `max_drawdown_end`, `best_year`, `worst_year`; `start_date`, `end_date`, `fills`, `round_trips`, `win_rate`, `beta`, `fees_usd`); `equity` (`date`, `equity_usd`, `benchmark_usd`); `round_trips` (`symbol`, `entry_date`, `exit_date`, `shares`, `entry_price`, `exit_price`, `pnl_usd`, `return`, `days_held`, `exit_reason`). |
 
-Request: `GET https://tradytics.com/api/public/v1/account/backtests/{id}?apiKey=YOUR_API_KEY`
-
 ## Your dashboards
 
 `GET /account/dashboards` (scope `account`)
@@ -117,8 +105,6 @@ Your [dashboards](https://tradytics.com/learn/tradytics-custom-dashboards).
 | `updated_at` | string | Last save, UTC. |
 | `widgets` | integer | Widgets it holds. |
 | `copied_from` | string | The public dashboard it was copied from. |
-
-Request: `GET https://tradytics.com/api/public/v1/account/dashboards?apiKey=YOUR_API_KEY`
 
 ## A dashboard
 
@@ -136,8 +122,6 @@ One dashboard's [layout](https://tradytics.com/learn/how-to-build-an-options-tra
 | `widgets[]` | array | `id`, `widget`, `symbol`, `link_group`, `x`, `y`, `width`, `height`, `auto_height`, `options`. |
 | `links[]` | array | `link_group` and the `symbol` its widgets share. |
 
-Request: `GET https://tradytics.com/api/public/v1/account/dashboards/{id}?apiKey=YOUR_API_KEY`
-
 ## Your watchlists
 
 `GET /account/watchlists` (scope `account`)
@@ -149,5 +133,3 @@ Your watchlists, the default first, each with its symbols in the order added.
 | `name` | string | The list. |
 | `default` | boolean | Whether it is your default list. |
 | `symbols` | array | Its tickers. |
-
-Request: `GET https://tradytics.com/api/public/v1/account/watchlists?apiKey=YOUR_API_KEY`

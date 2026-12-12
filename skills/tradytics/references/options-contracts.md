@@ -20,8 +20,6 @@ Every listed expiry, soonest first, with its contracts, strikes and [cycle](http
 | `strikes` | integer | Distinct strikes. |
 | `cycle` | string | `monthly` (the third Friday), `quarterly` (a quarter's last weekday) or `weekly`. |
 
-Request: `GET https://tradytics.com/api/public/v1/options/expirations?symbol=TSLA&apiKey=YOUR_API_KEY`
-
 ## Contracts
 
 `GET /options/contracts` (scope `options`, cursor-paged)
@@ -64,8 +62,6 @@ Option contracts across US stocks, ETFs and indices at the latest close (or `dat
 | `iv` | number | [Implied volatility](https://tradytics.com/learn/what-is-implied-volatility). Black-Scholes with carry estimated from put-call parity. |
 | `delta, gamma, theta, vega` | number | [Greeks](https://tradytics.com/learn/options-greeks-explained); theta per day, vega per vol point. |
 
-Request: `GET https://tradytics.com/api/public/v1/options/contracts?sort=open_interest&limit=5&apiKey=YOUR_API_KEY`
-
 ## Open interest
 
 `GET /options/open-interest` (scope `options`, cursor-paged)
@@ -87,5 +83,3 @@ Call and put [open interest](https://tradytics.com/learn/what-is-open-interest) 
 | `expiry` | string | `YYYY-MM-DD`; null by strike across all expiries. |
 | `call_open_interest, put_open_interest` | integer | Open contracts. |
 | `call_open_interest_change, put_open_interest_change` | integer | Change since the session before. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/open-interest?symbol=SPY&by=expiry&apiKey=YOUR_API_KEY`

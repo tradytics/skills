@@ -52,8 +52,6 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 | `delta` | number | Delta (puts negative). |
 | `events` | array | `pre_earnings`, `post_earnings`, `ex_dividend`, `ssr`. |
 
-Request: `GET https://tradytics.com/api/public/v1/options/flow?symbol=NVDA&from=2026-11-03&min_premium=500000&limit=3&apiKey=YOUR_API_KEY`
-
 ## One order
 
 `GET /options/flow/{id}` (scope `options`)
@@ -92,8 +90,6 @@ One aggregated [options flow order](https://tradytics.com/learn/how-to-read-opti
 | `context` | object | The session up to and including the order: `session`, `contract_prints`, `contract_premium_usd`, `contract_net_premium_usd` (bought minus sold), `symbol_prints`, `symbol_premium_usd`, `symbol_net_premium_usd` (bullish minus bearish). |
 | `outcome` | object | Post-trade performance measured against `mid_price`: `next_date`, `next_return_pct`, `final_date`, `final_return_pct` (intrinsic value return at expiry once `expired`, using the open for AM-settled index monthlies and VIX, else the latest session) and `expired`. |
 
-Request: `GET https://tradytics.com/api/public/v1/options/flow/61364315?apiKey=YOUR_API_KEY`
-
 ## Net flow
 
 `GET /options/flow/net` (scope `options`)
@@ -121,8 +117,6 @@ Cumulative [Net Flow](https://tradytics.com/learn/what-is-net-options-flow): cal
 | `net_premium_usd` | integer | Call minus put net premium (positive is bullish). |
 | `points[]` | array | Chronological cumulative series: `time` (UTC), `date`, `call_premium_usd`, `put_premium_usd` and `net_premium_usd`. |
 
-Request: `GET https://tradytics.com/api/public/v1/options/flow/net?days=1&interval=5m&apiKey=YOUR_API_KEY`
-
 ## Flow timeline
 
 `GET /options/flow/timeline` (scope `options`)
@@ -148,8 +142,6 @@ Request: `GET https://tradytics.com/api/public/v1/options/flow/net?days=1&interv
 | `net_delta_usd` | integer | Delta bought minus sold, in stock dollars. |
 | `put_call_ratio` | number | [Put premium over call premium](https://tradytics.com/learn/what-is-the-put-call-ratio), all flow. |
 | `prints` | integer | Flow count in the interval. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/flow/timeline?symbol=NVDA&interval=1d&from=2026-10-28&apiKey=YOUR_API_KEY`
 
 ## Flow leaders
 
@@ -177,8 +169,6 @@ Single stocks, or their sectors, ranked by [net premium](https://tradytics.com/l
 | `premium_vs_average` | number | Premium over its 20-session daily average. |
 | `change_pct` | number | The stock's change, % (a sector's: market-cap weighted). |
 
-Request: `GET https://tradytics.com/api/public/v1/options/flow/leaders?direction=bullish&limit=5&apiKey=YOUR_API_KEY`
-
 ## Flow by strike
 
 `GET /options/flow/strikes` (scope `options`, cursor-paged)
@@ -204,8 +194,6 @@ Request: `GET https://tradytics.com/api/public/v1/options/flow/leaders?direction
 | `net_premium_usd` | integer | Call minus put. |
 | `premium_usd` | integer | All premium. |
 | `prints` | integer | Flow count. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/flow/strikes?symbol=NVDA&from=2026-10-30&to=2026-11-05&limit=10&apiKey=YOUR_API_KEY`
 
 ## Unusual contracts
 
@@ -243,5 +231,3 @@ Contracts whose [session volume ran past open interest](https://tradytics.com/le
 | `iv` | number | Implied volatility at the latest activity. |
 | `iv_quality` | string | Volatility solver quality flag (`low_vega` for low-vega deep ITM/OTM or near-expiry contracts). |
 | `last_time` | string | Latest activity time, UTC. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/unusual?limit=10&apiKey=YOUR_API_KEY`

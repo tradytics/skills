@@ -22,8 +22,6 @@ Tracked 13F hedge fund copy portfolios with CAGR vs SPY, multi-year returns, max
 | `top_holdings[]` | array | Top 5 positions: `symbol` and `weight` (decimal). |
 | `top_buys[], top_sells[]` | array | Largest quarter-over-quarter buys/new stakes and trims/exits: `symbol`, `weight`, `change`, `shares_change`. |
 
-Request: `GET https://tradytics.com/api/public/v1/disclosures/funds?limit=10&apiKey=YOUR_API_KEY`
-
 ## Tracked hedge fund book
 
 `GET /disclosures/funds/{slug}` (scope `research`)
@@ -42,8 +40,6 @@ One tracked hedge fund's performance stats, full latest 13F holdings with weight
 | `top_holdings[], top_buys[], top_sells[]` | array | Top 5 positions and biggest QoQ buys and sells. |
 | `holdings[]` | array | Full latest 13F book: `symbol`, `name`, `weight`, `shares`, `estimated_value_usd`, `change` (`new`, `added`, `trimmed`, `held`), `shares_change`. |
 | `sold[]` | array | Positions completely exited since the prior quarter: `symbol`, `name`. |
-
-Request: `GET https://tradytics.com/api/public/v1/disclosures/funds/berkshire-hathaway?apiKey=YOUR_API_KEY`
 
 ## Institutional holders
 
@@ -77,8 +73,6 @@ Every institution that reported a stock on its 13F for a quarter, biggest positi
 | `filed_at` | string | When the 13F was accepted, UTC. |
 | `accession` | string | The 13F filing. |
 
-Request: `GET https://tradytics.com/api/public/v1/disclosures/institutions?symbol=AAPL&apiKey=YOUR_API_KEY`
-
 ## Institution holdings
 
 `GET /disclosures/institutions/{cik}` (scope `research`, cursor-paged)
@@ -109,5 +103,3 @@ One institution's whole 13F book for a quarter, biggest position first, with the
 | `new, closed` | boolean | Opened this quarter; exited this quarter (`shares` 0). |
 | `filed_at` | string | When the 13F was accepted, UTC. |
 | `accession` | string | The 13F filing. |
-
-Request: `GET https://tradytics.com/api/public/v1/disclosures/institutions/1067983?apiKey=YOUR_API_KEY`

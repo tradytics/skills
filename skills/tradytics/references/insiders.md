@@ -38,8 +38,6 @@ Every Form 4 transaction, newest filing first: [officers, directors and 10% owne
 | `rule_10b5_1` | boolean | The filing's Rule 10b5-1 trading plan flag. |
 | `accession` | string | The Form 4 filing. |
 
-Request: `GET https://tradytics.com/api/public/v1/disclosures/insiders?symbol=NVDA&apiKey=YOUR_API_KEY`
-
 ## Activist stakes
 
 `GET /disclosures/activists` (scope `research`, cursor-paged)
@@ -67,5 +65,3 @@ Schedule 13D (activist) and 13G (passive) filings of holders of 5% or more, newe
 | `event_date` | string | Date of the event that required it, `YYYY-MM-DD`. |
 | `cusip` | string | CUSIP of the class. |
 | `accession` | string | The filing. |
-
-Request: `GET https://tradytics.com/api/public/v1/disclosures/activists?form=13d&apiKey=YOUR_API_KEY`

@@ -1,13 +1,13 @@
 {
   "name": "tradytics",
   "displayName": "Tradytics",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "description": "Options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics.",
   "author": {
     "name": "Tradytics",
     "url": "https://tradytics.com"
   },
-  "homepage": "https://tradytics.com/docs/libraries#coding-agents",
+  "homepage": "https://tradytics.com/docs/mcp",
   "repository": "https://github.com/tradytics/skills",
   "license": "MIT",
   "keywords": [

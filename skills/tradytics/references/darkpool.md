@@ -35,8 +35,6 @@ Live and historical [institutional dark pool flow](https://tradytics.com/learn/w
 | `net_notional_usd` | integer | Inferred net directional flow (`buy_notional_usd - sell_notional_usd`), USD. |
 | `venues` | object | Block notional USD broken down by venue (e.g. `dark_pool`, `nyse_texas`, `nasdaq`, `nyse_arca`). |
 
-Request: `GET https://tradytics.com/api/public/v1/darkpool/flow?symbol=AAPL&interval=5m&apiKey=YOUR_API_KEY`
-
 ## Dark pool levels
 
 `GET /darkpool/levels` (scope `darkpool`)
@@ -58,8 +56,6 @@ The [price levels](https://tradytics.com/learn/what-are-dark-pool-levels) with t
 | `prints` | integer | Prints. |
 | `share` | number | Of the window's dark pool notional. |
 | `distance_pct` | number | From the last close, %. |
-
-Request: `GET https://tradytics.com/api/public/v1/darkpool/levels?symbol=AAPL&window=10&apiKey=YOUR_API_KEY`
 
 ## Dark pool reversals
 
@@ -84,8 +80,6 @@ Active dark pool reversal bands for `SPY` and `QQQ`, ready to plot in your own c
 | `trap_at` | string | UTC timestamp when the latest intraday reversal triggered, or `null`. |
 | `safe_to_fade` | boolean | Whether current intraday market conditions are favorable for fading a triggered reversal (`null` on historical `date`). |
 | `meta.source_date` | string | Prior trading session (`YYYY-MM-DD`) that established the active zones. |
-
-Request: `GET https://tradytics.com/api/public/v1/darkpool/reversals?symbol=SPY&apiKey=YOUR_API_KEY`
 
 ## Dark pool by day
 
@@ -112,5 +106,3 @@ Request: `GET https://tradytics.com/api/public/v1/darkpool/reversals?symbol=SPY&
 | `prints` | integer | Block trades. |
 | `close` | number | Session close (or latest intraday level). |
 | `rank` | integer | The session's rank by `dark_notional_usd` over the rolling 12 months ending on that session. |
-
-Request: `GET https://tradytics.com/api/public/v1/darkpool/daily?symbol=AAPL&from=2026-10-01&apiKey=YOUR_API_KEY`

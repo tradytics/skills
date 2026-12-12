@@ -20,8 +20,6 @@ Each stock perpetual market traded in the session, largest value first, with its
 | `value_usd, bought_usd, sold_usd` | number | Their value (fill size times fill price, not profit): all, bought and sold. |
 | `wallets` | integer | Distinct traders behind them. |
 
-Request: `GET https://tradytics.com/api/public/v1/perps/markets?apiKey=YOUR_API_KEY`
-
 ## Market
 
 `GET /perps/markets/{symbol}` (scope `perps`)
@@ -46,8 +44,6 @@ One market's session totals with its latest mark price, open interest and hourly
 | `open_interest_usd` | number | Latest open interest, USD. |
 | `funding` | number | Latest hourly funding rate, decimal; positive: longs pay shorts. |
 | `mark_at` | string | When mark, open interest and funding were read, UTC. |
-
-Request: `GET https://tradytics.com/api/public/v1/perps/markets/NVDA?apiKey=YOUR_API_KEY`
 
 ## Prints
 
@@ -82,8 +78,6 @@ Opening and adding prints, newest first. A print is one order group, a sweep or 
 | `orders` | integer | Orders in the group. |
 | `wallet` | string | The trader's on-chain address (pseudonymous). |
 
-Request: `GET https://tradytics.com/api/public/v1/perps/prints?symbol=NVDA&limit=5&apiKey=YOUR_API_KEY`
-
 ## Live positioning
 
 `GET /perps/positioning` (scope `perps`)
@@ -100,8 +94,6 @@ Current marked open exposure across profitable stock perpetual traders with veri
 | `long_usd, short_usd, net_usd` | number | Marked long, short and net open exposure in USD. |
 | `wallets, unverified_wallets` | integer | Verified profitable wallets counted alongside additional active wallets. |
 | `positions[]` | array | Up to 5 largest open positions: `wallet`, `price_unit` (`share` or `valuation_bn`), `value_usd` (signed directional notional), `entry` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.). |
-
-Request: `GET https://tradytics.com/api/public/v1/perps/positioning?apiKey=YOUR_API_KEY`
 
 ## Top wallets
 
@@ -123,8 +115,6 @@ Top profitable stock perpetual traders ranked by 30-day realized PnL after fees.
 | `win_rate` | number | Profitable share of completed positions, decimal. |
 | `since, through` | string | Start and end timestamps of the 30-day record, UTC. |
 
-Request: `GET https://tradytics.com/api/public/v1/perps/wallets?limit=10&apiKey=YOUR_API_KEY`
-
 ## Wallet profile
 
 `GET /perps/wallets/{wallet}` (scope `perps`)
@@ -141,5 +131,3 @@ One stock perpetual trader's 30-day record, open positions valued at latest mark
 | `record` | object | `label`, `account_value_usd`, `pnl_30d_usd`, `volume_30d_usd`, `fills_30d`, `closed_positions`, `wins`, `win_rate`, `maker_share`, `median_hold_seconds`, `stats_from`, `updated_at`. |
 | `positions[]` | array | Open stock perpetual positions: `symbol`, `name`, `kind`, `price_unit` (`share` or `valuation_bn`), `size`, `entry` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.), `mark` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.), `leverage`, `liquidation_price`, `margin_usd`, `value_usd`, `unrealized_pnl_usd`, `updated_at`. |
 | `activity[]` | array | Latest stock perpetual prints: `id`, `time`, `symbol`, `name`, `kind`, `price_unit` (`share` or `valuation_bn`), `role`, `side`, `action`, `price` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.), `size`, `value_usd`, `position_before`, `position_after`. |
-
-Request: `GET https://tradytics.com/api/public/v1/perps/wallets/{wallet}?apiKey=YOUR_API_KEY`

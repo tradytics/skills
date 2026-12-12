@@ -34,9 +34,7 @@ Modeled dealer [gamma](https://tradytics.com/learn/what-is-gamma-exposure-gex), 
 | `levels` | object | `call_wall` and `put_wall` ([call and put walls](https://tradytics.com/learn/call-wall-and-put-wall): spot-sided open-interest gamma peaks), `major_positive` and `major_negative` (largest positive and most negative net dealer gamma strikes), `flip` ([gamma flip](https://tradytics.com/learn/what-is-the-gamma-flip) within 5% of spot), and `max_pain` ([max pain](https://tradytics.com/learn/what-is-max-pain) strike). |
 | `rows[]` | array | Ordered by strike or expiry. Each row contains `strike`, `expiry`, `call`, `put` and `net` exposure. |
 | `next_cursor` | string | Cursor for the next page of rows, pinned to this run. Present when paging. Null on the last page. |
-| `next_url` | string | URL for the next page, without an API key. Present when paging. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/exposure?symbol=SPY&greek=gamma&dte=7&apiKey=YOUR_API_KEY`
+| `next_url` | string | URL for the next page. Present when paging. |
 
 ## Gamma profile
 
@@ -58,8 +56,6 @@ Total dealer [gamma profile](https://tradytics.com/learn/what-is-a-gamma-profile
 | `flip` | number | Interpolated zero-gamma price across all expiries, or null if gamma stays one sign across the grid. |
 | `near_term_flip` | number | Interpolated zero-gamma price across near-term expiries, or null. |
 | `points[]` | array | 30 ascending spot price levels from -5% to +5%: `price`, `pct_from_spot`, `all_expiries_usd` and `near_term_usd`. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/exposure/profile?symbol=SPX&apiKey=YOUR_API_KEY`
 
 ## 0DTE gamma
 
@@ -91,8 +87,6 @@ Same-day ([0DTE](https://tradytics.com/learn/what-is-0dte-gex)) dealer gamma exp
 | `rows[]` | array | By-strike breakdown (`view=strikes`): `strike`, `call`, `put` and `net`. |
 | `points[]` | array | 5-minute buckets (`view=timeline`): `time`, `call_gamma_usd`, `put_gamma_usd`, `net_gamma_usd` and `cumulative_gamma_usd`. |
 
-Request: `GET https://tradytics.com/api/public/v1/options/exposure/0dte?symbol=SPY&view=strikes&apiKey=YOUR_API_KEY`
-
 ## Exposure changes
 
 `GET /options/exposure/changes` (scope `options`)
@@ -121,9 +115,7 @@ Strike-by-strike or expiry-by-expiry shifts in [dealer positioning](https://trad
 | `current_total, previous_total, change_total` | number | Full unpaged net exposure now, at the prior snapshot, and the difference. |
 | `rows[]` | array | Ordered by strike or expiry: `strike`, `expiry`, `current_call`, `current_put`, `current_net`, `previous_net`, `change_call`, `change_put` and `change_net`. |
 | `next_cursor` | string | Cursor for the next page of rows, pinned to `current_time`. Present when paging. |
-| `next_url` | string | URL for the next page, without an API key. Present when paging. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/exposure/changes?symbol=SPY&greek=gamma&period=1d&limit=10&apiKey=YOUR_API_KEY`
+| `next_url` | string | URL for the next page. Present when paging. |
 
 ## Exposure history
 
@@ -146,5 +138,3 @@ Daily dealer net delta, [net gamma](https://tradytics.com/learn/what-is-gamma-ex
 | `net_gamma_usd` | integer | Dealer net gamma across all expiries, dollars of delta per 1% move. |
 | `net_vanna_usd` | integer | Dealer net vanna across all expiries, dollars of delta per 1 vol point. |
 | `net_charm` | integer | Dealer net charm across all expiries, shares per day. |
-
-Request: `GET https://tradytics.com/api/public/v1/options/exposure/history?symbol=SPY&from=2026-10-01&apiKey=YOUR_API_KEY`

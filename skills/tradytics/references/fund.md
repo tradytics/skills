@@ -15,8 +15,6 @@ The [Tradytics AI Fund](https://tradytics.com/learn/what-is-the-tradytics-ai-fun
 | `positions[]` | array | Open trades as in Fund trades, without fills. |
 | `posts[]` | array | `id`, `time`, `kind` (`post` or `letter`), `trade_id`, `title`, `markdown`, newest first. |
 
-Request: `GET https://tradytics.com/api/public/v1/fund?apiKey=YOUR_API_KEY`
-
 ## Fund trades
 
 `GET /fund/trades` (scope `fund`, cursor-paged)
@@ -39,5 +37,3 @@ Every trade, open and closed, newest first. See [how the fund picks trades](http
 | `loss_unbounded` | boolean | Whether the loss has no cap. |
 | `legs[]` | array | `name`, `contract`, `symbol`, `type`, `strike`, `expiry`, `side` (`long` or `short`), `quantity`, `entry_price`, `mid`. |
 | `fills[]` | array | `name`, `contract`, `symbol`, `type`, `strike`, `expiry`, `side` (`bought` or `sold`), `quantity`, `price`, `time`. |
-
-Request: `GET https://tradytics.com/api/public/v1/fund/trades?limit=10&apiKey=YOUR_API_KEY`
