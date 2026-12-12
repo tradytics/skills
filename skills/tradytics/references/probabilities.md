@@ -1,6 +1,6 @@
 # Probabilities
 
-Every live finance question on [Kalshi and Polymarket](https://tradytics.com/learn/tradytics-probabilities), each outcome's chance through time, the S&P 500 outlook and the settled archive since 2021.
+Live finance markets on [Kalshi and Polymarket](https://tradytics.com/learn/tradytics-probabilities), historical outcome probabilities, the S&P 500 outlook and the settled market archive.
 
 ## List questions
 
@@ -68,7 +68,7 @@ One outcome's [chance through time](https://tradytics.com/learn/prediction-marke
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `question` | string | The question's `id`, null for a settled market. |
+| `question` | string | Parent question id. |
 | `market, outcome` | string | The outcome and its label. |
 | `interval` | string | `hour` or `day`. |
 | `points[]` | array | `time` (UTC) and `chance`. |
@@ -93,7 +93,7 @@ Request: `GET https://tradytics.com/api/public/v1/probabilities/outlook?apiKey=Y
 
 `GET /probabilities/settled` (scope `probabilities`, cursor-paged)
 
-Every [finance market Kalshi has settled](https://tradytics.com/learn/kalshi-data-api) since June 2021, and Polymarket's, the latest to close first. Default the last 30 days unless `series` is set.
+Settled [finance markets on Kalshi and Polymarket](https://tradytics.com/learn/kalshi-data-api), most recently closed first. Defaults to the last 30 days unless `series` is specified.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

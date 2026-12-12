@@ -6,7 +6,7 @@ What the market did and why, and why each stock is moving.
 
 `GET /insights/market` (scope `market`)
 
-An [AI-written market digest](https://tradytics.com/learn/stock-market-data-api) with a headline, a summary, three stories and the week's events ahead. Rewritten every 30 minutes in the session.
+Live [market digest](https://tradytics.com/learn/stock-market-data-api) with a headline, summary, three top stories and upcoming macro events, refreshed every 30 minutes during the session.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Request: `GET https://tradytics.com/api/public/v1/insights/market?apiKey=YOUR_AP
 
 `GET /insights/movers` (scope `market`, cursor-paged)
 
-Each stock's latest [story behind its move](https://tradytics.com/learn/tradytics-research-pages), newest first: the 100 largest companies and the most viewed, rewritten through the day.
+Latest [catalyst summary behind each stock's move](https://tradytics.com/learn/tradytics-research-pages), newest first, updated throughout the session across the largest and most active US stocks.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

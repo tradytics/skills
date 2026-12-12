@@ -21,7 +21,7 @@ Filings newest first, for the whole market or a few companies, by form, 8-K item
 | Field | Type | Description |
 | --- | --- | --- |
 | `accession` | string | Accession number, the filing's id. |
-| `symbol` | string | Ticker of the company it is about, null for a filer without one. |
+| `symbol` | string | Issuer ticker symbol. |
 | `cik` | integer | SEC CIK of that company. |
 | `company` | string | Name as filed. |
 | `form` | string | Form type, e.g. `10-K`, `8-K/A`. |
@@ -38,7 +38,7 @@ Request: `GET https://tradytics.com/api/public/v1/filings?symbol=AAPL&form=10-K%
 
 `GET /filings/search` (scope `research`, cursor-paged)
 
-Find [SEC filings](https://tradytics.com/learn/tradytics-research-pages) by meaning. Each result includes the best matching passage in that EDGAR document. The five-year index covers 10-K, 10-Q, and 8-K filings that report Item 2.02 results, including amendments. During backfill, search covers completed issuers and `meta.coverage.complete` is false.
+Search [SEC filings](https://tradytics.com/learn/tradytics-research-pages) (10-K, 10-Q and 8-K Item 2.02 earnings filings) by meaning, returning the highest-matching passage from each EDGAR document.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -55,16 +55,16 @@ Find [SEC filings](https://tradytics.com/learn/tradytics-research-pages) by mean
 | `accession` | string | SEC accession number. |
 | `symbol` | string | Ticker for the issuer. |
 | `cik` | integer | SEC issuer identifier. |
-| `company` | string | Issuer name when available. |
+| `company` | string | Issuer name. |
 | `form` | string | Form type of the filing. |
 | `filed_date` | string | Filing date, `YYYY-MM-DD`. |
 | `document_type` | string | SEC document type, e.g. `10-K` or `EX-99.1`. |
-| `description` | string | Description of the document when available. |
+| `description` | string | Document description. |
 | `url` | string | Source document on EDGAR. |
 | `filing_url` | string | Filing index on EDGAR. |
-| `passage` | string | Best matching text from this document, or null if the text is unavailable. |
-| `meta.total` | integer | Number of distinct documents available to page through for this search. |
-| `meta.coverage` | object | Pinned index dates in `from` and `to`, inclusive, and `complete`, which indicates whether the backfill is complete. |
+| `passage` | string | Highest-matching passage excerpt from the document. |
+| `meta.total` | integer | Total matching documents available to page through for this search. |
+| `meta.coverage` | object | Date window (`from`, `to`) covered by the search index. |
 
 Request: `GET https://tradytics.com/api/public/v1/filings/search?q=How%20does%20Apple%20manage%20supply%20chain%20risks%3F&symbol=AAPL&form=10-K&limit=3&apiKey=YOUR_API_KEY`
 
@@ -81,7 +81,7 @@ One filing with every document and exhibit in it.
 | Field | Type | Description |
 | --- | --- | --- |
 | `accession` | string | Accession number, the filing's id. |
-| `symbol` | string | Ticker of the company it is about, null for a filer without one. |
+| `symbol` | string | Issuer ticker symbol. |
 | `cik` | integer | SEC CIK of that company. |
 | `company` | string | Name as filed. |
 | `form` | string | Form type, e.g. `10-K`, `8-K/A`. |
@@ -91,7 +91,7 @@ One filing with every document and exhibit in it.
 | `description` | string | What it is: the form, or an 8-K's items in words. |
 | `url` | string | The filing on EDGAR. |
 | `document_url` | string | Its main document. |
-| `documents[]` | array | `sequence`, `type` (e.g. `10-K`, `EX-99.1`, `EX-101.INS`), `description`, `url`, and `size_bytes` when available. |
+| `documents[]` | array | `sequence`, `type` (e.g. `10-K`, `EX-99.1`, `EX-101.INS`), `description`, `url` and `size_bytes`. |
 
 Request: `GET https://tradytics.com/api/public/v1/filings/0000320193-25-000079?apiKey=YOUR_API_KEY`
 
@@ -99,7 +99,7 @@ Request: `GET https://tradytics.com/api/public/v1/filings/0000320193-25-000079?a
 
 `GET /filings/{accession}/sections` (scope `research`)
 
-Sections of a 10-K, 10-Q or 8-K as plain text. A section asked for the first time can answer `warming_up` for a few seconds.
+Extracted plain-text sections of a 10-K, 10-Q or 8-K filing (such as Risk Factors, MD&A and Business overview).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

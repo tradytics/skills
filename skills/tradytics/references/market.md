@@ -38,7 +38,7 @@ Request: `GET https://tradytics.com/api/public/v1/market/indices?apiKey=YOUR_API
 
 `GET /market/breadth` (scope `market`)
 
-[Market breadth](https://tradytics.com/learn/stock-market-data-api) for liquid stocks and ADRs ($20M+ traded today, funds left out): how many rose or fell, the distribution of returns, and the equal-weight S&P 500 against the cap-weighted one.
+[Market breadth](https://tradytics.com/learn/stock-market-data-api) across liquid US stocks and ADRs ($20M+ daily dollar volume): advancers vs decliners, return distribution buckets, and equal-weight vs cap-weighted S&P 500 performance.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -68,8 +68,8 @@ The 11 [sectors](https://tradytics.com/learn/stock-market-data-api) through thei
 | `description` | string | Themes: what it holds. |
 | `meta.date` | string | The session used for daily returns and rankings. |
 | `date` | string | Session of the sector or theme return. |
-| `stale` | boolean | True when the sector return is from an earlier session. Null for themes. |
-| `change_pct` | number | Daily return. Null when no return is available for the session. |
+| `stale` | boolean | Indicates whether a sector return reflects the prior completed session. |
+| `change_pct` | number | Daily return percentage. |
 | `return_1w_pct, return_1m_pct, return_3m_pct, return_ytd_pct, return_1y_pct` | number | Returns over a week, a month, three months, the year so far and a year (sectors). |
 | `members` | integer | Members ($10B+ companies for sectors). |
 | `members_quoted, members_up, members_down, members_flat` | integer | Members active in the session, and those with positive, negative and unchanged returns. |

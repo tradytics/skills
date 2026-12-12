@@ -6,7 +6,7 @@ Send your API key in the URL as the `apiKey` query parameter.
 https://tradytics.com/api/public/v1/options/flow?symbol=NVDA&apiKey=tdy_3cK...
 ```
 
-Your key is on the [API keys](https://tradytics.com/developer/keys) page, readable any time. Every plan can call every dataset (today's live stock perpetuals require Pro or x402). The libraries add it for you.
+Your key is on the [API keys](https://tradytics.com/developer/keys) page, readable any time. Every plan includes access to all market datasets, and the official libraries attach your key automatically.
 
 ## Scopes
 
@@ -15,7 +15,7 @@ A key opens only the data its scopes cover. A call outside them answers `403 mis
 | Scope | Covers |
 | --- | --- |
 | `options` | Options flow, contract analytics, dealer positioning, volatility |
-| `darkpool` | Dark pool prints, levels and daily totals |
+| `darkpool` | Dark pool flow, levels and daily totals |
 | `perps` | Stock perpetual markets and prints (today live on Pro; latest completed session on Free/Plus) |
 | `market` | Stocks, the market, calendars, news, symbols and insights |
 | `research` | Fundamentals, filings, disclosures and KPIs |
@@ -34,7 +34,7 @@ A key opens only the data its scopes cover. A call outside them answers `403 mis
 
 # Rate limits
 
-Every account can call every market dataset (today's live stock perpetuals require Pro or x402). Free gets 5 calls a minute and 50 a day. Plus gets 10 calls a minute and 1,000 a day. Pro gets 300 calls a minute and 50,000 a day. All keys and MCP connections share one account allowance.
+Every plan includes access to all derived market datasets. Personal plans include 5/min and 50/day on Free, 10/min and 1,000/day on Plus, and 300/min and 50,000/day on Pro. Commercial plans include 1,000/min and 250,000/day on Business, and 3,000/min and 1,000,000/day on Scale. All keys and MCP connections share one account allowance.
 
 The minute limit counts every call. The daily quota counts answered calls only: errors are handed back. The day resets at 00:00 UTC.
 
@@ -64,7 +64,7 @@ HTTP/1.1 429 Too Many Requests
 Retry-After: 41
 X-RateLimit-Remaining: 0
 
-{"error": {"status": 429, "code": "rate_limited", "message": "Your account allows 5 calls a minute. Retry in 41 seconds. Upgrade for higher limits: https://tradytics.com/#pricing."}, "request_id": "5b415ac3ea78"}
+{"error": {"status": 429, "code": "rate_limited", "message": "Your account allows 5 calls a minute. Retry in 41 seconds. Upgrade for higher limits: https://tradytics.com/docs/pricing."}, "request_id": "5b415ac3ea78"}
 ```
 
 
@@ -91,9 +91,6 @@ A failed call answers a 4xx or 5xx status with the same JSON shape every time.
 | 403 | `account_disabled` | The account cannot use the API |
 | 403 | `missing_scope` | The key lacks the scope this endpoint needs |
 | 404 | `not_found` | No such endpoint, symbol or record |
-| 410 | `endpoint_removed` | This endpoint has been retired; see the message for supported alternatives |
-| 410 | `filter_removed` | The requested filter value is no longer supported on this endpoint |
-| 410 | `record_removed` | This record is no longer served on this endpoint |
 | 429 | `rate_limited` | Over the per-minute limit |
 | 429 | `quota_exceeded` | Over the daily quota |
 | 500 | `internal_error` | Something broke on our side |
@@ -115,7 +112,7 @@ Cursors are opaque: pass them as they come. A page with filters can hold fewer r
 
 ## Polling for new prints
 
-Options flow and dark pool prints take `since`: the newest `id` you hold. The answer lists only prints after it, oldest first, so a loop that keeps the last `id` sees every print once.
+Options flow takes `since`: the newest `id` you hold. The answer lists only orders after it, oldest first, so a loop that keeps the last `id` sees every order once.
 
 ```python
 import os, time, requests
@@ -145,16 +142,6 @@ Every endpoint reads time the same way.
 
 Each endpoint lists the ones it takes. `date` together with `from` or `to` answers `400 conflicting_parameters`.
 
-## How far back
-
-| Data | From |
-| --- | --- |
-| Options flow | 2022-01-03 |
-| Dark pool prints | 2022-01-03 |
-| SEC financial statements | 2009 |
-| Prediction markets | 2021-06-30 |
-| Dealer positioning, daily | About 18 months |
-
 
 # Data conventions
 
@@ -169,5 +156,5 @@ What the numbers and fields mean across every endpoint.
 | Days | `date` and fields ending in `_date` are New York days, `YYYY-MM-DD`. |
 | Options | `contract` is the OCC symbol (`NVDA261218C00150000`); `type` is `call` or `put`; `expiry` is a date. An aggregated flow order's `side` is `bought`, `sold` or `mid`; `aggression` runs from `-3` (well below bid) to `3` (well above ask). |
 | Symbols | Upper-case tickers in the `symbol` parameter, comma-separated where a list is allowed. Share classes are merged: `GOOG` reads as `GOOGL`. Index options read `SPX`. |
-| Missing | A value we don't have is `null`, never `0`. |
-| Freshness | `meta.as_of` is the snapshot or build time when available, otherwise the response time. Check source timestamps and session dates for individual values. |
+| Missing | Optional or unpopulated fields return `null`, never `0`. |
+| Freshness | `meta.as_of` gives the snapshot or response timestamp in ISO 8601 UTC. |

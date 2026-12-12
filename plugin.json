@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tradytics",
-  "version": "1.0.14",
-  "description": "Options flow, dark pool prints, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics.",
+  "version": "1.0.15",
+  "description": "Options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics.",
   "author": {
     "name": "Tradytics",
     "email": "hello@tradytics.com",

@@ -1,6 +1,6 @@
 # Your account
 
-Your own [linked portfolio](https://tradytics.com/learn/tradytics-portfolio-tracker), backtests, dashboards and watchlists; a key reads only its own account, and another account's id answers 404.
+Your [linked brokerage portfolio](https://tradytics.com/learn/tradytics-portfolio-tracker), backtests, dashboards and watchlists, scoped privately to your account.
 
 ## Your portfolio
 
@@ -22,12 +22,12 @@ Request: `GET https://tradytics.com/api/public/v1/account/portfolio?apiKey=YOUR_
 
 `GET /account/portfolio/trades` (scope `account`)
 
-A year of [closed round trips](https://tradytics.com/learn/tradytics-portfolio-tracker), newest first, with dividends and fees per account.
+Closed [round-trip trades](https://tradytics.com/learn/tradytics-portfolio-tracker) across your linked brokerage accounts, newest first, with dividends and fees per account.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `since_date` | string | Where the history starts. |
-| `unmatched_closes` | integer | Closes with no opening in the history. |
+| `since_date` | string | Start date of the returned trade window. |
+| `unmatched_closes` | integer | Closing trades carried over from prior positions. |
 | `income` | object | Per account id: `dividends` and `fees`. |
 | `trips[]` | array | `id`, `account_id`, `kind`, `symbol`, `type`, `strike`, `expiry`, `side`, `quantity`, `opened_date`, `closed_date`, `open_price`, `close_price`, `pnl`, `pnl_pct`, `days_held`. |
 
@@ -37,7 +37,7 @@ Request: `GET https://tradytics.com/api/public/v1/account/portfolio/trades?apiKe
 
 `GET /account/portfolio/factors` (scope `account`)
 
-Your book's [risk by source](https://tradytics.com/learn/tradytics-portfolio-factors), beta, value at risk and tracking error, each holding's share, crash replays, and returns split into market, sectors, styles and stock picking. `404 not_connected` before a brokerage is linked.
+Your book's [risk decomposition](https://tradytics.com/learn/tradytics-portfolio-factors), beta, value at risk, tracking error, stress-test crash replays, and return attribution across market, sectors, styles and stock selection.
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Your book's [risk by source](https://tradytics.com/learn/tradytics-portfolio-fac
 | `risk` | object | `volatility`, `beta`, `value_at_risk_95_1d`, `tracking_error`, `long`, `short`, `cash_share`, and the risk shares `market_share`, `sector_share`, `style_share`, `interaction_share`, `specific_share`. |
 | `factors[]` | array | `factor`, `name`, `group`, `exposure`, `volatility`, `risk_share`, `active_exposure`, `tracking_error_share`. |
 | `holdings[]` | array | `symbol`, `name`, `value`, `weight`, `options`, `beta`, `volatility`, `specific_volatility`, `risk_share`, `specific_risk_share`, `tracking_error_share`, `marginal_risk`, `sector`, `industry`, `kind`, `country`; `others` counts small holdings merged into one row. |
-| `not_modeled[]` | array | `symbol` and `value` of holdings the model can't price. |
+| `not_modeled[]` | array | `symbol` and `value` of additional holdings tracked outside the equity factor model. |
 | `stress_tests[]` | array | `name`, `story`, `start_date`, `end_date`, `sp500_return`, `portfolio_return`, `market_part`, `other_part`, `change` (in money). |
 | `attribution[]` | array | `window` (`1D` to `1Y`), `days`, `portfolio_return`, `sp500_return`, `market_part`, `style_part`, `sector_part`, `specific_part`, `options_part`. |
 
@@ -55,14 +55,14 @@ Request: `GET https://tradytics.com/api/public/v1/account/portfolio/factors?apiK
 
 `GET /account/portfolio/versus` (scope `account`)
 
-Your portfolio compared metric by metric (valuation, margins, growth, leverage, volatility, options flow and dark pool) against the cap-weighted US market and its typical stock. `404 not_connected` before a brokerage is linked.
+Your portfolio compared metric by metric (valuation, margins, growth, leverage, volatility, options flow and dark pool) against the cap-weighted US market and its median stock.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `as_of, empty` | mixed | Base scan date and whether the book has no priced holdings. |
+| `as_of, empty` | mixed | Base scan date and portfolio holdings status. |
 | `metrics[]` | array | `metric`, `portfolio`, `market` (cap-weighted US market), `typical` (median stock) and `coverage` (share of portfolio weight covered, decimal). |
 | `holdings[]` | array | `symbol`, `weight`, `fund` (whether looked through as an ETF/fund) and `values` (per-metric readings). |
-| `unmodeled` | object | `symbols` and `weight` of non-company holdings (bonds, commodities, crypto) left out of company metrics. |
+| `unmodeled` | object | `symbols` and `weight` of non-equity holdings (bonds, commodities, crypto) tracked separately from company ratios. |
 
 Request: `GET https://tradytics.com/api/public/v1/account/portfolio/versus?apiKey=YOUR_API_KEY`
 

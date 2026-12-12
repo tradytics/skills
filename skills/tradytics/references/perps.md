@@ -1,6 +1,6 @@
 # Stock perpetuals
 
-New to perpetuals? A stock perpetual is a contract that tracks a stock's price, has no expiration date and carries funding and liquidation risk. Read [what one is](https://tradytics.com/learn/stock-perpetuals-explained) and [how it differs from options and shares](https://tradytics.com/learn/stock-perps-vs-options-vs-shares). Stock perpetual trades and positions from profitable traders, and each market's mark and funding. A trader is counted with positive 30-day stock-perp PnL after fees, at least 5 completed positions and under 60% resting fills; market makers and high-frequency bots are left out. Today is Pro only: Pro reads today's prints live, and other plans read the latest completed New York session, so a date of today or later answers `403 plan_required`. Prices are dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.
+Live and historical [stock perpetual](https://tradytics.com/learn/stock-perpetuals-explained) trades, open exposure, top trader rankings, mark prices and hourly funding across US stocks, international listings, indices and pre-IPO markets. Flow and positioning focus on verified profitable traders with active directional fills. See [how stock perpetuals compare to options and shares](https://tradytics.com/learn/stock-perps-vs-options-vs-shares).
 
 ## Markets
 
@@ -10,7 +10,7 @@ Each stock perpetual market traded in the session, largest value first, with its
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
-| `date` | query | string | One New York session, `YYYY-MM-DD`. Today and later need Pro. Default: today live on Pro, else the latest completed session. |
+| `date` | query | string | One New York session, `YYYY-MM-DD`. Defaults to the latest available session. |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -26,12 +26,12 @@ Request: `GET https://tradytics.com/api/public/v1/perps/markets?apiKey=YOUR_API_
 
 `GET /perps/markets/{symbol}` (scope `perps`)
 
-One market's session totals with its latest mark, open interest and hourly funding. `404` when no stock perpetual is listed for the ticker.
+One market's session totals with its latest mark price, open interest and hourly funding rate.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
 | `symbol` | path | string | Ticker, e.g. `NVDA`. Required. |
-| `date` | query | string | One New York session, `YYYY-MM-DD`. Today and later need Pro. Default: today live on Pro, else the latest completed session. |
+| `date` | query | string | One New York session, `YYYY-MM-DD`. Defaults to the latest available session. |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Opening and adding prints, newest first. A print is one order group, a sweep or 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
 | `symbol` | query | string | One ticker. Default every market. |
-| `date` | query | string | One New York session, `YYYY-MM-DD`. Today and later need Pro. Default: today live on Pro, else the latest completed session. |
+| `date` | query | string | One New York session, `YYYY-MM-DD`. Defaults to the latest available session. |
 | `side` | query | string | `bought` or `sold`. Default both. |
 | `limit` | query | integer | Rows per page, up to 200. Default `100`. |
 | `cursor` | query | string | `next_cursor` from the previous page. |
@@ -78,7 +78,7 @@ Opening and adding prints, newest first. A print is one order group, a sweep or 
 | `value_usd` | number | Size times fill price (notional), not profit. |
 | `position_before, position_after` | number | The trader's position in units before and after; negative is short. |
 | `entry` | number | The position's entry price after the print. Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`. |
-| `leverage` | number | The position's leverage; null when unknown. |
+| `leverage` | number | Position leverage multiplier. |
 | `orders` | integer | Orders in the group. |
 | `wallet` | string | The trader's on-chain address (pseudonymous). |
 
@@ -88,7 +88,7 @@ Request: `GET https://tradytics.com/api/public/v1/perps/prints?symbol=NVDA&limit
 
 `GET /perps/positioning` (scope `perps`)
 
-Current marked open exposure across profitable stock perpetual traders with verified 30-day ticker records, largest gross notional first. Requires Pro or pay-per-call.
+Current marked open exposure across profitable stock perpetual traders with verified 30-day ticker records, largest gross notional first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -98,7 +98,7 @@ Current marked open exposure across profitable stock perpetual traders with veri
 | --- | --- | --- |
 | `symbol, sector` | string | Ticker and sector. |
 | `long_usd, short_usd, net_usd` | number | Marked long, short and net open exposure in USD. |
-| `wallets, unverified_wallets` | integer | Verified profitable wallets counted, and additional wallets without a full 30-day record. |
+| `wallets, unverified_wallets` | integer | Verified profitable wallets counted alongside additional active wallets. |
 | `positions[]` | array | Up to 5 largest open positions: `wallet`, `price_unit` (`share` or `valuation_bn`), `value_usd` (signed directional notional), `entry` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.). |
 
 Request: `GET https://tradytics.com/api/public/v1/perps/positioning?apiKey=YOUR_API_KEY`
@@ -107,7 +107,7 @@ Request: `GET https://tradytics.com/api/public/v1/perps/positioning?apiKey=YOUR_
 
 `GET /perps/wallets` (scope `perps`, cursor-paged)
 
-Top profitable stock perpetual traders ranked by 30-day realized PnL after fees. Pro reads live rankings; other plans read the latest completed New York session.
+Top profitable stock perpetual traders ranked by 30-day realized PnL after fees.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ Request: `GET https://tradytics.com/api/public/v1/perps/wallets?limit=10&apiKey=
 
 `GET /perps/wallets/{wallet}` (scope `perps`)
 
-One stock perpetual trader's 30-day record, open positions valued at latest mark, and recent prints. Requires Pro or pay-per-call.
+One stock perpetual trader's 30-day record, open positions valued at latest mark, and recent prints.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

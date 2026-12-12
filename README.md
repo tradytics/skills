@@ -1,6 +1,6 @@
 # Tradytics for Claude and coding agents
 
-Options flow, dark pool prints, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics. One plugin for Claude (chat, Cowork and Claude Code) and one skill for any agent that reads `SKILL.md`.
+Options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics. One plugin for Claude (chat, Cowork and Claude Code) and one skill for any agent that reads `SKILL.md`.
 
 ## Notice
 
@@ -25,7 +25,7 @@ npx skills add tradytics/skills
 
 ## Use it
 
-Ask in plain words: what the options flow says about NVDA today, where SPY's gamma walls are, the largest dark pool prints in TSLA this week, who reports earnings this week, or why a stock is moving. Claude answers from the Tradytics connector's tools. In code, the `tradytics` skill teaches the agent all 89 endpoints of the [Tradytics API](https://tradytics.com/docs), their parameters and fields.
+Ask in plain words: what the options flow says about NVDA today, where SPY's gamma walls are, the dark pool flow and key levels in TSLA this week, who reports earnings this week, or why a stock is moving. Claude answers from the Tradytics connector's tools. In code, the `tradytics` skill teaches the agent all 97 endpoints of the [Tradytics API](https://tradytics.com/docs), their parameters and fields.
 
 | Piece | What it does |
 | --- | --- |

@@ -1,12 +1,12 @@
 # Options flow
 
-Smart-aggregated [options flow](https://tradytics.com/learn/what-is-options-flow) as it happens and back to 2022-01-03: multi-fill sweeps and splits ($25K+) stitched across US options exchanges to surface institutional activity, plus summaries by time, name, strike and unusual contract. Reconstructed sessions through 2025-03-28 have no open interest or opening flag. Midpoint valuation and inferred side are available from 2022-03-07 where quotes are available.
+Live and historical smart-aggregated [options flow](https://tradytics.com/learn/what-is-options-flow): multi-fill sweeps and splits ($25K+) stitched across US options exchanges, cumulative [Market Net Flow](https://tradytics.com/learn/what-is-net-options-flow) and ticker Net Flow, plus summaries by time, symbol, strike and unusual contract.
 
 ## Options flow
 
 `GET /options/flow` (scope `options`, cursor-paged)
 
-Smart-aggregated [options flow](https://tradytics.com/learn/tradytics-clean-options-flow) (multi-fill sweeps and splits), newest first: the live session by default, one session with `date`, or a range since 2022-01-03. Pass `since` to poll the live session, oldest first. Single-leg fills and cancelled trades are filtered out to focus on institutional urgency. Missing historic quote and open interest fields are null.
+Live and historical smart-aggregated [options flow](https://tradytics.com/learn/tradytics-clean-options-flow) (multi-fill sweeps and splits), newest first. Defaults to the live session; pass `date` for a single session, `from`/`to` for a range, or `since` to poll live orders oldest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -38,17 +38,17 @@ Smart-aggregated [options flow](https://tradytics.com/learn/tradytics-clean-opti
 | `dte` | integer | Calendar days to expiry from the session. |
 | `otm_pct` | number | Percent out of the money (negative is in the money), rounded to the nearest 0.5%. |
 | `size` | integer | Total aggregated contracts across the sweep or split. |
-| `mid_price` | number | Contract midpoint price at execution; null when a two-sided market quote is unavailable. |
-| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) at midpoint (`size * mid_price * 100`); null when `mid_price` is unavailable. |
-| `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`; null without a quote. |
-| `aggression` | integer | Execution urgency score from `-3` (well below bid) through `0` (midpoint) to `3` (well above ask); null without a quote. |
-| `side_checked` | boolean | `true` once `side` and `aggression` are verified against the market quote at the order's exact time, about a minute after execution; final from then on. |
+| `mid_price` | number | Contract midpoint price at execution. |
+| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) at midpoint (`size * mid_price * 100`). |
+| `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
+| `aggression` | integer | Execution urgency score from `-3` (well below bid) through `0` (midpoint) to `3` (well above ask). |
+| `side_checked` | boolean | `true` once `side` and `aggression` are verified against the market quote at the order's exact time. |
 | `kind` | string | `sweep` (multi-fill execution [across exchanges](https://tradytics.com/learn/sweep-vs-block-vs-split)) or `split` (multi-fill order split on one exchange). |
 | `condition` | string | `spread`, `complex`, `floor`, `auction`, `iso` or null. |
-| `opening` | boolean | [Size above the open interest](https://tradytics.com/learn/opening-or-closing-options-trade): likely new positions. Null without open interest. |
-| `open_interest` | integer | Open interest before the session. Null for the reconstructed archive. |
-| `iv` | number | Implied volatility. Null for VIX or when the contract cannot support a reliable estimate. |
-| `iv_quality` | string | `low_vega` when a band of up to 20 volatility points moves the model price by less than a cent or the spread of a valid in-range quote, or when that quote also contains the zero-volatility price. The quote check can set this flag even if the solver returns null. |
+| `opening` | boolean | [Size above the open interest](https://tradytics.com/learn/opening-or-closing-options-trade): likely new positions. |
+| `open_interest` | integer | Open interest before the session. |
+| `iv` | number | Implied volatility. |
+| `iv_quality` | string | Volatility solver quality flag (`low_vega` for low-vega deep ITM/OTM or near-expiry contracts). |
 | `delta` | number | Delta (puts negative). |
 | `events` | array | `pre_earnings`, `post_earnings`, `ex_dividend`, `ssr`. |
 
@@ -58,7 +58,7 @@ Request: `GET https://tradytics.com/api/public/v1/options/flow?symbol=NVDA&from=
 
 `GET /options/flow/{id}` (scope `options`)
 
-One aggregated [options flow order](https://tradytics.com/learn/how-to-read-options-flow) (sweep or split) with the session's flow up to it, and how the contract performed after: its return on the next session and through expiry (or latest session until then). `outcome` is null until the session after the order has closed, or the contract has expired.
+One aggregated [options flow order](https://tradytics.com/learn/how-to-read-options-flow) (sweep or split) with intraday contract and symbol flow context plus post-trade next-session and through-expiry performance.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -76,29 +76,58 @@ One aggregated [options flow order](https://tradytics.com/learn/how-to-read-opti
 | `dte` | integer | Calendar days to expiry from the session. |
 | `otm_pct` | number | Percent out of the money (negative is in the money), rounded to the nearest 0.5%. |
 | `size` | integer | Total aggregated contracts across the sweep or split. |
-| `mid_price` | number | Contract midpoint price at execution; null when a two-sided market quote is unavailable. |
-| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) at midpoint (`size * mid_price * 100`); null when `mid_price` is unavailable. |
-| `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`; null without a quote. |
-| `aggression` | integer | Execution urgency score from `-3` (well below bid) through `0` (midpoint) to `3` (well above ask); null without a quote. |
-| `side_checked` | boolean | `true` once `side` and `aggression` are verified against the market quote at the order's exact time, about a minute after execution; final from then on. |
+| `mid_price` | number | Contract midpoint price at execution. |
+| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) at midpoint (`size * mid_price * 100`). |
+| `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
+| `aggression` | integer | Execution urgency score from `-3` (well below bid) through `0` (midpoint) to `3` (well above ask). |
+| `side_checked` | boolean | `true` once `side` and `aggression` are verified against the market quote at the order's exact time. |
 | `kind` | string | `sweep` (multi-fill execution [across exchanges](https://tradytics.com/learn/sweep-vs-block-vs-split)) or `split` (multi-fill order split on one exchange). |
 | `condition` | string | `spread`, `complex`, `floor`, `auction`, `iso` or null. |
-| `opening` | boolean | [Size above the open interest](https://tradytics.com/learn/opening-or-closing-options-trade): likely new positions. Null without open interest. |
-| `open_interest` | integer | Open interest before the session. Null for the reconstructed archive. |
-| `iv` | number | Implied volatility. Null for VIX or when the contract cannot support a reliable estimate. |
-| `iv_quality` | string | `low_vega` when a band of up to 20 volatility points moves the model price by less than a cent or the spread of a valid in-range quote, or when that quote also contains the zero-volatility price. The quote check can set this flag even if the solver returns null. |
+| `opening` | boolean | [Size above the open interest](https://tradytics.com/learn/opening-or-closing-options-trade): likely new positions. |
+| `open_interest` | integer | Open interest before the session. |
+| `iv` | number | Implied volatility. |
+| `iv_quality` | string | Volatility solver quality flag (`low_vega` for low-vega deep ITM/OTM or near-expiry contracts). |
 | `delta` | number | Delta (puts negative). |
 | `events` | array | `pre_earnings`, `post_earnings`, `ex_dividend`, `ssr`. |
 | `context` | object | The session up to and including the order: `session`, `contract_prints`, `contract_premium_usd`, `contract_net_premium_usd` (bought minus sold), `symbol_prints`, `symbol_premium_usd`, `symbol_net_premium_usd` (bullish minus bearish). |
-| `outcome` | object | `next_date` and `next_return_pct` (null if the contract did not trade); `final_date`, `final_return_pct` (intrinsic value return at expiry once `expired`, using the open for AM-settled index monthlies and VIX, else the latest session) and `expired`; returns are measured against `mid_price`. |
+| `outcome` | object | Post-trade performance measured against `mid_price`: `next_date`, `next_return_pct`, `final_date`, `final_return_pct` (intrinsic value return at expiry once `expired`, using the open for AM-settled index monthlies and VIX, else the latest session) and `expired`. |
 
 Request: `GET https://tradytics.com/api/public/v1/options/flow/61364315?apiKey=YOUR_API_KEY`
+
+## Net flow
+
+`GET /options/flow/net` (scope `options`)
+
+Cumulative [Net Flow](https://tradytics.com/learn/what-is-net-options-flow): calls bought minus sold against puts bought minus sold through the session or across 3 or 5 consecutive sessions. Omit `symbol` for [Market Net Flow](https://tradytics.com/learn/history-of-market-net-flow) across US stocks, or pass an index ETF (`SPY`, `QQQ`, `IWM`), `SPX`, or any stock symbol. Single-stock and market series weight each order by expiry decay and filter out spreads and deep in-the-money prints.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `symbol` | query | string | Underlying (e.g. `NVDA`, `SPY`, `SPX`). Omit for Market Net Flow. |
+| `days` | query | integer | Consecutive trading sessions to accumulate: `1`, `3` or `5`. Default `1`. |
+| `date` | query | string | End session, `YYYY-MM-DD`. Default the latest session. |
+| `dte` | query | integer | Only contracts expiring within this many days; `0` for [same-day](https://tradytics.com/learn/what-are-0dte-options). |
+| `interval` | query | string | Point cadence: `1m`, `5m` or `15m`. Default `1m`. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `scope` | string | `market` (all US stocks), `index` (`SPY`, `QQQ`, `IWM`) or `symbol`. |
+| `symbol` | string | Underlying symbol, or null for `scope=market`. |
+| `date` | string | End session, `YYYY-MM-DD`. |
+| `days` | integer | Sessions accumulated (`1`, `3` or `5`). |
+| `dte` | integer | Maximum DTE filter applied, or null for all expiries. |
+| `interval` | string | Point cadence (`1m`, `5m` or `15m`). |
+| `call_premium_usd` | integer | Cumulative net call premium (bought minus sold) at the end of the window. |
+| `put_premium_usd` | integer | Cumulative net put premium (bought minus sold) at the end of the window. |
+| `net_premium_usd` | integer | Call minus put net premium (positive is bullish). |
+| `points[]` | array | Chronological cumulative series: `time` (UTC), `date`, `call_premium_usd`, `put_premium_usd` and `net_premium_usd`. |
+
+Request: `GET https://tradytics.com/api/public/v1/options/flow/net?days=1&interval=5m&apiKey=YOUR_API_KEY`
 
 ## Flow timeline
 
 `GET /options/flow/timeline` (scope `options`)
 
-[Net call and put premium](https://tradytics.com/learn/what-is-net-options-flow), net delta and put/call per interval, oldest first. Without `symbol`: every single stock (no ETFs or index products). Intraday intervals cover one session (default the latest); `1d` takes `from`/`to` (default 30 days).
+[Net call and put premium](https://tradytics.com/learn/what-is-net-options-flow), net delta and put/call ratio per interval, oldest first. Without `symbol`, aggregates across single stocks. Intraday intervals cover one session (default the latest); `1d` takes `from`/`to` (default 30 days).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -182,7 +211,7 @@ Request: `GET https://tradytics.com/api/public/v1/options/flow/strikes?symbol=NV
 
 `GET /options/unusual` (scope `options`, cursor-paged)
 
-Contracts whose [session volume ran past their open interest](https://tradytics.com/learn/volume-vs-open-interest), for the latest session or `date`. Largest premium first. Tagged spreads and complex legs are excluded by default. Use `include_spreads=true` to include them in gross premium.
+Contracts whose [session volume ran past open interest](https://tradytics.com/learn/volume-vs-open-interest) for the latest session or `date`, ranked by premium. Focuses on directional single-leg activity by default; pass `include_spreads=true` to include multi-leg spreads in gross premium.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -203,16 +232,16 @@ Contracts whose [session volume ran past their open interest](https://tradytics.
 | `strike` | number | Strike. |
 | `expiry` | string | Expiration, `YYYY-MM-DD`. |
 | `dte` | integer | Calendar days to expiry from the session. |
-| `open_interest` | integer | Open interest before the session. Null for the reconstructed archive. |
+| `open_interest` | integer | Open interest before the session. |
 | `volume_to_open_interest` | number | Session volume relative to open interest. |
 | `volume_to_average` | number | Session volume relative to its 20-session daily average. |
 | `premium_usd` | integer | Total premium in its session flow. |
 | `net_premium_usd` | integer | Bought minus sold. |
 | `prints` | integer | Flow count in the session. |
 | `otm_pct` | number | Percent out of the money (negative is in the money) at the latest activity, rounded to the nearest 0.5%. |
-| `mid_price` | number | Contract midpoint price at the latest activity; null without a two-sided quote. |
+| `mid_price` | number | Contract midpoint price at the latest activity. |
 | `iv` | number | Implied volatility at the latest activity. |
-| `iv_quality` | string | `low_vega` when a band of up to 20 volatility points moves the model price by less than a cent or the spread of a valid in-range quote, or when that quote also contains the zero-volatility price. The quote check can set this flag even if the solver returns null. |
+| `iv_quality` | string | Volatility solver quality flag (`low_vega` for low-vega deep ITM/OTM or near-expiry contracts). |
 | `last_time` | string | Latest activity time, UTC. |
 
 Request: `GET https://tradytics.com/api/public/v1/options/unusual?limit=10&apiKey=YOUR_API_KEY`

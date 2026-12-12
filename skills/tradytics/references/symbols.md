@@ -36,7 +36,7 @@ One symbol: its name, kind, sector, industry and market cap.
 | Field | Type | Description |
 | --- | --- | --- |
 | `symbol, name, kind` | string | Ticker, short name, `stock`, `etf`, `adr` or `index`. |
-| `sector, industry` | string | The company's sector and industry, named as on every endpoint; null for funds and indices. |
+| `sector, industry` | string | Company sector and industry classification. |
 | `market_cap_usd` | integer | Market capitalization in USD. |
 
 Request: `GET https://tradytics.com/api/public/v1/symbols/NVDA?apiKey=YOUR_API_KEY`

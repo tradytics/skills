@@ -1,6 +1,6 @@
 ---
 name: tradytics
-description: "Pull live and historical market data from the Tradytics API: smart-aggregated options flow (multi-fill sweeps, splits and unusual activity), dark pool prints and levels, dealer gamma and delta exposure, options contract analytics and open interest, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened or analyzed, or writes code against the Tradytics API or its Python/JavaScript SDKs."
+description: "Pull live and historical market data from the Tradytics API: smart-aggregated options flow (multi-fill sweeps, splits, Market Net Flow and unusual activity), dealer positioning (gamma, delta, vanna, charm, vega, gamma profiles, 0DTE gamma and multi-session shifts), aggregated dark pool flow, levels and daily rankings, options contract analytics and open interest, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, company KPIs, earnings and economic calendars, news, a stock screener, trade signals and Kalshi/Polymarket finance odds. Use when the user asks what options, dealer positioning, dark pool, perps, Crowd or hedge fund money is doing in a ticker or the market, wants market data pulled, screened or analyzed, or writes code against the Tradytics API or its Python/JavaScript SDKs."
 ---
 
 # Tradytics API
@@ -17,12 +17,12 @@ If the Tradytics connector's tools are available (`get_options_flow`, `get_deale
 
 ## Key
 
-- Every call takes the user's Tradytics API key as the `apiKey` query parameter. Ask the user for it; they copy it from https://tradytics.com/developer/keys. Every dataset is available on every plan. Free gets 5 calls a minute and 50 a day; Plus gets 10 a minute and 1,000 a day; Pro gets 300 a minute and 50,000 a day. All keys and MCP connections share the account allowance.
+- Every call takes the user's Tradytics API key as the `apiKey` query parameter. Use the local SDK configuration. If the key is missing, ask the user to set it locally from https://tradytics.com/developer/keys. Every dataset is available on every plan. Free gets 5 calls a minute and 50 a day; Plus gets 10 a minute and 1,000 a day; Pro gets 300 a minute and 50,000 a day. All keys and MCP connections share the account allowance.
 - Never print the key, log it or write it into a file. In code you write for the user, load it from their own config.
 
 Request: `GET https://tradytics.com/api/public/v1/options/flow?symbol=NVDA&min_premium=1000000&limit=5&apiKey=YOUR_API_KEY`
 
-In code, use the SDKs: `pip install tradytics` (`Client("YOUR_API_KEY")`) or `npm install tradytics` (`new Tradytics('YOUR_API_KEY')`). One method per endpoint (`client.options.flow(symbol="NVDA")`), `client.paginate` for every page, `client.stream` for new prints, retries on 429 and 5xx.
+In code, use the SDKs: `pip install tradytics` (`Client("YOUR_API_KEY")`) or `npm install tradytics` (`new Tradytics('YOUR_API_KEY')`). One method per endpoint (`client.options.flow(symbol="NVDA")`), `client.paginate` for every page, `client.stream` to poll for new options orders, or subscribe to live events with the [streaming SDK](references/streaming.md).
 
 ## How to work
 
@@ -35,10 +35,10 @@ In code, use the SDKs: `pip install tradytics` (`Client("YOUR_API_KEY")`) or `np
 
 - One object: `{"data": {...}, "meta": {"as_of": "...Z"}}`. A list: `data` is an array, plus `next_cursor`, `next_url` and `meta.count`.
 - More pages: resend the same params plus `cursor=<next_cursor>`, or call `next_url` with the key, until it is `null`. A filtered page can hold fewer rows than `limit` and still have more.
-- Time: nothing is live or latest. `date=YYYY-MM-DD` is one New York session as it closed, `from`/`to` a range, `at` a past moment, `since=<id>` only newer prints, oldest first. Never `date` with `from`/`to`.
+- Omit time filters for live or latest data. `date=YYYY-MM-DD` is one New York session as it closed, `from`/`to` a range, `at` a past moment, `since=<id>` only newer orders, oldest first. Never `date` with `from`/`to`.
 - `_usd` is dollars. `_pct` is percent (`1.23` is 1.23%); every other fraction is a decimal (`iv: 0.42` is 42%). Times are UTC with `Z`, dates are New York days, `null` is unknown (never zero).
 - Options: `contract` is the OCC symbol (`NVDA261218C00150000`), `type` is `call` or `put`, an aggregated flow order's `side` is `bought`, `sold`, `mid` or `null`.
-- History: options flow and dark pool prints start on 2022-01-03. Reconstructed options flow through 2025-03-28 has no open interest or opening flag. Dark pool ranks look back 12 months from the print’s session.
+- History: check the time filters on each endpoint. For past prediction market results, use the settled or history endpoint. Daily dark pool ranks look back 12 months from each session.
 
 ## Errors
 
@@ -46,7 +46,7 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 
 | Code | Do |
 | --- | --- |
-| `missing_key`, `invalid_key` (401) | Ask the user for a valid key |
+| `missing_key`, `invalid_key` (401) | Ask the user to set a valid key locally |
 | `account_disabled` (403) | Tell the user the account cannot use the API |
 | `missing_scope` (403) | Ask the user to add the scope on the keys page |
 | `invalid_parameter`, `symbol_required`, `conflicting_parameters` (400) | Fix the call |
@@ -59,20 +59,24 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | Ask | Call | Reference |
 | --- | --- | --- |
 | Big options sweeps and splits in a ticker | `GET /options/flow?symbol=NVDA&min_premium=1000000` | [options-flow](references/options-flow.md) |
+| Market Net Flow or single-stock cumulative Net Flow | `GET /options/flow/net?days=1&interval=5m` | [options-flow](references/options-flow.md) |
 | Where the bullish options money is today | `GET /options/flow/leaders?direction=bullish&limit=10` | [options-flow](references/options-flow.md) |
 | Unusual options activity | `GET /options/unusual?limit=20` | [options-flow](references/options-flow.md) |
-| Gamma walls, flip and max pain | `GET /options/exposure?symbol=SPY&greek=gamma` | [options-positioning](references/options-positioning.md) |
+| Dealer gamma, delta, vanna, charm or vega exposure and walls | `GET /options/exposure?symbol=SPY&greek=gamma` | [options-positioning](references/options-positioning.md) |
+| Spot-price gamma profile curve and flip slope | `GET /options/exposure/profile?symbol=SPX` | [options-positioning](references/options-positioning.md) |
+| 0DTE gamma exposure by strike or 5m timeline | `GET /options/exposure/0dte?symbol=SPY&view=strikes` | [options-positioning](references/options-positioning.md) |
+| 1d, 1w or 2w dealer positioning shifts | `GET /options/exposure/changes?symbol=SPY&greek=gamma&period=1d` | [options-positioning](references/options-positioning.md) |
 | IV, expected move and skew | `GET /options/volatility?symbol=NVDA` | [options-volatility](references/options-volatility.md) |
 | Screen options contracts by OI and Greeks | `GET /options/contracts?symbol=AAPL&max_dte=30&min_otm_pct=-5&max_otm_pct=5` | [options-contracts](references/options-contracts.md) |
 | Dark pool levels | `GET /darkpool/levels?symbol=AAPL&window=20` | [darkpool](references/darkpool.md) |
-| Largest dark pool prints | `GET /darkpool/prints?symbol=TSLA&sort=notional&limit=20` | [darkpool](references/darkpool.md) |
+| Intraday dark pool flow and buy/sell pressure | `GET /darkpool/flow?symbol=TSLA&interval=5m` | [darkpool](references/darkpool.md) |
 | Stock technicals and moving averages | `GET /stocks/technicals?symbol=AAPL` | [stocks](references/stocks.md) |
 | Sector performance and breadth | `GET /market/sectors?type=sector` | [market](references/market.md) |
 | Earnings beats and the next report | `GET /fundamentals/earnings?symbol=AAPL` | [fundamentals](references/fundamentals.md) |
 | Income statements | `GET /fundamentals/income-statement?symbol=AAPL&period=annual` | [fundamentals](references/fundamentals.md) |
-| Large insider buys | `GET /disclosures/insiders?type=buy&min_value=1000000` | [disclosures](references/disclosures.md) |
-| Tracked hedge fund copy portfolios | `GET /disclosures/funds?sort=cagr&limit=15` | [disclosures](references/disclosures.md) |
-| Congress trades and copy portfolios | `GET /disclosures/congress?symbol=NVDA` | [disclosures](references/disclosures.md) |
+| Large insider buys | `GET /disclosures/insiders?type=buy&min_value=1000000` | [insiders](references/insiders.md) |
+| Tracked hedge fund copy portfolios | `GET /disclosures/funds?sort=cagr&limit=15` | [hedge-funds](references/hedge-funds.md) |
+| Congress trades and copy portfolios | `GET /disclosures/congress?symbol=NVDA` | [congress](references/congress.md) |
 | Crowd verified trader positioning | `GET /crowd/positioning?scope=all&limit=15` | [crowd](references/crowd.md) |
 | 24/7 stock perpetuals positioning | `GET /perps/positioning` | [perps](references/perps.md) |
 | Who reports this week | `GET /calendar/earnings` | [calendar](references/calendar.md) |
@@ -83,12 +87,13 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 
 ## Endpoints
 
-89 endpoints. Each reference file has its endpoints' params, fields and a sample call.
+97 endpoints. Each reference file has its endpoints' params, fields and a sample call.
 
 | Call | What | Reference |
 | --- | --- | --- |
 | `GET /options/flow` | Options flow | [options-flow](references/options-flow.md) |
 | `GET /options/flow/{id}` | One order | [options-flow](references/options-flow.md) |
+| `GET /options/flow/net` | Net flow | [options-flow](references/options-flow.md) |
 | `GET /options/flow/timeline` | Flow timeline | [options-flow](references/options-flow.md) |
 | `GET /options/flow/leaders` | Flow leaders | [options-flow](references/options-flow.md) |
 | `GET /options/flow/strikes` | Flow by strike | [options-flow](references/options-flow.md) |
@@ -96,12 +101,16 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /options/expirations` | Expirations | [options-contracts](references/options-contracts.md) |
 | `GET /options/contracts` | Contracts | [options-contracts](references/options-contracts.md) |
 | `GET /options/open-interest` | Open interest | [options-contracts](references/options-contracts.md) |
-| `GET /options/exposure` | Dealer exposure | [options-positioning](references/options-positioning.md) |
-| `GET /options/exposure/history` | Exposure history | [options-positioning](references/options-positioning.md) |
 | `GET /options/volatility` | Volatility | [options-volatility](references/options-volatility.md) |
 | `GET /options/volatility/history` | Volatility history | [options-volatility](references/options-volatility.md) |
-| `GET /darkpool/prints` | Dark pool prints | [darkpool](references/darkpool.md) |
+| `GET /options/exposure` | Dealer exposure | [options-positioning](references/options-positioning.md) |
+| `GET /options/exposure/profile` | Gamma profile | [options-positioning](references/options-positioning.md) |
+| `GET /options/exposure/0dte` | 0DTE gamma | [options-positioning](references/options-positioning.md) |
+| `GET /options/exposure/changes` | Exposure changes | [options-positioning](references/options-positioning.md) |
+| `GET /options/exposure/history` | Exposure history | [options-positioning](references/options-positioning.md) |
+| `GET /darkpool/flow` | Dark pool flow | [darkpool](references/darkpool.md) |
 | `GET /darkpool/levels` | Dark pool levels | [darkpool](references/darkpool.md) |
+| `GET /darkpool/reversals` | Dark pool reversals | [darkpool](references/darkpool.md) |
 | `GET /darkpool/daily` | Dark pool by day | [darkpool](references/darkpool.md) |
 | `GET /perps/markets` | Markets | [perps](references/perps.md) |
 | `GET /perps/markets/{symbol}` | Market | [perps](references/perps.md) |
@@ -109,6 +118,24 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /perps/positioning` | Live positioning | [perps](references/perps.md) |
 | `GET /perps/wallets` | Top wallets | [perps](references/perps.md) |
 | `GET /perps/wallets/{wallet}` | Wallet profile | [perps](references/perps.md) |
+| `GET /signals` | List signals | [signals](references/signals.md) |
+| `GET /signals/{id}` | Signal | [signals](references/signals.md) |
+| `GET /signals/performance` | Signal performance | [signals](references/signals.md) |
+| `GET /fund` | The fund | [fund](references/fund.md) |
+| `GET /fund/trades` | Fund trades | [fund](references/fund.md) |
+| `GET /crowd/positioning` | Crowd positioning | [crowd](references/crowd.md) |
+| `GET /crowd/traders` | Top verified traders | [crowd](references/crowd.md) |
+| `GET /crowd/traders/{id}` | Verified trader | [crowd](references/crowd.md) |
+| `GET /crowd/activity` | Crowd activity tape | [crowd](references/crowd.md) |
+| `GET /disclosures/congress` | Congress trades | [congress](references/congress.md) |
+| `GET /disclosures/congress/portfolios` | Congress portfolios | [congress](references/congress.md) |
+| `GET /disclosures/congress/portfolios/{slug}` | Congress member portfolio | [congress](references/congress.md) |
+| `GET /disclosures/funds` | Tracked hedge funds | [hedge-funds](references/hedge-funds.md) |
+| `GET /disclosures/funds/{slug}` | Tracked hedge fund book | [hedge-funds](references/hedge-funds.md) |
+| `GET /disclosures/institutions` | Institutional holders | [hedge-funds](references/hedge-funds.md) |
+| `GET /disclosures/institutions/{cik}` | Institution holdings | [hedge-funds](references/hedge-funds.md) |
+| `GET /disclosures/insiders` | Insider trades | [insiders](references/insiders.md) |
+| `GET /disclosures/activists` | Activist stakes | [insiders](references/insiders.md) |
 | `GET /stocks/technicals` | Technicals | [stocks](references/stocks.md) |
 | `GET /stocks/short-interest` | Short interest | [stocks](references/stocks.md) |
 | `GET /stocks/short-volume` | Short volume | [stocks](references/stocks.md) |
@@ -128,19 +155,6 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /filings/search` | Search filings | [filings](references/filings.md) |
 | `GET /filings/{accession}` | Filing | [filings](references/filings.md) |
 | `GET /filings/{accession}/sections` | Filing sections | [filings](references/filings.md) |
-| `GET /disclosures/insiders` | Insider trades | [disclosures](references/disclosures.md) |
-| `GET /disclosures/institutions` | Institutional holders | [disclosures](references/disclosures.md) |
-| `GET /disclosures/institutions/{cik}` | Institution holdings | [disclosures](references/disclosures.md) |
-| `GET /disclosures/activists` | Activist stakes | [disclosures](references/disclosures.md) |
-| `GET /disclosures/congress` | Congress trades | [disclosures](references/disclosures.md) |
-| `GET /disclosures/funds` | Tracked hedge funds | [disclosures](references/disclosures.md) |
-| `GET /disclosures/funds/{slug}` | Tracked hedge fund book | [disclosures](references/disclosures.md) |
-| `GET /disclosures/congress/portfolios` | Congress portfolios | [disclosures](references/disclosures.md) |
-| `GET /disclosures/congress/portfolios/{slug}` | Congress member portfolio | [disclosures](references/disclosures.md) |
-| `GET /crowd/positioning` | Crowd positioning | [crowd](references/crowd.md) |
-| `GET /crowd/traders` | Top verified traders | [crowd](references/crowd.md) |
-| `GET /crowd/traders/{id}` | Verified trader | [crowd](references/crowd.md) |
-| `GET /crowd/activity` | Crowd activity tape | [crowd](references/crowd.md) |
 | `GET /kpis` | KPIs | [kpis](references/kpis.md) |
 | `GET /kpis/definitions` | KPI definitions | [kpis](references/kpis.md) |
 | `GET /market/status` | Market status | [market](references/market.md) |
@@ -150,23 +164,21 @@ Every failure is `{"error": {"status", "code", "message"}, "request_id"}`, and t
 | `GET /calendar/earnings` | Earnings calendar | [calendar](references/calendar.md) |
 | `GET /calendar/economic` | Economic calendar | [calendar](references/calendar.md) |
 | `GET /news` | News | [news](references/news.md) |
-| `GET /screener/stocks` | Screen stocks | [screener](references/screener.md) |
-| `GET /screener/fields` | Screener fields | [screener](references/screener.md) |
-| `GET /signals` | List signals | [signals](references/signals.md) |
-| `GET /signals/{id}` | Signal | [signals](references/signals.md) |
-| `GET /signals/performance` | Signal performance | [signals](references/signals.md) |
-| `GET /signals/regime` | Market regime | [signals](references/signals.md) |
 | `GET /insights/market` | Market digest | [insights](references/insights.md) |
 | `GET /insights/movers` | Why it's moving | [insights](references/insights.md) |
+| `GET /screener/stocks` | Screen stocks | [screener](references/screener.md) |
+| `GET /screener/fields` | Screener fields | [screener](references/screener.md) |
 | `GET /probabilities` | List questions | [probabilities](references/probabilities.md) |
 | `GET /probabilities/{id}` | Question | [probabilities](references/probabilities.md) |
 | `GET /probabilities/{id}/history` | Outcome history | [probabilities](references/probabilities.md) |
 | `GET /probabilities/outlook` | S&P 500 outlook | [probabilities](references/probabilities.md) |
 | `GET /probabilities/settled` | Settled markets | [probabilities](references/probabilities.md) |
-| `GET /fund` | The fund | [fund](references/fund.md) |
-| `GET /fund/trades` | Fund trades | [fund](references/fund.md) |
 | `GET /symbols` | List symbols | [symbols](references/symbols.md) |
 | `GET /symbols/{symbol}` | Symbol | [symbols](references/symbols.md) |
+| `GET /stream/channels` | Streaming channels | [streaming](references/streaming.md) |
+| `GET /files` | List flat-file datasets | [files](references/files.md) |
+| `GET /files/{dataset}` | List dataset files | [files](references/files.md) |
+| `GET /files/{dataset}/{partition}` | Get Parquet download URL | [files](references/files.md) |
 | `GET /account/portfolio` | Your portfolio | [account](references/account.md) |
 | `GET /account/portfolio/trades` | Your trades | [account](references/account.md) |
 | `GET /account/portfolio/factors` | Your factors | [account](references/account.md) |

@@ -1,6 +1,6 @@
 # Screener
 
-Every US stock and fund on 99 fields across price, technicals, fundamentals, [options flow, dark pool](https://tradytics.com/learn/stock-scanner-api) and events, with 117 labels, rebuilt after each close.
+Filter US stocks and funds across price, technicals, fundamentals, [options flow, dark pool](https://tradytics.com/learn/stock-scanner-api), events and curated scan labels, rebuilt after each close.
 
 ## Screen stocks
 

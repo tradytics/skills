@@ -23,7 +23,7 @@ Reports by date then company size, with [estimates and results](https://tradytic
 | `timing` | string | `before_open`, `after_close` or `unknown`. |
 | `confirmed` | boolean | The company itself has given this day: its press release, filing or investor site. |
 | `fiscal_period_end` | string | Last day of the quarter reported. |
-| `eps_estimate, eps_actual` | number | Expected EPS and reported EPS. Actuals use verified adjusted EPS when available and are null until supported. |
+| `eps_estimate, eps_actual` | number | Consensus EPS estimate and reported actual EPS. |
 | `revenue_estimate_usd, revenue_actual_usd` | integer | Revenue expected and reported. |
 | `market_cap_usd` | integer | Market cap. |
 
@@ -33,7 +33,7 @@ Request: `GET https://tradytics.com/api/public/v1/calendar/earnings?from=2026-11
 
 `GET /calendar/economic` (scope `market`, cursor-paged)
 
-Economic releases and central bank events by time. FMP supplies the readings and estimates. The official BEA schedule fills gaps in upcoming US GDP release dates, with readings and estimates null when unavailable. Default the US, yesterday to a week ahead, up to 93 days a call.
+Economic releases and central bank events by time, with consensus estimates, prior readings and actuals. Defaults to the US from yesterday through a week ahead, up to 93 days per call.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

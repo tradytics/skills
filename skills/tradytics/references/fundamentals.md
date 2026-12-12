@@ -1,6 +1,6 @@
 # Fundamentals
 
-Every US filer's [income statements, balance sheets and cash flow](https://tradytics.com/learn/stock-market-data-api) since 2009, built from its own filings the day they are filed, valuation and financial ratios through the latest session, and what analysts expect, report by report.
+US company [income statements, balance sheets and cash flows](https://tradytics.com/learn/stock-market-data-api) built directly from SEC filings, plus trailing valuation ratios, revenue segments, earnings history, analyst estimates, call transcripts and ETF holdings.
 
 ## Company profile
 
@@ -38,13 +38,13 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/profile?symbol=AA
 
 `GET /fundamentals/income-statement` (scope `research`, cursor-paged)
 
-Quarterly, annual or trailing-twelve-month [income statements](https://tradytics.com/learn/stock-market-data-api) from the 10-Qs and 10-Ks, newest first, at the latest filed figures; a renamed ticker keeps its history (`META` includes its years as `FB`). Q4 is the year less nine months. A line the filing doesn't show, or shows as zero, is `null`.
+Quarterly, annual or trailing-twelve-month [income statements](https://tradytics.com/learn/stock-market-data-api) built from 10-Q and 10-K filings, newest first at the latest reported figures with continuous history across ticker changes (such as `FB` to `META`).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
 | `symbol` | query | string | Ticker symbol, e.g. `AAPL`. Required. |
 | `period` | query | string | `quarter`, `annual` or `ttm` (trailing twelve months). Default `quarter`. |
-| `limit` | query | integer | Periods, newest first, up to 200 (every filing since 2009). Default `12`. |
+| `limit` | query | integer | Periods, newest first, up to 200. Default `12`. |
 | `from` | query | string | Earliest period end, `YYYY-MM-DD`. |
 | `to` | query | string | Latest period end, `YYYY-MM-DD`. |
 | `cursor` | query | string | `next_cursor` from the previous page. |
@@ -58,14 +58,14 @@ Quarterly, annual or trailing-twelve-month [income statements](https://tradytics
 | `filed_date` | string | Date of the latest filing behind these numbers (a later filing restates earlier periods). |
 | `first_filed_date` | string | Date the period was first on file in full. |
 | `accession` | string | SEC accession number of that latest filing. |
-| `template` | string | `standard`, `bank`, `insurer` or `reit`: which industry lines apply. |
-| `currency` | string | Reporting currency, `USD` (filers reporting in another currency, and 20-F and 40-F filers, are not covered). |
+| `template` | string | `standard`, `bank`, `insurer` or `reit`: industry statement template. |
+| `currency` | string | Reporting currency (`USD`). |
 | `revenue_usd` | number | Revenue (banks: net interest income plus noninterest income; insurers and REITs: total revenues). |
-| `cost_of_revenue_usd` | number | Cost of revenue (`null` for banks and insurers). |
-| `gross_profit_usd` | number | Gross profit, or revenue less cost of revenue where the statement doesn't show it (`null` for banks and insurers). |
+| `cost_of_revenue_usd` | number | Cost of revenue. |
+| `gross_profit_usd` | number | Gross profit. |
 | `research_and_development_usd` | number | R&D. |
 | `selling_general_and_administrative_usd` | number | SG&A. |
-| `depreciation_and_amortization_usd` | number | Depreciation and amortization (the cash flow statement's where the income statement has none). |
+| `depreciation_and_amortization_usd` | number | Depreciation and amortization. |
 | `other_operating_expenses_usd` | number | Other operating expenses. |
 | `operating_expenses_usd` | number | Total operating expenses (banks: noninterest expense). |
 | `operating_income_usd` | number | Operating income. |
@@ -99,13 +99,13 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/income-statement?
 
 `GET /fundamentals/balance-sheet` (scope `research`, cursor-paged)
 
-Quarterly or annual [balance sheets](https://tradytics.com/learn/stock-market-data-api) from the 10-Qs and 10-Ks, newest first, at the latest filed figures. A line the filing doesn't show, or shows as zero, is `null`.
+Quarterly or annual [balance sheets](https://tradytics.com/learn/stock-market-data-api) built from 10-Q and 10-K filings, newest first at the latest reported figures.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
 | `symbol` | query | string | Ticker symbol, e.g. `AAPL`. Required. |
 | `period` | query | string | `quarter` or `annual`. Default `quarter`. |
-| `limit` | query | integer | Periods, newest first, up to 200 (every filing since 2009). Default `12`. |
+| `limit` | query | integer | Periods, newest first, up to 200. Default `12`. |
 | `from` | query | string | Earliest period end, `YYYY-MM-DD`. |
 | `to` | query | string | Latest period end, `YYYY-MM-DD`. |
 | `cursor` | query | string | `next_cursor` from the previous page. |
@@ -119,8 +119,8 @@ Quarterly or annual [balance sheets](https://tradytics.com/learn/stock-market-da
 | `filed_date` | string | Date of the latest filing behind these numbers (a later filing restates earlier periods). |
 | `first_filed_date` | string | Date the period was first on file in full. |
 | `accession` | string | SEC accession number of that latest filing. |
-| `template` | string | `standard`, `bank`, `insurer` or `reit`: which industry lines apply. |
-| `currency` | string | Reporting currency, `USD` (filers reporting in another currency, and 20-F and 40-F filers, are not covered). |
+| `template` | string | `standard`, `bank`, `insurer` or `reit`: industry statement template. |
+| `currency` | string | Reporting currency (`USD`). |
 | `cash_and_equivalents_usd` | number | Cash and equivalents. |
 | `short_term_investments_usd` | number | Short-term investments. |
 | `receivables_usd` | number | Receivables. |
@@ -139,7 +139,7 @@ Quarterly or annual [balance sheets](https://tradytics.com/learn/stock-market-da
 | `total_current_liabilities_usd` | number | Current liabilities. |
 | `long_term_debt_usd` | number | Long-term debt and capital leases. |
 | `other_noncurrent_liabilities_usd` | number | Other non-current liabilities. |
-| `total_liabilities_usd` | number | Total liabilities (liabilities and equity less equity where the balance sheet shows no total). |
+| `total_liabilities_usd` | number | Total liabilities. |
 | `commitments_and_contingencies_usd` | number | Commitments and contingencies. |
 | `temporary_equity_usd` | number | Redeemable (temporary) equity. |
 | `preferred_stock_usd` | number | Preferred stock. |
@@ -165,13 +165,13 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/balance-sheet?sym
 
 `GET /fundamentals/cash-flow` (scope `research`, cursor-paged)
 
-Quarterly, annual or trailing-twelve-month [cash flow statements](https://tradytics.com/learn/stock-market-data-api), newest first: a quarter is the filing's year to date less the quarter before's. A line the filing doesn't show, or shows as zero, is `null`.
+Quarterly, annual or trailing-twelve-month [cash flow statements](https://tradytics.com/learn/stock-market-data-api) built from 10-Q and 10-K filings, newest first with normalized standalone quarters.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
 | `symbol` | query | string | Ticker symbol, e.g. `AAPL`. Required. |
 | `period` | query | string | `quarter`, `annual` or `ttm` (trailing twelve months). Default `quarter`. |
-| `limit` | query | integer | Periods, newest first, up to 200 (every filing since 2009). Default `12`. |
+| `limit` | query | integer | Periods, newest first, up to 200. Default `12`. |
 | `from` | query | string | Earliest period end, `YYYY-MM-DD`. |
 | `to` | query | string | Latest period end, `YYYY-MM-DD`. |
 | `cursor` | query | string | `next_cursor` from the previous page. |
@@ -185,8 +185,8 @@ Quarterly, annual or trailing-twelve-month [cash flow statements](https://tradyt
 | `filed_date` | string | Date of the latest filing behind these numbers (a later filing restates earlier periods). |
 | `first_filed_date` | string | Date the period was first on file in full. |
 | `accession` | string | SEC accession number of that latest filing. |
-| `template` | string | `standard`, `bank`, `insurer` or `reit`: which industry lines apply. |
-| `currency` | string | Reporting currency, `USD` (filers reporting in another currency, and 20-F and 40-F filers, are not covered). |
+| `template` | string | `standard`, `bank`, `insurer` or `reit`: industry statement template. |
+| `currency` | string | Reporting currency (`USD`). |
 | `net_income_usd` | number | Net income. |
 | `depreciation_and_amortization_usd` | number | Depreciation and amortization. |
 | `stock_based_compensation_usd` | number | Stock-based compensation. |
@@ -220,7 +220,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/cash-flow?symbol=
 
 `GET /fundamentals/ratios` (scope `research`, cursor-paged)
 
-[Valuation, margin, return and balance sheet ratios](https://tradytics.com/learn/tradytics-research-pages) on the trailing twelve months: the latest session, or historical sessions since 2009 with `from` and `to`, on the statements on file that day.
+[Valuation, margin, return and balance sheet ratios](https://tradytics.com/learn/tradytics-research-pages) on a trailing twelve-month basis, for the latest session or historical ranges with `from` and `to`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -246,7 +246,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/cash-flow?symbol=
 | `debt_to_equity` | number | Total debt over stockholders' equity. |
 | `current_ratio, quick_ratio, cash_ratio` | number | Current assets; cash, short-term investments and receivables; and cash, over current liabilities. |
 | `free_cash_flow_usd` | number | Trailing free cash flow. |
-| `average_volume` | integer | Average daily volume of the 30 sessions to the date, shares (`null` on the latest session). |
+| `average_volume` | integer | Average daily share volume over the 30 sessions ending on the date. |
 
 Request: `GET https://tradytics.com/api/public/v1/fundamentals/ratios?symbol=AAPL&apiKey=YOUR_API_KEY`
 
@@ -279,7 +279,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/segments?symbol=A
 
 `GET /fundamentals/earnings` (scope `research`, cursor-paged)
 
-Every report with [EPS and revenue against the estimates](https://tradytics.com/learn/tradytics-research-pages), newest first. The next report comes first, its actuals `null`.
+Historical and upcoming [earnings reports](https://tradytics.com/learn/tradytics-research-pages) with EPS and revenue against consensus estimates, newest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -291,10 +291,10 @@ Every report with [EPS and revenue against the estimates](https://tradytics.com/
 | --- | --- | --- |
 | `symbol` | string | Ticker. |
 | `date` | string | Report date. |
-| `fiscal_year, fiscal_period, period_end` | mixed | The quarter reported (`period_end` `null` until filed, for 52/53-week years). |
-| `eps_adjusted, eps_estimate` | number | EPS as analysts count it (adjusted, where the company reports adjusted EPS) and their consensus, $. |
+| `fiscal_year, fiscal_period, period_end` | mixed | Fiscal year, quarter and period end date. |
+| `eps_adjusted, eps_estimate` | number | Reported EPS and analyst consensus estimate, $. |
 | `eps_surprise_pct` | number | `eps_adjusted` against the consensus, %. |
-| `eps_diluted` | number | GAAP diluted EPS of the quarter from the filings (the income statement's `eps_diluted`), `null` until filed, $. |
+| `eps_diluted` | number | GAAP diluted EPS from SEC filings, $. |
 | `revenue_usd, revenue_estimate_usd` | number | Reported revenue and the consensus. |
 | `revenue_surprise_pct` | number | Revenue against the consensus, %. |
 
@@ -348,7 +348,7 @@ Request: `GET https://tradytics.com/api/public/v1/fundamentals/analysts?symbol=A
 
 `GET /fundamentals/transcripts` (scope `research`)
 
-Earnings call transcripts: the latest, one quarter, or every quarter of a fiscal year. A 404 for a requested fiscal period means its transcript is unavailable.
+Earnings call transcripts: the latest call, one fiscal quarter, or every quarter of a fiscal year.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |

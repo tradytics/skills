@@ -1,6 +1,6 @@
 # Signals
 
-Live orders matching [tested flow patterns](https://tradytics.com/learn/tradytics-signal-patterns) validated across five years of historical market data, powered by real-time pricing and tracked every five minutes with structured profit targets and time stops.
+Live options flow orders matching [tested flow patterns](https://tradytics.com/learn/tradytics-signal-patterns), powered by real-time pricing and tracked every five minutes with structured profit targets and time stops.
 
 ## List signals
 
@@ -13,6 +13,7 @@ Live orders matching [tested flow patterns](https://tradytics.com/learn/tradytic
 | `source` | query | string | `open-vol-calls`, `morning-flow-calls`, `breadth-washout-calls`, `pre-earnings-calls`, `bear-bounce-puts`, `close-vol-calls`, `close-macro-calls` or `close-bear-puts`. |
 | `symbol` | query | string | One ticker. |
 | `status` | query | string | `open` or `settled`. |
+| `origin` | query | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
 | `date` | query | string | Fired on this session, `YYYY-MM-DD`. |
 | `from` | query | string | First session, `YYYY-MM-DD`. |
 | `to` | query | string | Last session, `YYYY-MM-DD`. |
@@ -23,6 +24,7 @@ Live orders matching [tested flow patterns](https://tradytics.com/learn/tradytic
 | --- | --- | --- |
 | `id, date, fired_at` | mixed | Id, session, and when it fired, UTC. |
 | `source, pattern` | string | The pattern's id and name. |
+| `origin` | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
 | `symbol, contract` | string | The underlying and the contract the flow bought (OCC). |
 | `type, strike, expiry` | mixed | `call` or `put`, strike, expiry. |
 | `mid` | number | Contract midpoint price from real-time pricing when the signal fired. |
@@ -49,6 +51,7 @@ One signal with its contract context, the prints behind it and every five-minute
 | --- | --- | --- |
 | `id, date, fired_at` | mixed | Id, session, and when it fired, UTC. |
 | `source, pattern` | string | The pattern's id and name. |
+| `origin` | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
 | `symbol, contract` | string | The underlying and the contract the flow bought (OCC). |
 | `type, strike, expiry` | mixed | `call` or `put`, strike, expiry. |
 | `mid` | number | Contract midpoint price from real-time pricing when the signal fired. |
@@ -68,13 +71,14 @@ Request: `GET https://tradytics.com/api/public/v1/signals/432?apiKey=YOUR_API_KE
 
 `GET /signals/performance` (scope `signals`)
 
-[Each pattern's record](https://tradytics.com/learn/options-flow-signals-api) from every signal's latest mark, exit, or settlement, losers included, over the last 7, 30 and 90 days and all time.
+Full [pattern performance record](https://tradytics.com/learn/options-flow-signals-api) across 7d, 30d, 90d and all-time windows based on each signal's latest mark, exit or settlement.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
 | `source` | query | string | `open-vol-calls`, `morning-flow-calls`, `breadth-washout-calls`, `pre-earnings-calls`, `bear-bounce-puts`, `close-vol-calls`, `close-macro-calls` or `close-bear-puts`. Omit to include every pattern and their combined results. |
 | `window` | query | string | `7d`, `30d`, `90d` or `all`. Default each. |
 | `status` | query | string | `open` or `settled`. Default both. |
+| `origin` | query | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -85,17 +89,3 @@ Request: `GET https://tradytics.com/api/public/v1/signals/432?apiKey=YOUR_API_KE
 | `average_return, median_return, best_return, worst_return` | number | Blended returns from entry, decimals. |
 
 Request: `GET https://tradytics.com/api/public/v1/signals/performance?apiKey=YOUR_API_KEY`
-
-## Market regime
-
-`GET /signals/regime` (scope `signals`)
-
-Current and prior session market volatility and trend regime used to gate and adapt Signals.
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `date` | string | Session date, `YYYY-MM-DD`. |
-| `today` | object | Current session regime metrics and status. |
-| `prior` | object | Prior completed session regime metrics and status. |
-
-Request: `GET https://tradytics.com/api/public/v1/signals/regime?apiKey=YOUR_API_KEY`
