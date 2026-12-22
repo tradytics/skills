@@ -17,14 +17,14 @@ One symbol's 30-day ATM IV against its past year and its realized vol, [the ATM 
 | --- | --- | --- |
 | `symbol` | string | Underlying. |
 | `date` | string | Session, `YYYY-MM-DD`. |
-| `underlying_price` | number | Index level (`SPX`, `NDX`, `RUT`, `VIX`). |
+| `underlying_price` | number | Underlying price (Pro and Enterprise for stocks/ETFs; all plans for indices `SPX`, `NDX`, `RUT`, `VIX`). |
 | `atm_iv_30d` | number | 30-day constant-maturity at-the-money IV. |
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
 | `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |
 | `realized_vol_20d, realized_vol_30d` | number | Close-to-close volatility, annualized. |
 | `vrp` | number | `atm_iv_30d` minus `realized_vol_30d`. |
-| `expected_move` | object | The one-standard-deviation [expected move](https://tradytics.com/learn/what-is-the-expected-move) to the next expiry: `expiry`, `dte`, `move_pct` (plus `move_usd` for index underlyings). |
-| `earnings_move` | object | The [expected move around earnings](https://tradytics.com/learn/what-is-the-expected-move) through the first expiry covering the next report (`earnings_date`, `expiry`, `dte`, `move_pct`). |
+| `expected_move` | object | The one-standard-deviation [expected move](https://tradytics.com/learn/what-is-the-expected-move) to the next expiry: `expiry`, `dte`, `move_pct` (plus `move_usd` on Pro, Enterprise and index underlyings). |
+| `earnings_move` | object | The [expected move around earnings](https://tradytics.com/learn/what-is-the-expected-move) through the first expiry covering the next report (`earnings_date`, `expiry`, `dte`, `move_pct`, plus `move_usd` on Pro and Enterprise). |
 | `term[]` | array | `expiry`, `dte`, `atm_iv`. |
 | `skew[]` | array | `expiry`, `dte`, `put_25d_iv`, `call_25d_iv`, `skew` (put minus call). |
 
@@ -45,6 +45,7 @@ Daily 30-day ATM IV with [IV rank, IV percentile](https://tradytics.com/learn/iv
 | Field | Type | Description |
 | --- | --- | --- |
 | `date` | string | Session, `YYYY-MM-DD`. |
+| `close` | number | Underlying session close (Pro and Enterprise, plus index underlyings on all plans). |
 | `atm_iv_30d` | number | 30-day constant-maturity at-the-money IV. |
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
 | `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |

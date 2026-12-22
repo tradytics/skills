@@ -24,6 +24,7 @@ The company, its size and its [valuation](https://tradytics.com/learn/tradytics-
 | `website` | string | Company site. |
 | `ipo_date` | string | First trading day, `YYYY-MM-DD`. |
 | `is_etf` | boolean | Whether it is a fund. |
+| `price, price_date` | mixed | Latest price and its session date (Pro and Enterprise). |
 | `market_cap_usd, enterprise_value_usd` | number | Market cap (every share class) and enterprise value. |
 | `shares_outstanding, float_shares` | integer | Shares outstanding and free float. |
 | `valuation` | object | `pe`, `forward_pe` (on the next fiscal year's average EPS estimate), `ps`, `pb`, `ev_to_ebitda`. |
@@ -226,6 +227,7 @@ Quarterly, annual or trailing-twelve-month [cash flow statements](https://tradyt
 | --- | --- | --- |
 | `symbol` | string | Ticker. |
 | `date` | string | Session, `YYYY-MM-DD`. |
+| `price` | number | Latest or session closing price (Pro and Enterprise). |
 | `market_cap_usd` | number | Market cap across all share classes. Historical values use the close and filed shares, with the historical issuer market cap series for Berkshire Hathaway. |
 | `enterprise_value_usd` | number | Market cap plus total debt less cash and equivalents. |
 | `eps` | number | Trailing net income to common per share outstanding, $. |

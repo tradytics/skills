@@ -27,8 +27,10 @@ Live options flow orders matching [tested flow patterns](https://tradytics.com/l
 | `origin` | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
 | `symbol, contract` | string | The underlying and the contract the flow bought (OCC). |
 | `type, strike, expiry` | mixed | `call` or `put`, strike, expiry. |
-| `mid` | number | Contract midpoint price from real-time pricing when the signal fired. |
-| `premium_usd, size, open_interest` | integer | The order's midpoint premium, contracts, and open interest before today. |
+| `mid` | number | Contract midpoint price when the signal fired. |
+| `price, bid, ask` | number | OPRA execution price, bid and ask when the signal fired (Plus, Pro and Enterprise). |
+| `spot` | number | Underlying stock price when the signal fired (Pro and Enterprise, plus indices on all plans). |
+| `premium_usd, size, open_interest` | integer | The order's premium (execution notional on Plus, Pro and Enterprise; midpoint on derived tiers), contracts, and open interest before today. |
 | `iv, delta` | number | IV and delta (decimals). |
 | `title, body` | string | The signal in a line and a paragraph. |
 | `status` | string | `open` or `settled` (closed by its exit plan or settled at expiry). |
@@ -52,15 +54,17 @@ One signal with its contract context, the prints behind it and every five-minute
 | `origin` | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
 | `symbol, contract` | string | The underlying and the contract the flow bought (OCC). |
 | `type, strike, expiry` | mixed | `call` or `put`, strike, expiry. |
-| `mid` | number | Contract midpoint price from real-time pricing when the signal fired. |
-| `premium_usd, size, open_interest` | integer | The order's midpoint premium, contracts, and open interest before today. |
+| `mid` | number | Contract midpoint price when the signal fired. |
+| `price, bid, ask` | number | OPRA execution price, bid and ask when the signal fired (Plus, Pro and Enterprise). |
+| `spot` | number | Underlying stock price when the signal fired (Pro and Enterprise, plus indices on all plans). |
+| `premium_usd, size, open_interest` | integer | The order's premium (execution notional on Plus, Pro and Enterprise; midpoint on derived tiers), contracts, and open interest before today. |
 | `iv, delta` | number | IV and delta (decimals). |
 | `title, body` | string | The signal in a line and a paragraph. |
 | `status` | string | `open` or `settled` (closed by its exit plan or settled at expiry). |
 | `return, raw_return, best_return` | number | Blended exit-plan return, raw contract return, and peak mark so far from entry, as decimals (0.25 is 25%). |
 | `exit_reason, max_hold_days, exit_by` | mixed | Why a settled signal closed (`t2_hit`, `runner_be`, `time_stop`, `expired`), its max trading-day hold, and its scheduled exit date. |
-| `facts` | object | `days_to_expiry`, `out_of_the_money` (rounded to the nearest 0.5%, negative in the money), `dollar_volume_20d_usd`, `max_hold_days`. |
-| `prints[]` | array | The contract's prints and the underlying's flow in the 15 minutes before it fired: `role`, `time`, `symbol`, `type`, `strike`, `expiry`, `mid`, `size`, `premium_usd`, `side` (`bought`, `sold` or `mid`), `sweep`, `open_interest`, `iv`. |
+| `facts` | object | `days_to_expiry`, `out_of_the_money` (exact on Pro, Enterprise and indices; rounded to nearest 0.5% on derived tiers), `bid_ask_spread` (Plus, Pro and Enterprise), `dollar_volume_20d_usd`, `max_hold_days`. |
+| `prints[]` | array | The contract's prints and the underlying's flow in the 15 minutes before it fired: `role`, `time`, `symbol`, `type`, `strike`, `expiry`, `mid`, `size`, `premium_usd`, `side` (`bought`, `sold` or `mid`), `sweep`, `open_interest`, `iv` (plus `price`, `bid`, `ask` on Plus, Pro and Enterprise). |
 | `marks[]` | array | `time` and `value`: the midpoint mark every five minutes, then the exit or settlement price. |
 
 ## Signal performance

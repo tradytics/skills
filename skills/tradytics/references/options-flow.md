@@ -18,7 +18,7 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 | `type` | query | string | `call` or `put`. |
 | `kind` | query | string | `sweep` or `split`. |
 | `side` | query | string | `bought`, `sold` or `mid`. |
-| `min_premium` | query | integer | Minimum midpoint premium, USD. Default `0`. |
+| `min_premium` | query | integer | Minimum premium, USD. Default `0`. |
 | `expiry` | query | string | One expiry, `YYYY-MM-DD`. |
 | `dte` | query | integer | Only contracts expiring within this many days; `0` for [same-day](https://tradytics.com/learn/what-are-0dte-options). |
 | `contract` | query | string | One contract, OCC symbol, e.g. `NVDA261218C00150000`. |
@@ -36,10 +36,13 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 | `strike` | number | Strike. |
 | `expiry` | string | Expiration, `YYYY-MM-DD`. |
 | `dte` | integer | Calendar days to expiry from the session. |
-| `otm_pct` | number | Percent out of the money (negative is in the money), rounded to the nearest 0.5%. |
+| `otm_pct` | number | Percent out of the money (negative is in the money; exact on Pro, Enterprise and indices, rounded to 0.5% on derived tiers). |
+| `spot` | number | Underlying price at execution (Pro and Enterprise for stocks/ETFs; all plans for indices). |
 | `size` | integer | Total aggregated contracts across the sweep or split. |
+| `price` | number | Execution price per contract (Plus, Pro and Enterprise). |
+| `bid, ask` | number | OPRA bid and ask at execution (Plus, Pro and Enterprise). |
 | `mid_price` | number | Contract midpoint price at execution. |
-| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) at midpoint (`size * mid_price * 100`). |
+| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) in USD (execution notional on Plus, Pro and Enterprise; midpoint notional on derived tiers). |
 | `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
 | `aggression` | integer | Execution urgency score from `-3` (well below bid) through `0` (midpoint) to `3` (well above ask). |
 | `side_checked` | boolean | `true` once `side` and `aggression` are verified against the market quote at the order's exact time. |
@@ -47,6 +50,7 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 | `condition` | string | `spread`, `complex`, `floor`, `auction`, `iso` or null. |
 | `opening` | boolean | [Size above the open interest](https://tradytics.com/learn/opening-or-closing-options-trade): likely new positions. |
 | `open_interest` | integer | Open interest before the session. |
+| `volume` | integer | Contract session volume up to this print (Plus, Pro and Enterprise). |
 | `iv` | number | Implied volatility. |
 | `iv_quality` | string | Volatility solver quality flag (`low_vega` for low-vega deep ITM/OTM or near-expiry contracts). |
 | `delta` | number | Delta (puts negative). |
@@ -72,10 +76,13 @@ One aggregated [options flow order](https://tradytics.com/learn/how-to-read-opti
 | `strike` | number | Strike. |
 | `expiry` | string | Expiration, `YYYY-MM-DD`. |
 | `dte` | integer | Calendar days to expiry from the session. |
-| `otm_pct` | number | Percent out of the money (negative is in the money), rounded to the nearest 0.5%. |
+| `otm_pct` | number | Percent out of the money (negative is in the money; exact on Pro, Enterprise and indices, rounded to 0.5% on derived tiers). |
+| `spot` | number | Underlying price at execution (Pro and Enterprise for stocks/ETFs; all plans for indices). |
 | `size` | integer | Total aggregated contracts across the sweep or split. |
+| `price` | number | Execution price per contract (Plus, Pro and Enterprise). |
+| `bid, ask` | number | OPRA bid and ask at execution (Plus, Pro and Enterprise). |
 | `mid_price` | number | Contract midpoint price at execution. |
-| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) at midpoint (`size * mid_price * 100`). |
+| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) in USD (execution notional on Plus, Pro and Enterprise; midpoint notional on derived tiers). |
 | `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
 | `aggression` | integer | Execution urgency score from `-3` (well below bid) through `0` (midpoint) to `3` (well above ask). |
 | `side_checked` | boolean | `true` once `side` and `aggression` are verified against the market quote at the order's exact time. |
@@ -83,12 +90,13 @@ One aggregated [options flow order](https://tradytics.com/learn/how-to-read-opti
 | `condition` | string | `spread`, `complex`, `floor`, `auction`, `iso` or null. |
 | `opening` | boolean | [Size above the open interest](https://tradytics.com/learn/opening-or-closing-options-trade): likely new positions. |
 | `open_interest` | integer | Open interest before the session. |
+| `volume` | integer | Contract session volume up to this print (Plus, Pro and Enterprise). |
 | `iv` | number | Implied volatility. |
 | `iv_quality` | string | Volatility solver quality flag (`low_vega` for low-vega deep ITM/OTM or near-expiry contracts). |
 | `delta` | number | Delta (puts negative). |
 | `events` | array | `pre_earnings`, `post_earnings`, `ex_dividend`, `ssr`. |
 | `context` | object | The session up to and including the order: `session`, `contract_prints`, `contract_premium_usd`, `contract_net_premium_usd` (bought minus sold), `symbol_prints`, `symbol_premium_usd`, `symbol_net_premium_usd` (bullish minus bearish). |
-| `outcome` | object | Post-trade performance measured against `mid_price`: `next_date`, `next_return_pct`, `final_date`, `final_return_pct` (intrinsic value return at expiry once `expired`, using the open for AM-settled index monthlies and VIX, else the latest session) and `expired`. |
+| `outcome` | object | Post-trade performance: `next_date`, `next_return_pct`, `final_date`, `final_return_pct` and `expired` (plus `next_close` and `final_price` on Plus, Pro and Enterprise). |
 
 ## Net flow
 
@@ -142,6 +150,7 @@ Cumulative [Net Flow](https://tradytics.com/learn/what-is-net-options-flow): cal
 | `net_delta_usd` | integer | Delta bought minus sold, in stock dollars. |
 | `put_call_ratio` | number | [Put premium over call premium](https://tradytics.com/learn/what-is-the-put-call-ratio), all flow. |
 | `prints` | integer | Flow count in the interval. |
+| `price` | number | Underlying or SPY close in the interval (Pro and Enterprise, plus index symbols on all plans). |
 
 ## Flow leaders
 
@@ -168,6 +177,7 @@ Single stocks, or their sectors, ranked by [net premium](https://tradytics.com/l
 | `prints` | integer | Flow count. |
 | `premium_vs_average` | number | Premium over its 20-session daily average. |
 | `change_pct` | number | The stock's change, % (a sector's: market-cap weighted). |
+| `price` | number | Latest or session close price for symbol leaders (Pro and Enterprise). |
 
 ## Flow by strike
 
@@ -221,12 +231,17 @@ Contracts whose [session volume ran past open interest](https://tradytics.com/le
 | `expiry` | string | Expiration, `YYYY-MM-DD`. |
 | `dte` | integer | Calendar days to expiry from the session. |
 | `open_interest` | integer | Open interest before the session. |
+| `volume` | integer | Contract session volume (Plus, Pro and Enterprise). |
+| `average_volume` | number | 20-session daily average contract volume (Plus, Pro and Enterprise). |
 | `volume_to_open_interest` | number | Session volume relative to open interest. |
 | `volume_to_average` | number | Session volume relative to its 20-session daily average. |
 | `premium_usd` | integer | Total premium in its session flow. |
 | `net_premium_usd` | integer | Bought minus sold. |
 | `prints` | integer | Flow count in the session. |
-| `otm_pct` | number | Percent out of the money (negative is in the money) at the latest activity, rounded to the nearest 0.5%. |
+| `otm_pct` | number | Percent out of the money (negative is in the money) at the latest activity. |
+| `spot` | number | Underlying price at the latest activity (Pro and Enterprise for stocks/ETFs; all plans for indices). |
+| `price` | number | Last OPRA print price (Plus, Pro and Enterprise). |
+| `bid, ask` | number | OPRA bid and ask at the latest activity (Plus, Pro and Enterprise). |
 | `mid_price` | number | Contract midpoint price at the latest activity. |
 | `iv` | number | Implied volatility at the latest activity. |
 | `iv_quality` | string | Volatility solver quality flag (`low_vega` for low-vega deep ITM/OTM or near-expiry contracts). |

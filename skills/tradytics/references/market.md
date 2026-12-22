@@ -63,6 +63,7 @@ The 11 [sectors](https://tradytics.com/learn/stock-market-data-api) through thei
 | `meta.date` | string | The session used for daily returns and rankings. |
 | `date` | string | Session of the sector or theme return. |
 | `stale` | boolean | Indicates whether a sector return reflects the prior completed session. |
+| `price` | number | Sector SPDR ETF price (Pro and Enterprise; sectors only). |
 | `change_pct` | number | Daily return percentage. |
 | `return_1w_pct, return_1m_pct, return_3m_pct, return_ytd_pct, return_1y_pct` | number | Returns over a week, a month, three months, the year so far and a year (sectors). |
 | `members` | integer | Members ($10B+ companies for sectors). |

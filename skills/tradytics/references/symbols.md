@@ -25,7 +25,7 @@ Listed US stocks, ETFs, ADRs and indices Tradytics tracks, most traded first. Se
 
 `GET /symbols/{symbol}` (scope `market`)
 
-One symbol: its name, kind, sector, industry and market cap.
+One symbol: its name, kind, sector, industry and market cap, plus live FMV quote summary and intraday bar flag on Pro and Enterprise (and for headline indices on all plans).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -36,3 +36,5 @@ One symbol: its name, kind, sector, industry and market cap.
 | `symbol, name, kind` | string | Ticker, short name, `stock`, `etf`, `adr` or `index`. |
 | `sector, industry` | string | Company sector and industry classification. |
 | `market_cap_usd` | integer | Market capitalization in USD. |
+| `intraday_bars` | boolean | Whether intraday bars are tracked for this symbol (Pro, Enterprise and headline indices). |
+| `quote` | object | Live quote summary matching `/stocks/quotes` without `symbol` and `name` (Pro, Enterprise and headline indices). |

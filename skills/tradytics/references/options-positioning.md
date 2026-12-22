@@ -25,8 +25,8 @@ Modeled dealer [gamma](https://tradytics.com/learn/what-is-gamma-exposure-gex), 
 | `symbol` | string | Underlying. |
 | `time` | string | When the run was written, UTC. |
 | `date` | string | The model's session. |
-| `spot` | number | Index level used by the returned model run (`SPX`, `NDX`, `RUT`, `VIX`). |
-| `spot_at` | string | UTC timestamp of the price used on 30-second SPX same-day gamma snapshots. |
+| `spot` | number | Underlying price used by the returned model run (Pro and Enterprise for stocks/ETFs; all plans for indices `SPX`, `NDX`, `RUT`, `VIX`). |
+| `spot_at` | string | UTC timestamp of the price used on the snapshot (Pro and Enterprise for stocks/ETFs; all plans for SPX 0DTE). |
 | `greek` | string | Requested Greek: `gamma`, `delta`, `vanna`, `charm` or `vega`. |
 | `unit` | string | `usd_per_1pct_move` (gamma), `shares` (delta), `usd_per_vol_point` (vanna and vega), `shares_per_day` (charm). |
 | `model` | string | [Signed-flow dealer model summary](https://tradytics.com/learn/how-tradytics-models-dealer-positioning). |
@@ -50,7 +50,7 @@ Total dealer [gamma profile](https://tradytics.com/learn/what-is-a-gamma-profile
 | --- | --- | --- |
 | `symbol` | string | Underlying. |
 | `date` | string | Model session, `YYYY-MM-DD`. |
-| `spot` | number | Index level at the grid midpoint (`SPX`, `NDX`, `RUT`, `VIX`). |
+| `spot` | number | Underlying price at the grid midpoint (Pro and Enterprise for stocks/ETFs; all plans for indices `SPX`, `NDX`, `RUT`, `VIX`). |
 | `unit` | string | `usd_per_1pct_move`. |
 | `near_term_dte` | integer | Maximum calendar DTE included in `near_term_usd` (`6`). |
 | `flip` | number | Interpolated zero-gamma price across all expiries, or null if gamma stays one sign across the grid. |
@@ -76,7 +76,7 @@ Same-day ([0DTE](https://tradytics.com/learn/what-is-0dte-gex)) dealer gamma exp
 | `symbol` | string | Underlying. |
 | `date` | string | Session, `YYYY-MM-DD`. |
 | `time` | string | Snapshot or latest print timestamp, UTC (`view=strikes`). |
-| `spot` | number | Index level (`SPX`, `NDX`, `RUT`, `VIX`). |
+| `spot` | number | Underlying price (Pro and Enterprise for stocks/ETFs; all plans for indices `SPX`, `NDX`, `RUT`, `VIX`). |
 | `spot_at` | string | UTC timestamp of the price used on 30-second SPX snapshots. |
 | `view` | string | `strikes` or `timeline`. |
 | `interval` | string | `5m` (`view=timeline`). |
@@ -134,6 +134,7 @@ Daily dealer net delta, [net gamma](https://tradytics.com/learn/what-is-gamma-ex
 | Field | Type | Description |
 | --- | --- | --- |
 | `date` | string | Session, `YYYY-MM-DD`. |
+| `close` | number | Underlying session close (Pro and Enterprise, plus index underlyings on all plans). |
 | `net_delta` | integer | Dealer net delta across all expiries, shares. |
 | `net_gamma_usd` | integer | Dealer net gamma across all expiries, dollars of delta per 1% move. |
 | `net_vanna_usd` | integer | Dealer net vanna across all expiries, dollars of delta per 1 vol point. |
