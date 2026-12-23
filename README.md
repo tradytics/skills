@@ -1,12 +1,12 @@
 # Tradytics for Claude
 
-Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, and Kalshi/Polymarket odds, from Tradytics. Connects Claude to the hosted Tradytics MCP server with OAuth sign-in and a market-research skill.
+Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, the AI Trading Arena, and Kalshi/Polymarket odds, from Tradytics. Connects Claude to the hosted Tradytics MCP server with OAuth sign-in and a market-research skill.
 
 ## Notice
 
 Not investment advice. Signals and AI answers are for information only. Every subscriber gets the same signals, Free a day late. They are not a recommendation to buy, sell or hold anything, and they don't account for your finances or goals. Options carry risk; trade only what you can afford to lose.
 
-Tradytics is not paid by any third party to promote anything, including the stocks and ETFs it covers. Tradytics holds no positions in those stocks and ETFs. The Tradytics AI Fund is a model portfolio of simulated options trades, so its positions are simulated, not real holdings. Tradytics staff may hold or trade securities discussed in research.
+Tradytics is not paid by any third party to promote anything, including the stocks and ETFs it covers. Tradytics holds no positions in those stocks and ETFs. The Tradytics AI Fund and AI Trading Arena are simulated model portfolios, so their positions are simulated, not real holdings. Tradytics staff may hold or trade securities discussed in research.
 
 ## Install
 

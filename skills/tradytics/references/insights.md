@@ -14,7 +14,8 @@ Live [market digest](https://tradytics.com/learn/stock-market-data-api) with a h
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `title, summary` | string | Headline and summary. |
+| `title` | string | Market digest headline. |
+| `summary` | string | Concise market summary. |
 | `time` | string | When it was written, UTC. |
 | `sections[]` | array | `title`, `summary` and `symbols` per story. |
 | `events` | array | Upcoming events, one line each. |
@@ -33,6 +34,8 @@ Latest [catalyst summary behind each stock's move](https://tradytics.com/learn/t
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, name` | string | Ticker and short name. |
-| `title, summary` | string | The story in a line and a paragraph. |
+| `symbol` | string | Stock ticker symbol. |
+| `name` | string | Company short name. |
+| `title` | string | One-line catalyst headline. |
+| `summary` | string | Concise paragraph explaining the stock move. |
 | `time` | string | Written, UTC. |

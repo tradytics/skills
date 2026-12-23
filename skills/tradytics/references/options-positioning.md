@@ -110,9 +110,13 @@ Strike-by-strike or expiry-by-expiry shifts in [dealer positioning](https://trad
 | `greek` | string | Requested Greek. |
 | `unit` | string | Units matching `/options/exposure`. |
 | `period` | string | Lookback window (`1d`, `1w` or `2w`). |
-| `current_time, current_date` | string | Latest model run timestamp (UTC) and session date. |
-| `previous_time, previous_date` | string | Comparison model run timestamp (UTC) and session date. |
-| `current_total, previous_total, change_total` | number | Full unpaged net exposure now, at the prior snapshot, and the difference. |
+| `current_time` | string | Latest model run timestamp, ISO 8601 UTC. |
+| `current_date` | string | Latest model run session date (`YYYY-MM-DD`). |
+| `previous_time` | string | Comparison model run timestamp, ISO 8601 UTC. |
+| `previous_date` | string | Comparison model run session date (`YYYY-MM-DD`). |
+| `current_total` | number | Full unpaged net exposure at the latest snapshot. |
+| `previous_total` | number | Full unpaged net exposure at the comparison snapshot. |
+| `change_total` | number | Difference between `current_total` and `previous_total`. |
 | `rows[]` | array | Ordered by strike or expiry: `strike`, `expiry`, `current_call`, `current_put`, `current_net`, `previous_net`, `change_call`, `change_put` and `change_net`. |
 | `next_cursor` | string | Cursor for the next page of rows, pinned to `current_time`. Present when paging. |
 | `next_url` | string | URL for the next page. Present when paging. |

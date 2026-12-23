@@ -6,7 +6,7 @@ Live options flow orders matching [tested flow patterns](https://tradytics.com/l
 
 `GET /signals` (scope `signals`, cursor-paged)
 
-[Signals](https://tradytics.com/learn/tradytics-signals) newest first, today's live.
+[Signals](https://tradytics.com/learn/tradytics-signals) newest first: today's live on paid plans and x402, or previous completed sessions on Free.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -22,20 +22,36 @@ Live options flow orders matching [tested flow patterns](https://tradytics.com/l
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id, date, fired_at` | mixed | Id, session, and when it fired, UTC. |
-| `source, pattern` | string | The pattern's id and name. |
+| `id` | integer | Unique signal identifier. |
+| `date` | string | New York session date when the signal fired (`YYYY-MM-DD`). |
+| `fired_at` | string | Timestamp when the signal fired, ISO 8601 UTC. |
+| `source` | string | Signal pattern slug identifier. |
+| `pattern` | string | Human-readable signal pattern name. |
 | `origin` | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
-| `symbol, contract` | string | The underlying and the contract the flow bought (OCC). |
-| `type, strike, expiry` | mixed | `call` or `put`, strike, expiry. |
+| `symbol` | string | Underlying stock ticker symbol. |
+| `contract` | string | OCC contract symbol bought by the triggering options flow. |
+| `type` | string | Option type (`call` or `put`). |
+| `strike` | number | Contract strike price in USD. |
+| `expiry` | string | Contract expiration date (`YYYY-MM-DD`). |
 | `mid` | number | Contract midpoint price when the signal fired. |
-| `price, bid, ask` | number | OPRA execution price, bid and ask when the signal fired (Plus, Pro and Enterprise). |
+| `price` | number | OPRA execution price when the signal fired (Plus, Pro and Enterprise). |
+| `bid` | number | OPRA bid price when the signal fired (Plus, Pro and Enterprise). |
+| `ask` | number | OPRA ask price when the signal fired (Plus, Pro and Enterprise). |
 | `spot` | number | Underlying stock price when the signal fired (Pro and Enterprise, plus indices on all plans). |
-| `premium_usd, size, open_interest` | integer | The order's premium (execution notional on Plus, Pro and Enterprise; midpoint on derived tiers), contracts, and open interest before today. |
-| `iv, delta` | number | IV and delta (decimals). |
-| `title, body` | string | The signal in a line and a paragraph. |
+| `premium_usd` | integer | Triggering order premium in USD (execution notional on Plus, Pro and Enterprise; midpoint on derived tiers). |
+| `size` | integer | Number of option contracts in the triggering order. |
+| `open_interest` | integer | Contract open interest before the session. |
+| `iv` | number | Implied volatility at signal time, decimal. |
+| `delta` | number | Option delta at signal time, decimal. |
+| `title` | string | One-line signal headline. |
+| `body` | string | Concise paragraph explaining the signal setup. |
 | `status` | string | `open` or `settled` (closed by its exit plan or settled at expiry). |
-| `return, raw_return, best_return` | number | Blended exit-plan return, raw contract return, and peak mark so far from entry, as decimals (0.25 is 25%). |
-| `exit_reason, max_hold_days, exit_by` | mixed | Why a settled signal closed (`t2_hit`, `runner_be`, `time_stop`, `expired`), its max trading-day hold, and its scheduled exit date. |
+| `return` | number | Blended exit-plan return from entry, decimal (`0.25` is 25%). |
+| `raw_return` | number | Raw unblended contract return from entry, decimal. |
+| `best_return` | number | Peak return mark reached since entry, decimal. |
+| `exit_reason` | string | Reason a settled signal closed (`t2_hit`, `runner_be`, `time_stop`, or `expired`). Null while open. |
+| `max_hold_days` | integer | Maximum scheduled holding window in trading days. |
+| `exit_by` | string | Scheduled time-stop exit date (`YYYY-MM-DD`). |
 
 ## Signal
 
@@ -49,20 +65,36 @@ One signal with its contract context, the prints behind it and every five-minute
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id, date, fired_at` | mixed | Id, session, and when it fired, UTC. |
-| `source, pattern` | string | The pattern's id and name. |
+| `id` | integer | Unique signal identifier. |
+| `date` | string | New York session date when the signal fired (`YYYY-MM-DD`). |
+| `fired_at` | string | Timestamp when the signal fired, ISO 8601 UTC. |
+| `source` | string | Signal pattern slug identifier. |
+| `pattern` | string | Human-readable signal pattern name. |
 | `origin` | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
-| `symbol, contract` | string | The underlying and the contract the flow bought (OCC). |
-| `type, strike, expiry` | mixed | `call` or `put`, strike, expiry. |
+| `symbol` | string | Underlying stock ticker symbol. |
+| `contract` | string | OCC contract symbol bought by the triggering options flow. |
+| `type` | string | Option type (`call` or `put`). |
+| `strike` | number | Contract strike price in USD. |
+| `expiry` | string | Contract expiration date (`YYYY-MM-DD`). |
 | `mid` | number | Contract midpoint price when the signal fired. |
-| `price, bid, ask` | number | OPRA execution price, bid and ask when the signal fired (Plus, Pro and Enterprise). |
+| `price` | number | OPRA execution price when the signal fired (Plus, Pro and Enterprise). |
+| `bid` | number | OPRA bid price when the signal fired (Plus, Pro and Enterprise). |
+| `ask` | number | OPRA ask price when the signal fired (Plus, Pro and Enterprise). |
 | `spot` | number | Underlying stock price when the signal fired (Pro and Enterprise, plus indices on all plans). |
-| `premium_usd, size, open_interest` | integer | The order's premium (execution notional on Plus, Pro and Enterprise; midpoint on derived tiers), contracts, and open interest before today. |
-| `iv, delta` | number | IV and delta (decimals). |
-| `title, body` | string | The signal in a line and a paragraph. |
+| `premium_usd` | integer | Triggering order premium in USD (execution notional on Plus, Pro and Enterprise; midpoint on derived tiers). |
+| `size` | integer | Number of option contracts in the triggering order. |
+| `open_interest` | integer | Contract open interest before the session. |
+| `iv` | number | Implied volatility at signal time, decimal. |
+| `delta` | number | Option delta at signal time, decimal. |
+| `title` | string | One-line signal headline. |
+| `body` | string | Concise paragraph explaining the signal setup. |
 | `status` | string | `open` or `settled` (closed by its exit plan or settled at expiry). |
-| `return, raw_return, best_return` | number | Blended exit-plan return, raw contract return, and peak mark so far from entry, as decimals (0.25 is 25%). |
-| `exit_reason, max_hold_days, exit_by` | mixed | Why a settled signal closed (`t2_hit`, `runner_be`, `time_stop`, `expired`), its max trading-day hold, and its scheduled exit date. |
+| `return` | number | Blended exit-plan return from entry, decimal (`0.25` is 25%). |
+| `raw_return` | number | Raw unblended contract return from entry, decimal. |
+| `best_return` | number | Peak return mark reached since entry, decimal. |
+| `exit_reason` | string | Reason a settled signal closed (`t2_hit`, `runner_be`, `time_stop`, or `expired`). Null while open. |
+| `max_hold_days` | integer | Maximum scheduled holding window in trading days. |
+| `exit_by` | string | Scheduled time-stop exit date (`YYYY-MM-DD`). |
 | `facts` | object | `days_to_expiry`, `out_of_the_money` (exact on Pro, Enterprise and indices; rounded to nearest 0.5% on derived tiers), `bid_ask_spread` (Plus, Pro and Enterprise), `dollar_volume_20d_usd`, `max_hold_days`. |
 | `prints[]` | array | The contract's prints and the underlying's flow in the 15 minutes before it fired: `role`, `time`, `symbol`, `type`, `strike`, `expiry`, `mid`, `size`, `premium_usd`, `side` (`bought`, `sold` or `mid`), `sweep`, `open_interest`, `iv` (plus `price`, `bid`, `ask` on Plus, Pro and Enterprise). |
 | `marks[]` | array | `time` and `value`: the midpoint mark every five minutes, then the exit or settlement price. |
@@ -82,8 +114,13 @@ Full [pattern performance record](https://tradytics.com/learn/options-flow-signa
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `source, pattern` | string | The pattern (`all` for every signal) and its name. |
+| `source` | string | Signal pattern slug (`all` for combined results). |
+| `pattern` | string | Human-readable pattern name. |
 | `window` | string | `7d`, `30d`, `90d` or `all`, by the day it fired. |
-| `signals, settled` | integer | Signals, and how many have settled. |
+| `signals` | integer | Total signals fired in the window. |
+| `settled` | integer | Number of signals that have settled. |
 | `win_rate` | number | Share with a gain, decimal. |
-| `average_return, median_return, best_return, worst_return` | number | Blended returns from entry, decimals. |
+| `average_return` | number | Mean blended return from entry, decimal. |
+| `median_return` | number | Median blended return from entry, decimal. |
+| `best_return` | number | Highest blended return in the window, decimal. |
+| `worst_return` | number | Lowest blended return in the window, decimal. |

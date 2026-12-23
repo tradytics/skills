@@ -16,11 +16,26 @@ Tracked 13F hedge fund copy portfolios with CAGR vs SPY, multi-year returns, max
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `slug, name, manager, quarter, start_date, as_of` | string | Fund slug, name, manager, latest 13F quarter end, inception date and as-of date. |
-| `value_usd, positions, top20_weight` | number | Latest reported 13F equity value in USD, position count and weight in top 20 holdings (decimal). |
-| `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio returns, SPY CAGR benchmark and max drawdown (decimals), plus tracked years. |
+| `slug` | string | URL-safe fund slug, e.g. `berkshire-hathaway`. |
+| `name` | string | Fund display name. |
+| `manager` | string | Fund manager or firm name. |
+| `quarter` | string | Latest reported 13F quarter end (`YYYY-MM-DD`). |
+| `start_date` | string | Tracking inception date (`YYYY-MM-DD`). |
+| `as_of` | string | Latest valuation date (`YYYY-MM-DD`). |
+| `value_usd` | integer | Latest reported 13F equity value in USD. |
+| `positions` | integer | Number of reported 13F positions. |
+| `top20_weight` | number | Combined weight of the top 20 holdings, decimal. |
+| `cagr` | number | Compound annual growth rate of the copy portfolio, decimal. |
+| `cagr_spy` | number | SPY compound annual growth rate over the same window, decimal. |
+| `return_1y` | number | Trailing 1-year return, decimal. |
+| `return_3y` | number | Trailing 3-year cumulative return, decimal. |
+| `return_5y` | number | Trailing 5-year cumulative return, decimal. |
+| `return_since` | number | Cumulative return since `start_date`, decimal. |
+| `max_drawdown` | number | Maximum peak-to-trough drawdown, decimal. |
+| `years` | number | Length of the tracked performance history in years. |
 | `top_holdings[]` | array | Top 5 positions: `symbol` and `weight` (decimal). |
-| `top_buys[], top_sells[]` | array | Largest quarter-over-quarter buys/new stakes and trims/exits: `symbol`, `weight`, `change`, `shares_change`. |
+| `top_buys[]` | array | Largest quarter-over-quarter buys and new stakes (`symbol`, `weight`, `change`, `shares_change`). |
+| `top_sells[]` | array | Largest quarter-over-quarter trims and exits (`symbol`, `weight`, `change`, `shares_change`). |
 
 ## Tracked hedge fund book
 
@@ -34,10 +49,27 @@ One tracked hedge fund's performance stats, full latest 13F holdings with weight
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `slug, name, manager, quarter, filed_date, start_date, as_of` | string | Fund identity, latest 13F quarter, filing date and track dates. |
-| `value_usd, positions, top20_weight` | number | Reported 13F equity value in USD, position count and top 20 concentration. |
-| `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio performance vs SPY (decimals). |
-| `top_holdings[], top_buys[], top_sells[]` | array | Top 5 positions and biggest QoQ buys and sells. |
+| `slug` | string | URL-safe fund slug, e.g. `berkshire-hathaway`. |
+| `name` | string | Fund display name. |
+| `manager` | string | Fund manager or firm name. |
+| `quarter` | string | Latest reported 13F quarter end (`YYYY-MM-DD`). |
+| `filed_date` | string | SEC filing date of the latest 13F (`YYYY-MM-DD`). |
+| `start_date` | string | Tracking inception date (`YYYY-MM-DD`). |
+| `as_of` | string | Latest valuation date (`YYYY-MM-DD`). |
+| `value_usd` | integer | Latest reported 13F equity value in USD. |
+| `positions` | integer | Number of reported 13F positions. |
+| `top20_weight` | number | Combined weight of the top 20 holdings, decimal. |
+| `cagr` | number | Compound annual growth rate of the copy portfolio, decimal. |
+| `cagr_spy` | number | SPY compound annual growth rate over the same window, decimal. |
+| `return_1y` | number | Trailing 1-year return, decimal. |
+| `return_3y` | number | Trailing 3-year cumulative return, decimal. |
+| `return_5y` | number | Trailing 5-year cumulative return, decimal. |
+| `return_since` | number | Cumulative return since `start_date`, decimal. |
+| `max_drawdown` | number | Maximum peak-to-trough drawdown, decimal. |
+| `years` | number | Length of the tracked performance history in years. |
+| `top_holdings[]` | array | Top 5 positions: `symbol` and `weight` (decimal). |
+| `top_buys[]` | array | Largest quarter-over-quarter buys and new stakes (`symbol`, `weight`, `change`, `shares_change`). |
+| `top_sells[]` | array | Largest quarter-over-quarter trims and exits (`symbol`, `weight`, `change`, `shares_change`). |
 | `holdings[]` | array | Full latest 13F book: `symbol`, `name`, `weight`, `shares`, `estimated_value_usd`, `change` (`new`, `added`, `trimmed`, `held`), `shares_change`. |
 | `sold[]` | array | Positions completely exited since the prior quarter: `symbol`, `name`. |
 
@@ -61,7 +93,8 @@ Every institution that reported a stock on its 13F for a quarter, biggest positi
 | `manager` | string | The institution. |
 | `cik` | integer | Its SEC CIK. |
 | `symbol` | string | Ticker of the security. |
-| `issuer, cusip` | string | Security as filed and its CUSIP. |
+| `issuer` | string | Security issuer name as filed on Form 13F. |
+| `cusip` | string | Security CUSIP identifier. |
 | `put_call` | string | `call` or `put` for option positions. |
 | `shares` | number | Shares (or principal) held at quarter end. |
 | `prior_shares` | number | Shares held in the prior quarter. |
@@ -69,7 +102,8 @@ Every institution that reported a stock on its 13F for a quarter, biggest positi
 | `change_pct` | number | Change in shares, percent. |
 | `value_usd` | number | Market value at quarter end in dollars; a 13F filed in thousands is multiplied by 1,000. |
 | `weight` | number | Share of the manager's reported book, decimal. |
-| `new, closed` | boolean | Opened this quarter; exited this quarter (`shares` 0). |
+| `new` | boolean | Whether the position was newly opened this quarter. |
+| `closed` | boolean | Whether the position was completely exited this quarter (`shares` 0). |
 | `filed_at` | string | When the 13F was accepted, UTC. |
 | `accession` | string | The 13F filing. |
 
@@ -92,7 +126,8 @@ One institution's whole 13F book for a quarter, biggest position first, with the
 | `manager` | string | The institution. |
 | `cik` | integer | Its SEC CIK. |
 | `symbol` | string | Ticker of the security. |
-| `issuer, cusip` | string | Security as filed and its CUSIP. |
+| `issuer` | string | Security issuer name as filed on Form 13F. |
+| `cusip` | string | Security CUSIP identifier. |
 | `put_call` | string | `call` or `put` for option positions. |
 | `shares` | number | Shares (or principal) held at quarter end. |
 | `prior_shares` | number | Shares held in the prior quarter. |
@@ -100,6 +135,7 @@ One institution's whole 13F book for a quarter, biggest position first, with the
 | `change_pct` | number | Change in shares, percent. |
 | `value_usd` | number | Market value at quarter end in dollars; a 13F filed in thousands is multiplied by 1,000. |
 | `weight` | number | Share of the manager's reported book, decimal. |
-| `new, closed` | boolean | Opened this quarter; exited this quarter (`shares` 0). |
+| `new` | boolean | Whether the position was newly opened this quarter. |
+| `closed` | boolean | Whether the position was completely exited this quarter (`shares` 0). |
 | `filed_at` | string | When the 13F was accepted, UTC. |
 | `accession` | string | The 13F filing. |

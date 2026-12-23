@@ -22,8 +22,11 @@ Every Form 4 transaction, newest filing first: [officers, directors and 10% owne
 | --- | --- | --- |
 | `filed_at` | string | When the Form 4 was accepted, UTC. |
 | `transaction_date` | string | Trade date, `YYYY-MM-DD`. |
-| `symbol, company, cik` | mixed | The company and its SEC CIK. |
-| `insider, insider_cik` | mixed | Who traded and their SEC CIK. |
+| `symbol` | string | Company ticker symbol. |
+| `company` | string | Company name as filed. |
+| `cik` | integer | Company SEC CIK. |
+| `insider` | string | Reporting insider name. |
+| `insider_cik` | integer | Reporting insider SEC CIK. |
 | `relationship` | string | Their ties to the company, e.g. `Chief Financial Officer`, `Director, 10% owner`. |
 | `form` | string | `4` or `4/A`. |
 | `security` | string | What was traded, e.g. `Common Stock`, `Stock Option (Right to Buy)`. |
@@ -31,7 +34,8 @@ Every Form 4 transaction, newest filing first: [officers, directors and 10% owne
 | `transaction_code` | string | The SEC code, e.g. `P`, `S`, `A`, `M`, `F`. |
 | `type` | string | The code in a word: `buy`, `sell`, `grant`, `exercise`, `tax`, `gift`, ... |
 | `direction` | string | `acquired` or `disposed`. |
-| `shares, price` | number | Shares (or derivative units) and price per share. |
+| `shares` | number | Shares (or derivative units) transacted. |
+| `price` | number | Transaction price per share in USD. |
 | `value_usd` | number | Shares times price. |
 | `shares_owned_after` | number | Holding after the trade. |
 | `ownership` | string | `direct` or `indirect`. |
@@ -56,8 +60,11 @@ Schedule 13D (activist) and 13G (passive) filings of holders of 5% or more, newe
 | Field | Type | Description |
 | --- | --- | --- |
 | `filed_at` | string | When it was accepted, UTC. |
-| `symbol, company, cik` | mixed | The company and its SEC CIK. |
-| `filer, filer_cik` | mixed | Who filed it. |
+| `symbol` | string | Company ticker symbol. |
+| `company` | string | Company name as filed. |
+| `cik` | integer | Company SEC CIK. |
+| `filer` | string | Activist or major holder filer name. |
+| `filer_cik` | integer | Filer SEC CIK. |
 | `form` | string | `13D` or `13G`. |
 | `amendment` | boolean | An amendment to an earlier filing. |
 | `owned_pct` | number | Percent of the class owned. |

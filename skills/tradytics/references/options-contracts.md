@@ -1,12 +1,12 @@
 # Options contracts
 
-Live OPRA option chains and single-contract snapshots (Pro and Enterprise, powered by Massive), listed expirations, the market-wide contract screener with [greeks](https://tradytics.com/learn/options-greeks-explained), IV and OPRA pricing (Plus, Pro and Enterprise), and [open interest](https://tradytics.com/learn/what-is-open-interest) by strike or expiry.
+Live OPRA option chains and single-contract snapshots (Pro and Enterprise), listed expirations, the market-wide contract screener with [greeks](https://tradytics.com/learn/options-greeks-explained), IV and OPRA pricing (Plus, Pro and Enterprise), and [open interest](https://tradytics.com/learn/what-is-open-interest) by strike or expiry.
 
 ## Option chain
 
 `GET /options/chain` (scope `options`, cursor-paged)
 
-A symbol's standard option contracts (100 shares) with live OPRA bid/ask quotes, volume, [open interest](https://tradytics.com/learn/what-is-open-interest), IV and Greeks, live or any historical closing session via `date` (Pro and Enterprise, powered by Massive). Sorted by expiry, strike, calls first.
+A symbol's standard option contracts (100 shares) with live OPRA bid/ask quotes, volume, [open interest](https://tradytics.com/learn/what-is-open-interest), IV and Greeks, live or any historical closing session via `date` (Pro and Enterprise). Sorted by expiry, strike, calls first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -32,12 +32,17 @@ A symbol's standard option contracts (100 shares) with live OPRA bid/ask quotes,
 | `strike` | number | Strike. |
 | `expiry` | string | Expiration, `YYYY-MM-DD`. |
 | `dte` | integer | Calendar days to expiry. |
-| `bid, ask, mid` | number | OPRA bid, ask and midpoint quote; null without an offer. |
+| `bid` | number | OPRA bid price per contract; null without a bid. |
+| `ask` | number | OPRA ask price per contract; null without an offer. |
+| `mid` | number | Midpoint of OPRA bid and ask; null without a two-sided quote. |
 | `last` | number | Last OPRA trade price. |
 | `volume` | integer | Contracts traded in the session. |
 | `open_interest` | integer | Open contracts as of the session before. |
 | `iv` | number | [Implied volatility](https://tradytics.com/learn/what-is-implied-volatility). Black-Scholes with carry estimated from put-call parity on stored chains; zero carry on live quotes. |
-| `delta, gamma, theta, vega` | number | [Greeks](https://tradytics.com/learn/options-greeks-explained); theta per day, vega per vol point. |
+| `delta` | number | [Option delta](https://tradytics.com/learn/options-greeks-explained) (calls positive, puts negative). |
+| `gamma` | number | Option gamma (delta sensitivity per $1 underlying move). |
+| `theta` | number | Option theta (time decay per calendar day). |
+| `vega` | number | Option vega (price sensitivity per 1 percentage point of IV). |
 | `underlying_price` | number | Underlying price matched to the quote time, or the stored session close for `date`. |
 | `underlying_price_at` | string | UTC time of the underlying price, when available for a live quote. |
 | `updated_at` | string | Time of the quote, UTC. |
@@ -99,8 +104,11 @@ Option contracts across US stocks, ETFs and indices at the latest close (or `dat
 | `dte` | integer | Calendar days to expiry. |
 | `underlying_price` | number | Underlying close (Pro and Enterprise, plus index underlyings on all plans). |
 | `otm_pct` | number | Out of the money, % (exact on Pro, Enterprise and indices; rounded to nearest 0.5% on derived tiers). |
-| `bid, ask, mid` | number | OPRA bid, ask and midpoint quote (Plus, Pro and Enterprise). |
-| `last, vwap` | number | Last OPRA trade and session VWAP (Plus, Pro and Enterprise). |
+| `bid` | number | OPRA bid price (Plus, Pro and Enterprise). |
+| `ask` | number | OPRA ask price (Plus, Pro and Enterprise). |
+| `mid` | number | OPRA midpoint price (Plus, Pro and Enterprise). |
+| `last` | number | Last OPRA trade price (Plus, Pro and Enterprise). |
+| `vwap` | number | Session volume-weighted average contract price (Plus, Pro and Enterprise). |
 | `volume` | integer | Contracts traded in the session (Plus, Pro and Enterprise). |
 | `premium_usd` | integer | Session notional traded, USD (Plus, Pro and Enterprise). |
 | `open_interest` | integer | Open contracts as of the session before. |
@@ -108,13 +116,16 @@ Option contracts across US stocks, ETFs and indices at the latest close (or `dat
 | `volume_to_open_interest` | number | [Volume over open interest](https://tradytics.com/learn/volume-vs-open-interest). |
 | `iv_change` | number | IV change since the session before. |
 | `iv` | number | [Implied volatility](https://tradytics.com/learn/what-is-implied-volatility). Black-Scholes with carry estimated from put-call parity on stored chains; zero carry on live quotes. |
-| `delta, gamma, theta, vega` | number | [Greeks](https://tradytics.com/learn/options-greeks-explained); theta per day, vega per vol point. |
+| `delta` | number | [Option delta](https://tradytics.com/learn/options-greeks-explained) (calls positive, puts negative). |
+| `gamma` | number | Option gamma (delta sensitivity per $1 underlying move). |
+| `theta` | number | Option theta (time decay per calendar day). |
+| `vega` | number | Option vega (price sensitivity per 1 percentage point of IV). |
 
 ## Contract
 
 `GET /options/contracts/{contract}` (scope `options`)
 
-One option contract snapshot with live OPRA bid/ask quote, last trade, session OHLCV, open interest, IV and [Greeks](https://tradytics.com/learn/options-greeks-explained) (Pro and Enterprise, powered by Massive). Falls back to the saved closing quote outside regular hours.
+One option contract snapshot with live OPRA bid/ask quote, last trade, session OHLCV, open interest, IV and [Greeks](https://tradytics.com/learn/options-greeks-explained) (Pro and Enterprise). Falls back to the saved closing quote outside regular hours.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -130,12 +141,18 @@ One option contract snapshot with live OPRA bid/ask quote, last trade, session O
 | `dte` | integer | Calendar days to expiry. |
 | `shares_per_contract` | integer | Shares delivered. |
 | `adjusted` | boolean | True for a non-standard deliverable after a split, spin-off or special dividend (no IV, Greeks or break-even). |
-| `bid, ask, mid` | number | OPRA bid, ask and midpoint quote; null without an offer. |
+| `bid` | number | OPRA bid price per contract; null without a bid. |
+| `ask` | number | OPRA ask price per contract; null without an offer. |
+| `mid` | number | Midpoint of OPRA bid and ask; null without a two-sided quote. |
 | `last` | number | Last OPRA trade price. |
-| `bid_size, ask_size` | integer | Contracts at the bid and ask. |
+| `bid_size` | integer | Contracts quoted at the bid. |
+| `ask_size` | integer | Contracts quoted at the ask. |
 | `last_size` | integer | Contracts in the last trade. |
 | `last_trade_at` | string | Time of the last trade, UTC. |
-| `open, high, low, close` | number | The session's prices. |
+| `open` | number | Session opening contract price. |
+| `high` | number | Session high contract price. |
+| `low` | number | Session low contract price. |
+| `close` | number | Session latest or closing contract price. |
 | `previous_close` | number | The session before's close. |
 | `change_pct` | number | Change from `previous_close`, %. |
 | `volume` | integer | Contracts traded in the session. |
@@ -143,7 +160,11 @@ One option contract snapshot with live OPRA bid/ask quote, last trade, session O
 | `quote_source` | string | `vendor` for the live quote or `closing_snapshot` for the saved closing quote. Null if unavailable. |
 | `underlying_price` | number | Underlying price matched to the live quote, or the official close for a saved closing snapshot. |
 | `underlying_price_at` | string | UTC time of the underlying price. |
-| `iv, delta, gamma, theta, vega` | number | Black-Scholes on the mid at the quote time. Theta per day, vega per vol point. |
+| `iv` | number | Black-Scholes implied volatility on the mid at quote time. |
+| `delta` | number | Option delta at quote time. |
+| `gamma` | number | Option gamma at quote time. |
+| `theta` | number | Option theta per calendar day at quote time. |
+| `vega` | number | Option vega per volatility point at quote time. |
 | `break_even_price` | number | Strike plus (call) or minus (put) the mid. |
 | `updated_at` | string | Time of the quote, UTC. |
 
@@ -166,5 +187,7 @@ Call and put [open interest](https://tradytics.com/learn/what-is-open-interest) 
 | --- | --- | --- |
 | `strike` | number | Strike; null by expiry. |
 | `expiry` | string | `YYYY-MM-DD`; null by strike across all expiries. |
-| `call_open_interest, put_open_interest` | integer | Open contracts. |
-| `call_open_interest_change, put_open_interest_change` | integer | Change since the session before. |
+| `call_open_interest` | integer | Open call contracts. |
+| `put_open_interest` | integer | Open put contracts. |
+| `call_open_interest_change` | integer | Change in call open interest since the prior session. |
+| `put_open_interest_change` | integer | Change in put open interest since the prior session. |

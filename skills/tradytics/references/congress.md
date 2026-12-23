@@ -21,16 +21,22 @@
 | Field | Type | Description |
 | --- | --- | --- |
 | `chamber` | string | `house` or `senate`. |
-| `member, member_id` | string | The member and their Bioguide id, e.g. `P000197`. |
+| `member` | string | Congress member name. |
+| `member_id` | string | Congressional Bioguide identifier, e.g. `P000197`. |
 | `party` | string | `democrat`, `republican` or `independent`. |
-| `state, district` | string | State and congressional district (e.g. `CA` and `11`). |
-| `symbol, asset, asset_type` | string | What was traded, as reported. |
+| `state` | string | Two-letter US state code, e.g. `CA`. |
+| `district` | string | Congressional district code (e.g. `11`). Null for senators. |
+| `symbol` | string | Stock ticker symbol. |
+| `asset` | string | Asset description as disclosed. |
+| `asset_type` | string | Disclosed asset type classification. |
 | `owner` | string | `self`, `spouse`, `joint` or `child`. |
 | `type` | string | `buy`, `sell`, `exchange` or `other`. |
-| `amount` | string | The range reported, e.g. `$1,001 - $15,000`. |
-| `amount_min_usd, amount_max_usd` | number | Numeric dollar bounds of the disclosed range. |
-| `transaction_date, disclosure_date` | string | `YYYY-MM-DD`. |
-| `link` | string | The report. |
+| `amount` | string | Reported dollar range string, e.g. `$1,001 - $15,000`. |
+| `amount_min_usd` | number | Lower numeric bound of the disclosed dollar range, USD. |
+| `amount_max_usd` | number | Upper numeric bound of the disclosed dollar range, USD. |
+| `transaction_date` | string | Trade execution date (`YYYY-MM-DD`). |
+| `disclosure_date` | string | Public disclosure filing date (`YYYY-MM-DD`). |
+| `link` | string | Source disclosure report URL. |
 
 ## Congress portfolios
 
@@ -47,10 +53,29 @@ Tracked Congress member copy portfolios ranked by CAGR or disclosed stock volume
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `slug, name, party, state, chamber, start_date, as_of, last_trade_date` | string | Member slug, identity, chamber and track dates. |
-| `volume_usd, positions, trades_count, top20_weight` | number | Disclosed stock trade dollar volume, current estimated holdings count, trades count and top 20 concentration. |
-| `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio returns vs SPY (decimals). |
-| `top_holdings[], top_buys[], top_sells[]` | array | Top 5 estimated holdings (`symbol`, `weight`) and 1Y top buys/sells (`symbol`, `estimated_usd`). |
+| `slug` | string | URL-safe member slug, e.g. `nancy-pelosi`. |
+| `name` | string | Member full name. |
+| `party` | string | Political party (`democrat`, `republican`, or `independent`). |
+| `state` | string | Two-letter US state code. |
+| `chamber` | string | Congressional chamber (`house` or `senate`). |
+| `start_date` | string | Tracking inception date (`YYYY-MM-DD`). |
+| `as_of` | string | Latest portfolio valuation date (`YYYY-MM-DD`). |
+| `last_trade_date` | string | Date of the member's latest disclosed trade (`YYYY-MM-DD`). |
+| `volume_usd` | integer | Total disclosed stock trade dollar volume in USD. |
+| `positions` | integer | Current estimated open holdings count. |
+| `trades_count` | integer | Total disclosed stock trades counted. |
+| `top20_weight` | number | Combined portfolio weight of the top 20 holdings, decimal. |
+| `cagr` | number | Compound annual growth rate of the copy portfolio, decimal. |
+| `cagr_spy` | number | SPY compound annual growth rate over the same window, decimal. |
+| `return_1y` | number | Trailing 1-year return, decimal. |
+| `return_3y` | number | Trailing 3-year cumulative return, decimal. |
+| `return_5y` | number | Trailing 5-year cumulative return, decimal. |
+| `return_since` | number | Cumulative return since `start_date`, decimal. |
+| `max_drawdown` | number | Maximum peak-to-trough drawdown, decimal. |
+| `years` | number | Length of the tracked performance history in years. |
+| `top_holdings[]` | array | Top 5 estimated holdings (`symbol`, `weight`). |
+| `top_buys[]` | array | Largest 1-year estimated buys (`symbol`, `estimated_usd`). |
+| `top_sells[]` | array | Largest 1-year estimated sells (`symbol`, `estimated_usd`). |
 
 ## Congress member portfolio
 
@@ -64,9 +89,28 @@ One Congress member's copy-portfolio stats, estimated current holdings and discl
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `slug, name, party, state, chamber, start_date, as_of, last_trade_date` | string | Member identity and track dates. |
-| `volume_usd, positions, trades_count, top20_weight` | number | Disclosed dollar volume and portfolio counts. |
-| `cagr, cagr_spy, return_1y, return_3y, return_5y, return_since, max_drawdown, years` | number | Copy-portfolio returns vs SPY (decimals). |
-| `top_holdings[], top_buys[], top_sells[]` | array | Top 5 holdings and 1Y top buys/sells. |
+| `slug` | string | URL-safe member slug, e.g. `nancy-pelosi`. |
+| `name` | string | Member full name. |
+| `party` | string | Political party (`democrat`, `republican`, or `independent`). |
+| `state` | string | Two-letter US state code. |
+| `chamber` | string | Congressional chamber (`house` or `senate`). |
+| `start_date` | string | Tracking inception date (`YYYY-MM-DD`). |
+| `as_of` | string | Latest portfolio valuation date (`YYYY-MM-DD`). |
+| `last_trade_date` | string | Date of the member's latest disclosed trade (`YYYY-MM-DD`). |
+| `volume_usd` | integer | Total disclosed stock trade dollar volume in USD. |
+| `positions` | integer | Current estimated open holdings count. |
+| `trades_count` | integer | Total disclosed stock trades counted. |
+| `top20_weight` | number | Combined portfolio weight of the top 20 holdings, decimal. |
+| `cagr` | number | Compound annual growth rate of the copy portfolio, decimal. |
+| `cagr_spy` | number | SPY compound annual growth rate over the same window, decimal. |
+| `return_1y` | number | Trailing 1-year return, decimal. |
+| `return_3y` | number | Trailing 3-year cumulative return, decimal. |
+| `return_5y` | number | Trailing 5-year cumulative return, decimal. |
+| `return_since` | number | Cumulative return since `start_date`, decimal. |
+| `max_drawdown` | number | Maximum peak-to-trough drawdown, decimal. |
+| `years` | number | Length of the tracked performance history in years. |
+| `top_holdings[]` | array | Top 5 estimated holdings (`symbol`, `weight`). |
+| `top_buys[]` | array | Largest 1-year estimated buys (`symbol`, `estimated_usd`). |
+| `top_sells[]` | array | Largest 1-year estimated sells (`symbol`, `estimated_usd`). |
 | `holdings[]` | array | Estimated current holdings: `symbol`, `name`, `weight`. |
 | `trades[]` | array | Disclosed trades: `transaction_date`, `disclosure_date`, `symbol`, `type`, `option`, `amount`, `amount_min_usd`, `amount_max_usd`, `owner`, `return`, `spy_return`. |

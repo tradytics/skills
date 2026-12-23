@@ -18,10 +18,15 @@ Ticker-level net, long and short positioning across brokerage-verified Tradytics
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, sector` | string | Ticker and sector. |
-| `net_usd, long_usd, short_usd` | number | Net, long and short directional exposure in USD. |
-| `stock_net_usd, options_net_usd` | number | Net exposure split between shares and options, USD. |
-| `calls_usd, puts_usd` | number | Total call and put dollar exposure, USD. |
+| `symbol` | string | Stock ticker symbol. |
+| `sector` | string | Company sector classification. |
+| `net_usd` | number | Net directional exposure in USD (`long_usd - short_usd`). |
+| `long_usd` | number | Total long dollar exposure in USD. |
+| `short_usd` | number | Total short dollar exposure in USD. |
+| `stock_net_usd` | number | Net directional share exposure in USD. |
+| `options_net_usd` | number | Net directional options exposure in USD. |
+| `calls_usd` | number | Total call dollar exposure in USD. |
+| `puts_usd` | number | Total put dollar exposure in USD. |
 | `traders` | integer | Distinct verified traders positioned in the ticker. |
 | `positions[]` | array | Largest open or recent positions: `trader_id`, `alias`, `kind`, `contract`, `entry`, `value_usd`, `unrealized_pnl_usd`, `date`, `profitable`. |
 
@@ -37,10 +42,18 @@ Top verified profitable traders ranked by realized plus unrealized P&L over the 
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `trader_id, alias, style` | string | Anonymized trader id, alias and trading style. |
-| `equity_usd, pnl_usd, realized_pnl_usd, unrealized_pnl_usd` | number | Account equity and window P&L breakdown, USD. |
-| `closed_trades, wins, open_positions` | integer | Completed trades, winning trades and current open positions. |
-| `since, through` | string | Record window timestamps, UTC. |
+| `trader_id` | string | Anonymized verified trader identifier. |
+| `alias` | string | Anonymized display alias. |
+| `style` | string | Inferred trading style label. |
+| `equity_usd` | number | Verified account equity in USD. |
+| `pnl_usd` | number | Total P&L over the selected window in USD. |
+| `realized_pnl_usd` | number | Realized P&L over the selected window in USD. |
+| `unrealized_pnl_usd` | number | Current unrealized P&L in USD. |
+| `closed_trades` | integer | Completed round-trip trades in the window. |
+| `wins` | integer | Winning closed trades in the window. |
+| `open_positions` | integer | Current open positions count. |
+| `since` | string | Start timestamp of the track record window, UTC. |
+| `through` | string | End timestamp of the track record window, UTC. |
 | `top_symbols[]` | array | Largest open tickers held by this trader. |
 
 ## Verified trader
@@ -55,10 +68,17 @@ One anonymized verified trader with 30d/90d/1y records, open positions and recen
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `trader_id, alias, style` | string | Anonymized trader id, alias and style. |
-| `equity_usd, gross_usd, net_usd, unrealized_pnl_usd` | number | Account equity, open gross/net book and unrealized P&L, USD. |
+| `trader_id` | string | Anonymized verified trader identifier. |
+| `alias` | string | Anonymized display alias. |
+| `style` | string | Inferred trading style label. |
+| `equity_usd` | number | Verified account equity in USD. |
+| `gross_usd` | number | Total gross open market exposure in USD. |
+| `net_usd` | number | Net directional open exposure in USD. |
+| `unrealized_pnl_usd` | number | Current unrealized P&L in USD. |
 | `profitable` | boolean | Whether the trader meets the verified profitable threshold. |
-| `record_30d, record_90d, record_1y` | object | `pnl_usd`, `closed_trades`, `wins`, `since`, `through` per window. |
+| `record_30d` | object | 30-day track record (`pnl_usd`, `closed_trades`, `wins`, `since`, `through`). |
+| `record_90d` | object | 90-day track record (`pnl_usd`, `closed_trades`, `wins`, `since`, `through`). |
+| `record_1y` | object | 1-year track record (`pnl_usd`, `closed_trades`, `wins`, `since`, `through`). |
 | `positions[]` | array | Open holdings: `symbol`, `kind`, `contract`, `quantity`, `entry`, `mark`, `value_usd`, `directional_value_usd`, `unrealized_pnl_usd`. |
 | `activity[]` | array | Recent fills: `id`, `time`, `date`, `symbol`, `kind`, `contract`, `side`, `move`, `price`, `quantity`, `value_usd`. |
 
@@ -77,8 +97,23 @@ Recent stock and option trades executed by verified Tradytics traders, newest fi
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id, time, date` | mixed | Activity id, timestamp UTC and New York session date. |
-| `symbol, kind, contract, option_type, dte` | mixed | Ticker, `stock` or `option`, contract label, `call`/`put` and days to expiry. |
-| `side, bullish, move` | mixed | `bought` or `sold`, directional lean and action (`open`, `add`, `trim`, `close`). |
-| `price, quantity, value_usd` | number | Execution price, size and dollar notional. |
-| `trader_id, alias, style, profitable, pnl_30d_usd, win_rate` | mixed | Anonymized trader metadata and 30d track record. |
+| `id` | string | Unique activity fill identifier. |
+| `time` | string | Execution timestamp, ISO 8601 UTC. |
+| `date` | string | New York trading session date (`YYYY-MM-DD`). |
+| `symbol` | string | Underlying stock ticker symbol. |
+| `kind` | string | Asset class (`stock` or `option`). |
+| `contract` | string | Option contract label. Null for stock fills. |
+| `option_type` | string | Option type (`call` or `put`). Null for stock fills. |
+| `dte` | integer | Days to expiration at fill time. Null for stock fills. |
+| `side` | string | Order side (`bought` or `sold`). |
+| `bullish` | boolean | Whether the fill expresses a bullish directional lean. |
+| `move` | string | Position action (`open`, `add`, `trim`, or `close`). |
+| `price` | number | Execution price in USD. |
+| `quantity` | number | Shares or option contracts filled. |
+| `value_usd` | number | Dollar notional value of the fill in USD. |
+| `trader_id` | string | Anonymized verified trader identifier. |
+| `alias` | string | Anonymized trader display alias. |
+| `style` | string | Trader style classification. |
+| `profitable` | boolean | Whether the trader meets the verified profitable threshold. |
+| `pnl_30d_usd` | number | Trader 30-day realized and unrealized P&L in USD. |
+| `win_rate` | number | Trader historical win rate as a decimal (`0` to `1`). |

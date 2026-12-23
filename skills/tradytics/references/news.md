@@ -23,6 +23,7 @@ Proprietary company stories and market digests, newest first. Major US equities,
 | `time` | string | Published, UTC. |
 | `type` | string | `market` (a digest) or `company` (a story). |
 | `symbols` | array | Tickers it covers; a company story's own ticker first. |
-| `title, summary` | string | Headline and concise summary. |
+| `title` | string | Story headline. |
+| `summary` | string | Concise story summary. |
 | `body` | string | The full story in Markdown. Market digests include titled sections and upcoming catalysts. |
 | `change_pct` | number | Session percentage change when published (S&P 500 for market digests). |

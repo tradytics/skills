@@ -14,10 +14,13 @@ Each stock perpetual market traded in the session, largest value first, with its
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, name` | string | Ticker and name. |
+| `symbol` | string | Stock perpetual ticker symbol. |
+| `name` | string | Company or market display name. |
 | `kind` | string | `stock`, `intl` (listed outside the US), `private` (pre-IPO) or `index`. |
 | `prints` | integer | Opening and adding prints in the session. |
-| `value_usd, bought_usd, sold_usd` | number | Their value (fill size times fill price, not profit): all, bought and sold. |
+| `value_usd` | number | Total notional traded (fill size times fill price) in USD. |
+| `bought_usd` | number | Total buy-side notional traded in USD. |
+| `sold_usd` | number | Total sell-side notional traded in USD. |
 | `wallets` | integer | Distinct traders behind them. |
 
 ## Market
@@ -33,10 +36,13 @@ One market's session totals with its latest mark price, open interest and hourly
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, name` | string | Ticker and name. |
+| `symbol` | string | Stock perpetual ticker symbol. |
+| `name` | string | Company or market display name. |
 | `kind` | string | `stock`, `intl` (listed outside the US), `private` (pre-IPO) or `index`. |
 | `prints` | integer | Opening and adding prints in the session. |
-| `value_usd, bought_usd, sold_usd` | number | Their value (fill size times fill price, not profit): all, bought and sold. |
+| `value_usd` | number | Total notional traded (fill size times fill price) in USD. |
+| `bought_usd` | number | Total buy-side notional traded in USD. |
+| `sold_usd` | number | Total sell-side notional traded in USD. |
 | `wallets` | integer | Distinct traders behind them. |
 | `date` | string | The session. |
 | `price_unit` | string | `share` (dollars per share) or `valuation_bn` (billions of dollars of company valuation): the unit of `price`, `mark` and `entry`. |
@@ -63,7 +69,8 @@ Opening and adding prints, newest first. A print is one order group, a sweep or 
 | --- | --- | --- |
 | `id` | integer | Print id; ids rise as prints are written. |
 | `time` | string | When it printed, UTC. |
-| `symbol, name` | string | Ticker and name. |
+| `symbol` | string | Stock perpetual ticker symbol. |
+| `name` | string | Company or market display name. |
 | `kind` | string | `stock`, `intl`, `private` or `index`. |
 | `side` | string | `bought` or `sold`. |
 | `action` | string | `open` (a new position) or `add` (a larger one). |
@@ -72,7 +79,8 @@ Opening and adding prints, newest first. A print is one order group, a sweep or 
 | `price_unit` | string | `share` (dollars per share) or `valuation_bn` (billions of dollars of company valuation): the unit of `price`, `mark` and `entry`. |
 | `size` | number | Units filled. |
 | `value_usd` | number | Size times fill price (notional), not profit. |
-| `position_before, position_after` | number | The trader's position in units before and after; negative is short. |
+| `position_before` | number | Trader position size in units before the print (negative is short). |
+| `position_after` | number | Trader position size in units after the print (negative is short). |
 | `entry` | number | The position's entry price after the print. Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`. |
 | `leverage` | number | Position leverage multiplier. |
 | `orders` | integer | Orders in the group. |
@@ -90,9 +98,13 @@ Current marked open exposure across profitable stock perpetual traders with veri
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, sector` | string | Ticker and sector. |
-| `long_usd, short_usd, net_usd` | number | Marked long, short and net open exposure in USD. |
-| `wallets, unverified_wallets` | integer | Verified profitable wallets counted alongside additional active wallets. |
+| `symbol` | string | Stock perpetual ticker symbol. |
+| `sector` | string | Company sector classification. |
+| `long_usd` | number | Marked long open exposure in USD. |
+| `short_usd` | number | Marked short open exposure in USD. |
+| `net_usd` | number | Marked net open exposure (`long_usd - short_usd`) in USD. |
+| `wallets` | integer | Verified profitable wallets with open exposure. |
+| `unverified_wallets` | integer | Additional active wallets not yet meeting the verified threshold. |
 | `positions[]` | array | Up to 5 largest open positions: `wallet`, `price_unit` (`share` or `valuation_bn`), `value_usd` (signed directional notional), `entry` (Dollars per share, or billions of dollars of company valuation when `price_unit` is `valuation_bn`.). |
 
 ## Top wallets
@@ -109,11 +121,14 @@ Top profitable stock perpetual traders ranked by 30-day realized PnL after fees.
 | Field | Type | Description |
 | --- | --- | --- |
 | `wallet` | string | The trader's on-chain address (pseudonymous). |
-| `pnl_30d_usd, volume_30d_usd` | number | 30-day realized PnL after fees and traded notional volume, USD. |
+| `pnl_30d_usd` | number | 30-day realized PnL after fees in USD. |
+| `volume_30d_usd` | number | 30-day traded notional volume in USD. |
 | `rating` | number | Composite trader rating score. |
-| `closed_positions, wins` | integer | Completed positions and profitable positions in the 30-day window. |
+| `closed_positions` | integer | Completed positions in the 30-day window. |
+| `wins` | integer | Profitable completed positions in the 30-day window. |
 | `win_rate` | number | Profitable share of completed positions, decimal. |
-| `since, through` | string | Start and end timestamps of the 30-day record, UTC. |
+| `since` | string | Start timestamp of the 30-day record window, ISO 8601 UTC. |
+| `through` | string | End timestamp of the 30-day record window, ISO 8601 UTC. |
 
 ## Wallet profile
 

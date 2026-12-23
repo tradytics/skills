@@ -6,7 +6,7 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 
 `GET /options/flow` (scope `options`, cursor-paged)
 
-Live and historical smart-aggregated [options flow](https://tradytics.com/learn/tradytics-clean-options-flow) (multi-fill sweeps and splits), newest first. Defaults to the live session; pass `date` for a single session, `from`/`to` for a range, or `since` to poll live orders oldest first.
+Live and historical smart-aggregated [options flow](https://tradytics.com/learn/tradytics-clean-options-flow) (multi-fill sweeps and splits), newest first. Defaults to the live session on paid plans and x402, or the previous completed session (delayed) on Free; pass `date` for a single session, `from`/`to` for a range, or `since` on paid plans to poll live orders oldest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -40,7 +40,8 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 | `spot` | number | Underlying price at execution (Pro and Enterprise for stocks/ETFs; all plans for indices). |
 | `size` | integer | Total aggregated contracts across the sweep or split. |
 | `price` | number | Execution price per contract (Plus, Pro and Enterprise). |
-| `bid, ask` | number | OPRA bid and ask at execution (Plus, Pro and Enterprise). |
+| `bid` | number | OPRA bid price at execution (Plus, Pro and Enterprise). |
+| `ask` | number | OPRA ask price at execution (Plus, Pro and Enterprise). |
 | `mid_price` | number | Contract midpoint price at execution. |
 | `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) in USD (execution notional on Plus, Pro and Enterprise; midpoint notional on derived tiers). |
 | `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
@@ -80,7 +81,8 @@ One aggregated [options flow order](https://tradytics.com/learn/how-to-read-opti
 | `spot` | number | Underlying price at execution (Pro and Enterprise for stocks/ETFs; all plans for indices). |
 | `size` | integer | Total aggregated contracts across the sweep or split. |
 | `price` | number | Execution price per contract (Plus, Pro and Enterprise). |
-| `bid, ask` | number | OPRA bid and ask at execution (Plus, Pro and Enterprise). |
+| `bid` | number | OPRA bid price at execution (Plus, Pro and Enterprise). |
+| `ask` | number | OPRA ask price at execution (Plus, Pro and Enterprise). |
 | `mid_price` | number | Contract midpoint price at execution. |
 | `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) in USD (execution notional on Plus, Pro and Enterprise; midpoint notional on derived tiers). |
 | `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
@@ -241,7 +243,8 @@ Contracts whose [session volume ran past open interest](https://tradytics.com/le
 | `otm_pct` | number | Percent out of the money (negative is in the money) at the latest activity. |
 | `spot` | number | Underlying price at the latest activity (Pro and Enterprise for stocks/ETFs; all plans for indices). |
 | `price` | number | Last OPRA print price (Plus, Pro and Enterprise). |
-| `bid, ask` | number | OPRA bid and ask at the latest activity (Plus, Pro and Enterprise). |
+| `bid` | number | OPRA bid price at the latest activity (Plus, Pro and Enterprise). |
+| `ask` | number | OPRA ask price at the latest activity (Plus, Pro and Enterprise). |
 | `mid_price` | number | Contract midpoint price at the latest activity. |
 | `iv` | number | Implied volatility at the latest activity. |
 | `iv_quality` | string | Volatility solver quality flag (`low_vega` for low-vega deep ITM/OTM or near-expiry contracts). |

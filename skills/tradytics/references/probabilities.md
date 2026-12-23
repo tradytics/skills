@@ -17,12 +17,16 @@ Every [live question](https://tradytics.com/learn/prediction-market-data-api) wi
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id, title, group` | string | The question, and `close`, `range`, `hit` or `earnings`. |
+| `id` | string | Unique prediction question identifier. |
+| `title` | string | Human-readable question title. |
+| `group` | string | Question category (`close`, `range`, `hit`, or `earnings`). |
 | `source` | string | `kalshi` or `polymarket`. |
-| `symbol, name` | string | The underlying, e.g. `SPX`, `NVDA`. |
-| `resolves_at` | string | When it resolves, UTC. |
+| `symbol` | string | Underlying ticker symbol, e.g. `SPX` or `NVDA`. |
+| `name` | string | Underlying name. |
+| `resolves_at` | string | Resolution timestamp, ISO 8601 UTC. |
 | `underlying_price` | number | Underlying price (all plans for indices `SPX`, `NDX`, `RUT`, `VIX`; Pro and Enterprise for single stocks; null for single stocks on derived tiers). |
-| `report_date, report_timing` | string | Earnings questions: the report day, `before_open` or `after_close`. |
+| `report_date` | string | Earnings questions: scheduled report date (`YYYY-MM-DD`). Null otherwise. |
+| `report_timing` | string | Earnings questions: `before_open` or `after_close`. Null otherwise. |
 | `outcomes[]` | array | `market` (Kalshi ticker or Polymarket condition id), `label`, `kind`, `level`, `level_high`, `resolves_at`, `chance` (0.62 is 62%). |
 | `distribution` | object | `kind` and `bins` (`low`, `high`, `chance`): the crowd's distribution of the outcome. |
 
@@ -38,12 +42,16 @@ One open question with every outcome, and for an [earnings question](https://tra
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id, title, group` | string | The question, and `close`, `range`, `hit` or `earnings`. |
+| `id` | string | Unique prediction question identifier. |
+| `title` | string | Human-readable question title. |
+| `group` | string | Question category (`close`, `range`, `hit`, or `earnings`). |
 | `source` | string | `kalshi` or `polymarket`. |
-| `symbol, name` | string | The underlying, e.g. `SPX`, `NVDA`. |
-| `resolves_at` | string | When it resolves, UTC. |
+| `symbol` | string | Underlying ticker symbol, e.g. `SPX` or `NVDA`. |
+| `name` | string | Underlying name. |
+| `resolves_at` | string | Resolution timestamp, ISO 8601 UTC. |
 | `underlying_price` | number | Underlying price (all plans for indices `SPX`, `NDX`, `RUT`, `VIX`; Pro and Enterprise for single stocks; null for single stocks on derived tiers). |
-| `report_date, report_timing` | string | Earnings questions: the report day, `before_open` or `after_close`. |
+| `report_date` | string | Earnings questions: scheduled report date (`YYYY-MM-DD`). Null otherwise. |
+| `report_timing` | string | Earnings questions: `before_open` or `after_close`. Null otherwise. |
 | `outcomes[]` | array | `market` (Kalshi ticker or Polymarket condition id), `label`, `kind`, `level`, `level_high`, `resolves_at`, `chance` (0.62 is 62%). |
 | `distribution` | object | `kind` and `bins` (`low`, `high`, `chance`): the crowd's distribution of the outcome. |
 | `reports` | object | Earnings questions: `beats` of `rated`, `up`, `median_move_pct`, and `rows` (`date`, `eps`, `eps_estimate`, `beat`, `surprise_pct`, `move_pct`). |
@@ -65,7 +73,8 @@ One outcome's [chance through time](https://tradytics.com/learn/prediction-marke
 | Field | Type | Description |
 | --- | --- | --- |
 | `question` | string | Parent question id. |
-| `market, outcome` | string | The outcome and its label. |
+| `market` | string | Outcome market identifier (Kalshi ticker or Polymarket condition id). |
+| `outcome` | string | Human-readable outcome label. |
 | `interval` | string | `hour` or `day`. |
 | `points[]` | array | `time` (UTC) and `chance`. |
 
@@ -77,7 +86,8 @@ One outcome's [chance through time](https://tradytics.com/learn/prediction-marke
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, price` | mixed | `SPX` and its level. |
+| `symbol` | string | Index symbol (`SPX`). |
+| `price` | number | Current S&P 500 level. |
 | `horizons[]` | array | `resolves_at`, `horizon` (`close`, `week`, `month`, `year`), `basis` (`close` or `touch`), `levels` (`level`, `chance_at_or_above`). |
 | `track[]` | array | `symbol` (`SPX` or `NDX`), `date`, `called_low`, `called_middle`, `called_high` (the crowd at 10 AM) and `close`. |
 
@@ -99,9 +109,19 @@ Settled [finance markets on Kalshi and Polymarket](https://tradytics.com/learn/k
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id, source, series, category, title` | string | The market. |
-| `event_title, outcomes` | mixed | Polymarket: the event and its outcomes. |
-| `outcome, strike_type, floor, cap` | mixed | Kalshi: the yes outcome and its levels. |
-| `opened_at, closed_at, settled_at` | string | UTC. |
+| `id` | string | Settled market identifier. |
+| `source` | string | `kalshi` or `polymarket`. |
+| `series` | string | Kalshi series ticker or Polymarket event identifier. |
+| `category` | string | Market category or tag. |
+| `title` | string | Market title. |
+| `event_title` | string | Polymarket parent event title. Null on Kalshi. |
+| `outcomes` | array | Polymarket outcome labels. Null on Kalshi. |
+| `outcome` | string | Kalshi `yes` outcome label. |
+| `strike_type` | string | Kalshi strike structure (e.g. `greater`, `between`). |
+| `floor` | number | Kalshi lower strike bound. Null when unbounded below. |
+| `cap` | number | Kalshi upper strike bound. Null when unbounded above. |
+| `opened_at` | string | Market open timestamp, ISO 8601 UTC. |
+| `closed_at` | string | Market close timestamp, ISO 8601 UTC. |
+| `settled_at` | string | Settlement timestamp, ISO 8601 UTC. |
 | `result` | string | Kalshi `yes` or `no`; Polymarket the winning outcome. |
 | `settled_value` | number | Kalshi: the value it settled on. |

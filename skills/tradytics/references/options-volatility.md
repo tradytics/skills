@@ -21,7 +21,8 @@ One symbol's 30-day ATM IV against its past year and its realized vol, [the ATM 
 | `atm_iv_30d` | number | 30-day constant-maturity at-the-money IV. |
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
 | `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |
-| `realized_vol_20d, realized_vol_30d` | number | Close-to-close volatility, annualized. |
+| `realized_vol_20d` | number | 20-session close-to-close realized volatility, annualized. |
+| `realized_vol_30d` | number | 30-session close-to-close realized volatility, annualized. |
 | `vrp` | number | `atm_iv_30d` minus `realized_vol_30d`. |
 | `expected_move` | object | The one-standard-deviation [expected move](https://tradytics.com/learn/what-is-the-expected-move) to the next expiry: `expiry`, `dte`, `move_pct` (plus `move_usd` on Pro, Enterprise and index underlyings). |
 | `earnings_move` | object | The [expected move around earnings](https://tradytics.com/learn/what-is-the-expected-move) through the first expiry covering the next report (`earnings_date`, `expiry`, `dte`, `move_pct`, plus `move_usd` on Pro and Enterprise). |
@@ -49,4 +50,5 @@ Daily 30-day ATM IV with [IV rank, IV percentile](https://tradytics.com/learn/iv
 | `atm_iv_30d` | number | 30-day constant-maturity at-the-money IV. |
 | `iv_rank` | number | Where `atm_iv_30d` sits between the past year's low (0) and high (1). |
 | `iv_percentile` | number | [Share of the past year's sessions with lower](https://tradytics.com/learn/iv-rank-vs-iv-percentile) `atm_iv_30d`. |
-| `realized_vol_20d, realized_vol_30d` | number | Close-to-close volatility, annualized. |
+| `realized_vol_20d` | number | 20-session close-to-close realized volatility, annualized. |
+| `realized_vol_30d` | number | 30-session close-to-close realized volatility, annualized. |

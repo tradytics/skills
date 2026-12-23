@@ -33,8 +33,11 @@ One symbol: its name, kind, sector, industry and market cap, plus live FMV quote
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, name, kind` | string | Ticker, short name, `stock`, `etf`, `adr` or `index`. |
-| `sector, industry` | string | Company sector and industry classification. |
+| `symbol` | string | Stock, ETF, ADR, or index ticker symbol. |
+| `name` | string | Short company, fund, or index name. |
+| `kind` | string | Security classification (`stock`, `etf`, `adr`, or `index`). |
+| `sector` | string | Company sector classification. |
+| `industry` | string | Company industry classification. |
 | `market_cap_usd` | integer | Market capitalization in USD. |
 | `intraday_bars` | boolean | Whether intraday bars are tracked for this symbol (Pro, Enterprise and headline indices). |
 | `quote` | object | Live quote summary matching `/stocks/quotes` without `symbol` and `name` (Pro, Enterprise and headline indices). |

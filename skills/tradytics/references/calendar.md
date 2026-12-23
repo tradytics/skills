@@ -18,14 +18,17 @@ Reports by date then company size, with [estimates and results](https://tradytic
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, name` | string | Ticker and short name. |
-| `date` | string | Report day, New York. |
+| `symbol` | string | Stock ticker symbol. |
+| `name` | string | Company short name. |
+| `date` | string | Earnings report date in New York time (`YYYY-MM-DD`). |
 | `timing` | string | `before_open`, `after_close` or `unknown`. |
-| `confirmed` | boolean | The company itself has given this day: its press release, filing or investor site. |
-| `fiscal_period_end` | string | Last day of the quarter reported. |
-| `eps_estimate, eps_actual` | number | Consensus EPS estimate and reported actual EPS. |
-| `revenue_estimate_usd, revenue_actual_usd` | integer | Revenue expected and reported. |
-| `market_cap_usd` | integer | Market cap. |
+| `confirmed` | boolean | Whether the company confirmed this date via press release, filing, or investor site. |
+| `fiscal_period_end` | string | Last day of the reported fiscal quarter (`YYYY-MM-DD`). |
+| `eps_estimate` | number | Consensus EPS estimate in USD. |
+| `eps_actual` | number | Reported actual EPS in USD. Null before release. |
+| `revenue_estimate_usd` | integer | Consensus expected revenue in USD. |
+| `revenue_actual_usd` | integer | Reported actual revenue in USD. Null before release. |
+| `market_cap_usd` | integer | Company market capitalization in USD. |
 
 ## Economic calendar
 
@@ -44,10 +47,14 @@ Economic releases and central bank events by time, with consensus estimates, pri
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `time` | string | Release time, UTC. |
-| `country, currency` | string | Where, and its currency. |
-| `event` | string | The release, e.g. `Nonfarm Payrolls (Oct)`. |
+| `time` | string | Release timestamp, ISO 8601 UTC. |
+| `country` | string | Two-letter country code or `EU`. |
+| `currency` | string | Currency code associated with the release (e.g. `USD`). |
+| `event` | string | Release name, e.g. `Nonfarm Payrolls (Oct)`. |
 | `impact` | string | `low`, `medium`, `high` or null. |
-| `actual, estimate, previous` | number | The reading, the consensus and the prior. |
-| `change, change_pct` | number | The actual against the prior. |
-| `unit` | string | Unit, e.g. `%` or `K`. |
+| `actual` | number | Reported actual reading. Null before release. |
+| `estimate` | number | Consensus estimate. |
+| `previous` | number | Prior period reading. |
+| `change` | number | Absolute change from the prior reading. |
+| `change_pct` | number | Percentage change from the prior reading. |
+| `unit` | string | Measurement unit, e.g. `%` or `K`. |

@@ -6,7 +6,7 @@ Live and historical [dark pool block flow](https://tradytics.com/learn/block-tra
 
 `GET /darkpool/flow` (scope `darkpool`)
 
-Live and historical [institutional dark pool flow](https://tradytics.com/learn/what-are-dark-pool-prints) aggregated into 5m, 15m, 30m or 1h buckets, oldest first. Tracks off-exchange and lit-exchange block notional, inferred buy vs sell pressure, and per-venue dollar totals.
+Live and historical [institutional dark pool flow](https://tradytics.com/learn/what-are-dark-pool-prints) aggregated into 5m, 15m, 30m or 1h buckets, oldest first. Defaults to the live session on paid plans and x402, or the previous completed session (delayed) on Free. Tracks off-exchange and lit-exchange block notional, inferred buy vs sell pressure, and per-venue dollar totals.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -50,12 +50,13 @@ The [price levels](https://tradytics.com/learn/what-are-dark-pool-levels) with t
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `price` | number | Notional-weighted price. |
-| `low, high` | number | The bin's bounds. |
-| `notional_usd` | integer | Dark pool notional. |
-| `prints` | integer | Prints. |
-| `share` | number | Of the window's dark pool notional. |
-| `distance_pct` | number | From the last close, %. |
+| `price` | number | Notional-weighted price of the level. |
+| `low` | number | Lower price bound of the bin. |
+| `high` | number | Upper price bound of the bin. |
+| `notional_usd` | integer | Total dark pool notional in the bin, USD. |
+| `prints` | integer | Number of dark pool prints in the bin. |
+| `share` | number | Fraction of the window's total dark pool notional. |
+| `distance_pct` | number | Signed percent distance from the last close. |
 
 ## Dark pool reversals
 
@@ -71,7 +72,8 @@ Active dark pool reversal bands for `SPY` and `QQQ`, ready to plot in your own c
 | Field | Type | Description |
 | --- | --- | --- |
 | `price` | number | Center price of the dark pool reversal zone. |
-| `band_low, band_high` | number | Lower and upper bounds of the reversal zone, ready to plot as a shaded band. |
+| `band_low` | number | Lower price bound of the reversal zone. |
+| `band_high` | number | Upper price bound of the reversal zone. |
 | `notional_usd` | integer | Institutional dark pool dollar volume behind this zone, USD. |
 | `source_date` | string | Prior trading session (`YYYY-MM-DD`) that established this zone. |
 | `distance_pct` | number | Signed percent distance from current spot to `price` (positive above spot, negative below; `null` on historical `date`). |
@@ -98,11 +100,12 @@ Active dark pool reversal bands for `SPY` and `QQQ`, ready to plot in your own c
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `date` | string | Session. |
-| `symbol` | string | Ticker. |
-| `dark_notional_usd` | integer | Off-exchange block trades. |
-| `exchange_notional_usd` | integer | Block trades on exchanges. |
-| `closing_auction_usd, opening_auction_usd` | integer | Closing and opening auction totals. |
-| `prints` | integer | Block trades. |
+| `date` | string | Trading session date (`YYYY-MM-DD`). |
+| `symbol` | string | Stock ticker symbol. |
+| `dark_notional_usd` | integer | Off-exchange block notional in USD. |
+| `exchange_notional_usd` | integer | Lit-exchange block notional in USD. |
+| `closing_auction_usd` | integer | Closing auction dollar volume in USD. |
+| `opening_auction_usd` | integer | Opening auction dollar volume in USD. |
+| `prints` | integer | Number of block trades. |
 | `close` | number | Session close (or latest intraday level). |
 | `rank` | integer | The session's rank by `dark_notional_usd` over the rolling 12 months ending on that session. |

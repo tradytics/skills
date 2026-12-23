@@ -1,12 +1,12 @@
 # Stocks
 
-Live FMV [stock quotes](https://tradytics.com/learn/stock-market-data-api), split-adjusted OHLCV bars and full-market snapshots (Pro and Enterprise, powered by Massive), plus technicals, FINRA short interest, short volume and corporate actions.
+Live FMV [stock quotes](https://tradytics.com/learn/stock-market-data-api), split-adjusted OHLCV bars and full-market snapshots (Pro and Enterprise), plus technicals, FINRA short interest, short volume and corporate actions.
 
 ## Quotes
 
 `GET /stocks/quotes` (scope `market`, cursor-paged)
 
-Live Fair Market Value [quotes](https://tradytics.com/learn/stock-market-data-api) for up to 100 tickers, or the full US market ranked by dollar volume (Pro and Enterprise, powered by Massive). Includes premarket, regular, after-hours and overnight prices; stock bid/ask quotes are not included.
+Live Fair Market Value [quotes](https://tradytics.com/learn/stock-market-data-api) for up to 100 tickers, or the full US market ranked by dollar volume (Pro and Enterprise). Includes premarket, regular, after-hours and overnight prices; stock bid/ask quotes are not included.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -16,7 +16,8 @@ Live Fair Market Value [quotes](https://tradytics.com/learn/stock-market-data-ap
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, name` | string | Ticker and short name. |
+| `symbol` | string | Stock, ETF, or index ticker symbol. |
+| `name` | string | Company, fund, or index short name. |
 | `date` | string | The session the price, change and volume are from: today, or the last one the symbol traded in. |
 | `price` | number | Latest Fair Market Value (FMV) price, including premarket, regular, after-hours and overnight sessions. |
 | `price_at` | string | UTC timestamp of the price observation. Null when only the prior close is available. |
@@ -24,7 +25,8 @@ Live Fair Market Value [quotes](https://tradytics.com/learn/stock-market-data-ap
 | `regular_close` | number | Regular-session close for the quote date when available. |
 | `stale` | boolean | True when no fresh trade or FMV update has arrived for the active session. |
 | `volume_source` | string | `consolidated`, `minute_bars` or `daily`. Null for an index. |
-| `change, change_pct` | number | Change from the previous close, in dollars and percent. |
+| `change` | number | Dollar change from the previous close. |
+| `change_pct` | number | Percentage change from the previous close. |
 | `previous_close` | number | The previous session's close. |
 | `open` | number | Session opening price when available. |
 | `volume` | integer | Shares traded that session; null for an index. |
@@ -36,7 +38,7 @@ Live Fair Market Value [quotes](https://tradytics.com/learn/stock-market-data-ap
 
 `GET /stocks/bars` (scope `market`, cursor-paged)
 
-Split-adjusted [OHLCV bars](https://tradytics.com/learn/stock-market-data-api) with VWAP, oldest first, across US stocks, ETFs, ADRs and headline indices (Pro and Enterprise, powered by Massive). Supports `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `1d` and `1w`.
+Split-adjusted [OHLCV bars](https://tradytics.com/learn/stock-market-data-api) with VWAP, oldest first, across US stocks, ETFs, ADRs and headline indices (Pro and Enterprise). Supports `1m`, `5m`, `15m`, `30m`, `1h`, `4h`, `1d` and `1w`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -50,7 +52,10 @@ Split-adjusted [OHLCV bars](https://tradytics.com/learn/stock-market-data-api) w
 | Field | Type | Description |
 | --- | --- | --- |
 | `time` | string | Bar start, UTC. Intraday bars align to New York time; daily and weekly bars carry the session date at 00:00 UTC. |
-| `open, high, low, close` | number | OHLC prices. |
+| `open` | number | Opening price of the bar in USD. |
+| `high` | number | Highest price of the bar in USD. |
+| `low` | number | Lowest price of the bar in USD. |
+| `close` | number | Closing price of the bar in USD. |
 | `volume` | integer | Shares traded; null for an index. |
 | `vwap` | number | Volume-weighted average price of the bar; null for an index. |
 
@@ -58,7 +63,7 @@ Split-adjusted [OHLCV bars](https://tradytics.com/learn/stock-market-data-api) w
 
 `GET /stocks/snapshot` (scope `market`, cursor-paged)
 
-Full-market US stock [snapshot](https://tradytics.com/learn/stock-market-data-api) ranked by move, volume, dollar volume, relative volume or market cap (Pro and Enterprise, powered by Massive).
+Full-market US stock [snapshot](https://tradytics.com/learn/stock-market-data-api) ranked by move, volume, dollar volume, relative volume or market cap (Pro and Enterprise).
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -73,12 +78,18 @@ Full-market US stock [snapshot](https://tradytics.com/learn/stock-market-data-ap
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, name, kind` | string | Ticker, short name, `stock`, `etf`, `adr` or `index`. |
-| `sector, industry` | string | The company's sector and industry; null for funds and indices. |
+| `symbol` | string | Stock, ETF, ADR, or index ticker symbol. |
+| `name` | string | Short company, fund, or index name. |
+| `kind` | string | Security classification (`stock`, `etf`, `adr`, or `index`). |
+| `sector` | string | Company sector classification; null for funds and indices. |
+| `industry` | string | Company industry classification; null for funds and indices. |
 | `market_cap_usd` | integer | Shares outstanding at the current price. |
 | `meta.date` | string | The session the price, change and volume are from. |
-| `price, change, change_pct` | number | FMV price and its change from the previous close. |
-| `volume, dollar_volume_usd` | integer | Shares and dollars traded that session. |
+| `price` | number | Latest Fair Market Value (FMV) price in USD. |
+| `change` | number | Dollar change from the previous close. |
+| `change_pct` | number | Percentage change from the previous close. |
+| `volume` | integer | Shares traded in the session. |
+| `dollar_volume_usd` | integer | Dollar volume traded in the session, USD. |
 | `relative_volume` | number | Session volume relative to prior volume. |
 
 ## Technicals
@@ -99,7 +110,10 @@ A [technical rating](https://tradytics.com/learn/stock-market-data-api) with the
 | `signals[]` | array | `name` and `lean` (-1, 0 or 1). |
 | `moving_averages[]` | array | `name`, `days`, `average` (`simple` or `exponential`), `value`, `price_above`. |
 | `oscillators[]` | array | `name` (RSI, MFI, stochastic, CCI), `value`, `overbought` and `oversold` levels. |
-| `macd, macd_signal, adx, atr` | number | MACD (12, 26, 9) and its signal line, ADX, average true range in dollars. |
+| `macd` | number | MACD (12, 26, 9) line reading. |
+| `macd_signal` | number | MACD 9-period signal line reading. |
+| `adx` | number | Average Directional Index (ADX) trend strength. |
+| `atr` | number | Average True Range (ATR) in USD. |
 | `seasonality[]` | array | `month`, `up_years`, `down_years`. |
 
 ## Short interest
@@ -118,14 +132,17 @@ A [technical rating](https://tradytics.com/learn/stock-market-data-api) with the
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, settlement_date` | string | Ticker and settlement date. |
+| `symbol` | string | Stock ticker symbol. |
+| `settlement_date` | string | FINRA short-interest settlement date (`YYYY-MM-DD`). |
 | `short_interest` | integer | Shares sold short. |
 | `average_daily_volume` | integer | Average daily shares traded. |
 | `days_to_cover` | number | Short interest over average daily volume. |
 | `previous_short_interest` | integer | Short interest at the prior FINRA settlement date. |
-| `change_shares, change_pct` | number | Change in short interest versus the prior settlement date, in shares and percent. |
+| `change_shares` | integer | Change in shares sold short versus the prior settlement date. |
+| `change_pct` | number | Percentage change in short interest versus the prior settlement date. |
 | `market_class` | string | FINRA market class code (e.g. `NNM`, `NYSE`, `OTC`). |
-| `stock_split, revision` | boolean | Whether FINRA flagged a split adjustment or settlement revision. |
+| `stock_split` | boolean | Whether FINRA flagged a stock split adjustment on this settlement date. |
+| `revision` | boolean | Whether FINRA flagged a settlement revision on this row. |
 
 ## Short volume
 
@@ -143,12 +160,18 @@ Daily [off-exchange short sale volume](https://tradytics.com/learn/dark-pool-vol
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `symbol, date` | string | Ticker and session. |
-| `short_volume, short_exempt_volume` | integer | Shares sold short, and those exempt. |
+| `symbol` | string | Stock ticker symbol. |
+| `date` | string | Trading session date (`YYYY-MM-DD`). |
+| `short_volume` | integer | Total off-exchange shares sold short. |
+| `short_exempt_volume` | integer | Off-exchange short-exempt shares sold short. |
 | `total_volume` | integer | All shares reported. |
 | `short_volume_ratio` | number | Short volume over total volume, decimal. |
 | `non_exempt_volume` | integer | Non-exempt short sale shares (`short_volume - short_exempt_volume`). |
-| `nyse_short_volume, nasdaq_carteret_short_volume, nasdaq_chicago_short_volume, adf_short_volume, orf_short_volume` | integer | Per-venue FINRA TRF, ADF and ORF short sale share counts. |
+| `nyse_short_volume` | integer | FINRA/NYSE TRF short sale share count. |
+| `nasdaq_carteret_short_volume` | integer | FINRA/Nasdaq TRF Carteret short sale share count. |
+| `nasdaq_chicago_short_volume` | integer | FINRA/Nasdaq TRF Chicago short sale share count. |
+| `adf_short_volume` | integer | FINRA Alternative Display Facility (ADF) short sale share count. |
+| `orf_short_volume` | integer | FINRA Over-the-Counter Reporting Facility (ORF) short sale share count. |
 | `markets` | string | Comma-separated FINRA reporting facility codes present for the session. |
 
 ## Dividends and splits
@@ -168,12 +191,18 @@ Dividends and splits, newest first: one symbol's whole history, or the whole mar
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id, symbol, type` | string | The action, its ticker, `dividend` or `split`. |
+| `id` | string | Unique corporate action identifier. |
+| `symbol` | string | Stock ticker symbol. |
+| `type` | string | Corporate action type (`dividend` or `split`). |
 | `date` | string | Ex-dividend date, or the split's execution date. |
-| `declaration_date, record_date, pay_date` | string | Dividends: when declared, recorded and paid. |
-| `amount, currency` | mixed | Dividends: cash per share and its currency. |
+| `declaration_date` | string | Dividends: declaration date (`YYYY-MM-DD`). Null for splits. |
+| `record_date` | string | Dividends: record date (`YYYY-MM-DD`). Null for splits. |
+| `pay_date` | string | Dividends: payment date (`YYYY-MM-DD`). Null for splits. |
+| `amount` | number | Dividends: cash payout per share. Null for splits. |
+| `currency` | string | Dividends: payout currency code (e.g. `USD`). Null for splits. |
 | `frequency` | integer | Dividends: payments a year (0 one-off). |
 | `distribution` | string | Dividends: `recurring`, `special` and the like. |
-| `split_from, split_to` | number | Splits: old shares for new (1 to 4 is a 4-for-1). |
+| `split_from` | number | Splits: old share count denominator (e.g. `1` in a 4-for-1 split). Null for dividends. |
+| `split_to` | number | Splits: new share count numerator (e.g. `4` in a 4-for-1 split). Null for dividends. |
 | `split_type` | string | `forward_split`, `reverse_split` or `stock_dividend`. |
 | `adjustment_factor` | number | What earlier prices are multiplied by for this action. |

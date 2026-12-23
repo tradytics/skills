@@ -10,7 +10,8 @@ The [Tradytics AI Fund](https://tradytics.com/learn/what-is-the-tradytics-ai-fun
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `started_date, total_return` | mixed | The first day, and the return since as a decimal. |
+| `started_date` | string | Fund inception date (`YYYY-MM-DD`). |
+| `total_return` | number | Cumulative fund return since inception as a decimal. |
 | `exposure` | object | `names`, `net_delta`, `gross_delta`, `beta_adjusted_net_delta`, `largest_name_gross_delta`, `largest_sector_gross_delta`, `theta_per_day`, `vega_per_vol_point`, `premium_long`, `premium_short` (fractions of the fund) and `sectors` (`name`, `net_delta`, `gross_delta`). |
 | `positions[]` | array | Open trades as in Fund trades, without fills. |
 | `posts[]` | array | `id`, `time`, `kind` (`post` or `letter`), `trade_id`, `title`, `markdown`, newest first. |
@@ -30,10 +31,18 @@ Every trade, open and closed, newest first. See [how the fund picks trades](http
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `id, title, symbols, status, direction` | mixed | The trade: `open` or `closed`, `long` or `short`. |
-| `opened_at, closed_at` | string | UTC. |
-| `catalyst, idea_title, post_title` | string | Why it was opened, and its post. |
-| `net_premium, max_loss` | number | Premium paid (negative when collected) and the most it can lose at expiry, as fractions of the fund. |
+| `id` | string | Unique trade identifier. |
+| `title` | string | Trade headline. |
+| `symbols` | array | Underlying ticker symbols involved in the trade. |
+| `status` | string | Trade status (`open` or `closed`). |
+| `direction` | string | Directional bias (`long` or `short`). |
+| `opened_at` | string | Entry timestamp, ISO 8601 UTC. |
+| `closed_at` | string | Exit timestamp, ISO 8601 UTC. Null while open. |
+| `catalyst` | string | Catalyst behind opening the trade. |
+| `idea_title` | string | Underlying trade idea title. |
+| `post_title` | string | Associated portfolio manager post title. |
+| `net_premium` | number | Net premium paid (negative when collected) as a fraction of the fund. |
+| `max_loss` | number | Maximum loss at expiry as a fraction of the fund. |
 | `loss_unbounded` | boolean | Whether the loss has no cap. |
 | `legs[]` | array | `name`, `contract`, `symbol`, `type`, `strike`, `expiry`, `side` (`long` or `short`), `quantity`, `entry_price`, `mid` (plus `bid` and `ask` on option legs for Plus, Pro and Enterprise). |
 | `fills[]` | array | `name`, `contract`, `symbol`, `type`, `strike`, `expiry`, `side` (`bought` or `sold`), `quantity`, `price`, `time`. |
