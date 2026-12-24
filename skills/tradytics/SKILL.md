@@ -1,15 +1,15 @@
 ---
 name: tradytics
-description: "Research markets with Tradytics through its hosted MCP connector: live FMV stock quotes, split-adjusted OHLCV bars and full-market snapshots (Pro and Enterprise), live OPRA option chains and contracts (Pro and Enterprise), smart-aggregated options flow (with live OPRA pricing on Plus, Pro and Enterprise), dealer positioning (gamma, delta, vanna, charm, vega, gamma profiles, 0DTE gamma and multi-session shifts), aggregated dark pool flow, levels and daily rankings, options contract screening and open interest, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, company KPIs, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, earnings and economic calendars, news, stock screening, trade signals, the AI Trading Arena, Kalshi/Polymarket finance odds, and your signed-in Tradytics account."
+description: "Research markets with Tradytics through its hosted MCP connector: live FMV stock quotes, split-adjusted OHLCV bars and full-market snapshots (Pro and Enterprise), live OPRA option chains and contracts (Pro and Enterprise), smart-aggregated options flow (with live OPRA pricing on Plus, Pro and Enterprise), dealer positioning (gamma, delta, vanna, charm, vega, gamma profiles, 0DTE gamma and multi-session shifts), aggregated dark pool flow, levels and daily rankings, options contract screening and open interest, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, company KPIs, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, earnings and economic calendars, news, stock screening, Signals, AI Fund positions, Arena stock trades by model, Kalshi/Polymarket finance odds, and your signed-in Tradytics account."
 ---
 
 # Tradytics
 
 ## Notice
 
-Not investment advice. Signals and AI answers are for information only. Every subscriber gets the same signals, Free a day late. They are not a recommendation to buy, sell or hold anything, and they don't account for your finances or goals. Options carry risk; trade only what you can afford to lose.
+Not investment advice. Signals and AI answers are for information only. Free API and MCP access to signals covers prior sessions. They are not a recommendation to buy, sell or hold anything, and they don't account for your finances or goals. Options carry risk; trade only what you can afford to lose.
 
-Tradytics is not paid by any third party to promote anything, including the stocks and ETFs it covers. Tradytics holds no positions in those stocks and ETFs. The Tradytics AI Fund and AI Trading Arena are simulated model portfolios, so their positions are simulated, not real holdings. Tradytics staff may hold or trade securities discussed in research.
+Tradytics is not paid by any third party to promote anything, including the stocks and ETFs it covers. Tradytics holds no positions in those stocks and ETFs. The AI Fund and Arena track research portfolios and do not place brokerage orders. Tradytics staff may hold or trade securities discussed in research.
 
 Use the Tradytics MCP connector's tools for requests in scope. Follow the user's requested ticker, date range, filters, and output format. If the connector is not connected or authentication expires, ask the user to connect or reconnect Tradytics through the connector's OAuth sign-in flow. Never ask the user to paste credentials or keys into chat.
 
@@ -17,12 +17,16 @@ Use the Tradytics MCP connector's tools for requests in scope. Follow the user's
 
 - Resolve ambiguous company names with `find_symbol`.
 - For options activity, use `get_options_flow` for smart-aggregated multi-fill sweeps and splits, `get_flow_summary` for net flow, timelines, leaders, strikes, and unusual contracts, `get_option_contracts` for live OPRA option chains, single-contract snapshots, contract screening, and expirations, `get_dealer_positioning` for gamma, delta, vanna, charm, vega, walls, gamma flip, 0DTE, and multi-session shifts, and `get_volatility` for IV, skew, and expected moves.
+- For cumulative options flow, use `get_flow_summary` with view=net. Use `get_zero_dte` for same-day gamma and `get_dealer_positioning` for exposure profiles and changes.
+- Use `get_market` with view=channels for stream discovery. Use `get_flat_files` for Parquet datasets and partitions. Request a temporary file link only when the user asks for it.
 - For dark pool activity, use `get_dark_pool` with the requested symbol, dates, and view (`flow`, `levels`, `reversals`, or `daily`).
 - For 24/7 stock perpetuals, use `get_perp_markets`, `get_perp_prints`, `get_perp_positioning`, `get_perp_wallets`.
 - For brokerage-verified trader positioning, use `get_crowd`.
 - For live stock quotes, OHLCV bars, full-market snapshots, technicals, short interest, headline indices, breadth, sectors, calendars, news, market insights, and stock screening, use `get_quotes`, `get_price_bars`, `get_stock_snapshot`, `get_stock_data`, `get_market`, `get_calendar`, `get_news`, `get_insights`, `screen_stocks`, `get_screener_fields`.
 - For company fundamentals, operating KPIs, earnings call transcripts, SEC filings with semantic passage search, Form 4 insiders, 13F institutions, activists, Congress trades, and tracked copy portfolios, use `get_fundamentals`, `get_kpis`, `get_transcripts`, `get_filings`, `get_disclosures`.
-- For Tradytics signals, track record, Kalshi/Polymarket finance odds, the AI Fund model portfolio, and the AI Trading Arena, use `get_signals`, `get_signal_performance`, `get_probabilities`, `get_ai_fund`, `get_ai_arena`.
+- Use `get_signals`, `get_signal_performance` for options setups. Separate live records from historical replays and open marks from settled results.
+- Use `get_ai_fund` for the model portfolio that selects options from Signals. Its return is a decimal since inception. Use `get_ai_arena` to compare intraday stock trades by model. Arena fields ending in _pct use percentage points.
+- Use `get_probabilities` for Kalshi and Polymarket odds.
 - For portfolio, factors, versus market, watchlists, backtests, and dashboards, use `get_my_portfolio`, `get_my_watchlists`, `get_my_backtests`, `get_my_dashboards` (scoped strictly to the signed-in user). If a needed permission is missing, ask the user to reconnect and review permissions on Tradytics.
 - Use `report_feedback` only when the user explicitly asks to send an issue or suggestion to Tradytics, omitting unrelated personal data.
 
@@ -49,7 +53,7 @@ Read a reference file below when you need detailed field definitions, filter val
 | Stock perpetuals | [perps](references/perps.md) |
 | Signals | [signals](references/signals.md) |
 | AI Fund | [fund](references/fund.md) |
-| AI Trading Arena | [arena](references/arena.md) |
+| Arena | [arena](references/arena.md) |
 | Crowd | [crowd](references/crowd.md) |
 | Congress | [congress](references/congress.md) |
 | Hedge funds | [hedge-funds](references/hedge-funds.md) |

@@ -4,12 +4,12 @@
     "name": "Tradytics",
     "url": "https://tradytics.com"
   },
-  "description": "Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, the AI Trading Arena, and Kalshi/Polymarket odds, from Tradytics.",
+  "description": "Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, Signals, AI Fund positions, Arena and prediction markets.",
   "plugins": [
     {
       "name": "tradytics",
       "source": "./",
-      "description": "Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, the AI Trading Arena, and Kalshi/Polymarket odds, from Tradytics."
+      "description": "Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, Signals, AI Fund positions, Arena and prediction markets."
     }
   ]
 }

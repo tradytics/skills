@@ -1,6 +1,6 @@
 # Signals
 
-Live options flow orders matching [tested flow patterns](https://tradytics.com/learn/tradytics-signal-patterns), powered by real-time pricing and tracked every five minutes with structured profit targets and time stops.
+Track eight [options flow patterns](https://tradytics.com/learn/tradytics-signal-patterns) from entry through partial exits and time limits. Filter by origin to separate live signals from historical replays. The [AI Fund](https://tradytics.com/docs/fund) selects and sizes a subset of these trades.
 
 ## List signals
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tradytics",
-  "version": "1.0.18",
-  "description": "Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, the AI Trading Arena, and Kalshi/Polymarket odds, from Tradytics.",
+  "version": "1.0.19",
+  "description": "Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, Signals, AI Fund positions, Arena and prediction markets.",
   "author": {
     "name": "Tradytics",
     "email": "hello@tradytics.com",
