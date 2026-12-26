@@ -1,12 +1,12 @@
 # Options flow
 
-Live and historical smart-aggregated [options flow](https://tradytics.com/learn/what-is-options-flow): multi-fill sweeps and splits ($25K+) stitched across US options exchanges, cumulative [Market Net Flow](https://tradytics.com/learn/what-is-net-options-flow) and ticker Net Flow, plus summaries by time, symbol, strike and unusual contract.
+Live and historical [options flow](https://tradytics.com/learn/what-is-options-flow): multi-fill sweeps and splits ($25K+) on every plan plus blocks and single-leg prints with live OPRA pricing on OPRA-signed Plus, Pro and Enterprise plans, cumulative [Market Net Flow](https://tradytics.com/learn/what-is-net-options-flow) and ticker Net Flow, plus summaries by time, symbol, strike and unusual contract.
 
 ## Options flow
 
 `GET /options/flow` (scope `options`, cursor-paged)
 
-Live and historical smart-aggregated [options flow](https://tradytics.com/learn/tradytics-clean-options-flow) (multi-fill sweeps and splits), newest first. Defaults to the live session on paid plans and x402, or the previous completed session (delayed) on Free; pass `date` for a single session, `from`/`to` for a range, or `since` on paid plans to poll live orders oldest first.
+Live and historical [options flow](https://tradytics.com/learn/tradytics-clean-options-flow) (sweeps, splits, blocks and single-leg prints on OPRA-signed Plus, Pro and Enterprise; smart-aggregated sweeps and splits on derived tiers), newest first. Defaults to the live session on paid plans and x402, or the previous completed session (delayed) on Free; pass `date` for a single session, `from`/`to` for a range, or `since` on paid plans to poll live orders oldest first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 | `to` | query | string | End: `YYYY-MM-DD` or an RFC 3339 time. Default now. |
 | `since` | query | integer | Only orders after this `id`, oldest first. |
 | `type` | query | string | `call` or `put`. |
-| `kind` | query | string | `sweep` or `split`. |
+| `kind` | query | string | `sweep`, `split`, `block` or `single` (`block` and `single` require Plus, Pro or Enterprise with the OPRA agreement). |
 | `side` | query | string | `bought`, `sold` or `mid`. |
 | `min_premium` | query | integer | Minimum premium, USD. Default `0`. |
 | `expiry` | query | string | One expiry, `YYYY-MM-DD`. |
@@ -38,16 +38,16 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 | `dte` | integer | Calendar days to expiry from the session. |
 | `otm_pct` | number | Percent out of the money (negative is in the money; exact on Pro, Enterprise and indices, rounded to 0.5% on derived tiers). |
 | `spot` | number | Underlying price at execution (Pro and Enterprise for stocks/ETFs; all plans for indices). |
-| `size` | integer | Total aggregated contracts across the sweep or split. |
+| `size` | integer | Total contracts in the order (aggregated across fills for sweeps and splits). |
 | `price` | number | Execution price per contract (Plus, Pro and Enterprise). |
 | `bid` | number | OPRA bid price at execution (Plus, Pro and Enterprise). |
 | `ask` | number | OPRA ask price at execution (Plus, Pro and Enterprise). |
 | `mid_price` | number | Contract midpoint price at execution. |
-| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) in USD (execution notional on Plus, Pro and Enterprise; midpoint notional on derived tiers). |
+| `premium_usd` | integer | Order [premium](https://tradytics.com/learn/options-premium-vs-contracts) in USD (execution notional on Plus, Pro and Enterprise; midpoint notional on derived tiers). |
 | `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
 | `aggression` | integer | Execution urgency score from `-3` (well below bid) through `0` (midpoint) to `3` (well above ask). |
 | `side_checked` | boolean | `true` once `side` and `aggression` are verified against the market quote at the order's exact time. |
-| `kind` | string | `sweep` (multi-fill execution [across exchanges](https://tradytics.com/learn/sweep-vs-block-vs-split)) or `split` (multi-fill order split on one exchange). |
+| `kind` | string | `sweep` (multi-fill execution [across exchanges](https://tradytics.com/learn/sweep-vs-block-vs-split)), `split` (multi-fill order split on one exchange), `block` (cross or 5,000+ contract print), or `single` (single-leg print). `block` and `single` are included on OPRA-signed Plus, Pro and Enterprise plans. |
 | `condition` | string | `spread`, `complex`, `floor`, `auction`, `iso` or null. |
 | `opening` | boolean | [Size above the open interest](https://tradytics.com/learn/opening-or-closing-options-trade): likely new positions. |
 | `open_interest` | integer | Open interest before the session. |
@@ -61,7 +61,7 @@ Live and historical smart-aggregated [options flow](https://tradytics.com/learn/
 
 `GET /options/flow/{id}` (scope `options`)
 
-One aggregated [options flow order](https://tradytics.com/learn/how-to-read-options-flow) (sweep or split) with intraday contract and symbol flow context plus post-trade next-session and through-expiry performance.
+One [options flow order](https://tradytics.com/learn/how-to-read-options-flow) (`sweep`, `split`, or `block`/`single` on OPRA-signed Plus, Pro and Enterprise) with intraday contract and symbol flow context plus post-trade next-session and through-expiry performance.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -79,16 +79,16 @@ One aggregated [options flow order](https://tradytics.com/learn/how-to-read-opti
 | `dte` | integer | Calendar days to expiry from the session. |
 | `otm_pct` | number | Percent out of the money (negative is in the money; exact on Pro, Enterprise and indices, rounded to 0.5% on derived tiers). |
 | `spot` | number | Underlying price at execution (Pro and Enterprise for stocks/ETFs; all plans for indices). |
-| `size` | integer | Total aggregated contracts across the sweep or split. |
+| `size` | integer | Total contracts in the order (aggregated across fills for sweeps and splits). |
 | `price` | number | Execution price per contract (Plus, Pro and Enterprise). |
 | `bid` | number | OPRA bid price at execution (Plus, Pro and Enterprise). |
 | `ask` | number | OPRA ask price at execution (Plus, Pro and Enterprise). |
 | `mid_price` | number | Contract midpoint price at execution. |
-| `premium_usd` | integer | Aggregated [premium](https://tradytics.com/learn/options-premium-vs-contracts) in USD (execution notional on Plus, Pro and Enterprise; midpoint notional on derived tiers). |
+| `premium_usd` | integer | Order [premium](https://tradytics.com/learn/options-premium-vs-contracts) in USD (execution notional on Plus, Pro and Enterprise; midpoint notional on derived tiers). |
 | `side` | string | The [inferred trade side](https://tradytics.com/learn/how-to-tell-if-options-were-bought-or-sold): `bought` (`aggression` above 0), `sold` (below 0) or `mid`. |
 | `aggression` | integer | Execution urgency score from `-3` (well below bid) through `0` (midpoint) to `3` (well above ask). |
 | `side_checked` | boolean | `true` once `side` and `aggression` are verified against the market quote at the order's exact time. |
-| `kind` | string | `sweep` (multi-fill execution [across exchanges](https://tradytics.com/learn/sweep-vs-block-vs-split)) or `split` (multi-fill order split on one exchange). |
+| `kind` | string | `sweep` (multi-fill execution [across exchanges](https://tradytics.com/learn/sweep-vs-block-vs-split)), `split` (multi-fill order split on one exchange), `block` (cross or 5,000+ contract print), or `single` (single-leg print). `block` and `single` are included on OPRA-signed Plus, Pro and Enterprise plans. |
 | `condition` | string | `spread`, `complex`, `floor`, `auction`, `iso` or null. |
 | `opening` | boolean | [Size above the open interest](https://tradytics.com/learn/opening-or-closing-options-trade): likely new positions. |
 | `open_interest` | integer | Open interest before the session. |

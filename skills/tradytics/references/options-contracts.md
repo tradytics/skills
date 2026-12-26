@@ -1,6 +1,6 @@
 # Options contracts
 
-Live OPRA option chains and single-contract snapshots (Pro and Enterprise), listed expirations, the market-wide contract screener with [greeks](https://tradytics.com/learn/options-greeks-explained), IV and OPRA pricing (Plus, Pro and Enterprise), and [open interest](https://tradytics.com/learn/what-is-open-interest) by strike or expiry.
+Live OPRA option chains, single-contract snapshots and historical OHLCV contract bars (Pro and Enterprise), listed expirations, the market-wide contract screener with [greeks](https://tradytics.com/learn/options-greeks-explained), IV and OPRA pricing (Plus, Pro and Enterprise), and [open interest](https://tradytics.com/learn/what-is-open-interest) by strike or expiry.
 
 ## Option chain
 
@@ -167,6 +167,32 @@ One option contract snapshot with live OPRA bid/ask quote, last trade, session O
 | `vega` | number | Option vega per volatility point at quote time. |
 | `break_even_price` | number | Strike plus (call) or minus (put) the mid. |
 | `updated_at` | string | Time of the quote, UTC. |
+
+## Contract bars
+
+`GET /options/contracts/{contract}/bars` (scope `options`, cursor-paged)
+
+[OHLCV bars](https://tradytics.com/learn/options-market-data-api) with VWAP for one option contract, oldest first (Pro and Enterprise after signing the OPRA agreement). Without `from`: 5 days of `1m`, 10 of `5m`, 20 of `15m`, 60 of `1h`, or a year of `1d`.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `contract` | path | string | OCC symbol, e.g. `SPY271217C00750000` (`O:` prefix optional). Required. |
+| `timeframe` | query | string | `1m`, `5m`, `15m`, `1h` or `1d`. Default `1d`. |
+| `from` | query | string | Earliest bar, `YYYY-MM-DD` or an RFC 3339 time. |
+| `to` | query | string | Latest bar, `YYYY-MM-DD` or an RFC 3339 time. Default now. |
+| `limit` | query | integer | Rows per page, up to 5000. Default `500`. |
+| `cursor` | query | string | `next_cursor` from the previous page. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `time` | string | Bar start, UTC; daily bars carry the session date at 00:00 UTC. |
+| `open` | number | Opening contract price. |
+| `high` | number | High contract price. |
+| `low` | number | Low contract price. |
+| `close` | number | Closing contract price. |
+| `volume` | integer | Contracts traded in the bar. |
+| `vwap` | number | Volume-weighted average price. |
+| `trades` | integer | Trades in the bar. |
 
 ## Open interest
 

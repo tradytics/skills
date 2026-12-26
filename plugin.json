@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "tradytics",
-  "version": "1.0.20",
+  "version": "1.0.21",
   "description": "Live stock quotes, OHLCV bars, OPRA option chains, options flow, ranked dark pool prints, flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, Signals, AI Fund positions, Arena and prediction markets.",
   "author": {
     "name": "Tradytics",
