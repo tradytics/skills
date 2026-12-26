@@ -1,4 +1,4 @@
-# Crowd
+# Retail intelligence
 
 Live brokerage-verified positioning, top verified traders, single-trader books and trade activity from funded Tradytics accounts, split by all verified traders and profitable traders.
 

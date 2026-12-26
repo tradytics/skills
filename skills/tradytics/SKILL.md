@@ -1,6 +1,6 @@
 ---
 name: tradytics
-description: "Research markets with Tradytics through its hosted MCP connector: live FMV stock quotes, split-adjusted OHLCV bars and full-market snapshots (Pro and Enterprise), live OPRA option chains and contracts (Pro and Enterprise), smart-aggregated options flow (with live OPRA pricing on Plus, Pro and Enterprise), dealer positioning (gamma, delta, vanna, charm, vega, gamma profiles, 0DTE gamma and multi-session shifts), aggregated dark pool flow, levels and daily rankings, options contract screening and open interest, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, company KPIs, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, earnings and economic calendars, news, stock screening, Signals, AI Fund positions, Arena stock trades by model, Kalshi/Polymarket finance odds, and your signed-in Tradytics account."
+description: "Research markets with Tradytics through its hosted MCP connector: live FMV stock quotes, split-adjusted OHLCV bars and full-market snapshots (Pro and Enterprise), live OPRA option chains and contracts (Pro and Enterprise), smart-aggregated options flow (with live OPRA pricing on Plus, Pro and Enterprise), dealer positioning (gamma, delta, vanna, charm, vega, gamma profiles, 0DTE gamma and multi-session shifts), dark pool prints (ranked against each stock's rolling 12 months, with saved bid/ask on Pro and Enterprise), aggregated block flow, levels, reversals and daily rankings, options contract screening and open interest, implied volatility, 24/7 stock perpetuals, brokerage-verified Crowd positioning, stock technicals, short interest, headline indices, breadth, sectors, fundamentals, company KPIs, SEC filings, insider, institutional, Congress trades and tracked copy portfolios, earnings and economic calendars, news, stock screening, Signals, AI Fund positions, Arena stock trades by model, Kalshi/Polymarket finance odds, and your signed-in Tradytics account."
 ---
 
 # Tradytics
@@ -19,7 +19,7 @@ Use the Tradytics MCP connector's tools for requests in scope. Follow the user's
 - For options activity, use `get_options_flow` for smart-aggregated multi-fill sweeps and splits, `get_flow_summary` for net flow, timelines, leaders, strikes, and unusual contracts, `get_option_contracts` for live OPRA option chains, single-contract snapshots, contract screening, and expirations, `get_dealer_positioning` for gamma, delta, vanna, charm, vega, walls, gamma flip, 0DTE, and multi-session shifts, and `get_volatility` for IV, skew, and expected moves.
 - For cumulative options flow, use `get_flow_summary` with view=net. Use `get_zero_dte` for same-day gamma and `get_dealer_positioning` for exposure profiles and changes.
 - Use `get_market` with view=channels for stream discovery. Use `get_flat_files` for Parquet datasets and partitions. Request a temporary file link only when the user asks for it.
-- For dark pool activity, use `get_dark_pool` with the requested symbol, dates, and view (`flow`, `levels`, `reversals`, or `daily`).
+- For dark pool activity, use `get_dark_pool` with the requested symbol, dates, and view (`prints`, `flow`, `levels`, `reversals`, or `daily`).
 - For 24/7 stock perpetuals, use `get_perp_markets`, `get_perp_prints`, `get_perp_positioning`, `get_perp_wallets`.
 - For brokerage-verified trader positioning, use `get_crowd`.
 - For live stock quotes, OHLCV bars, full-market snapshots, technicals, short interest, headline indices, breadth, sectors, calendars, news, market insights, and stock screening, use `get_quotes`, `get_price_bars`, `get_stock_snapshot`, `get_stock_data`, `get_market`, `get_calendar`, `get_news`, `get_insights`, `screen_stocks`, `get_screener_fields`.
@@ -51,10 +51,10 @@ Read a reference file below when you need detailed field definitions, filter val
 | Dealer positioning | [options-positioning](references/options-positioning.md) |
 | Dark pool | [darkpool](references/darkpool.md) |
 | Stock perpetuals | [perps](references/perps.md) |
+| Arena | [arena](references/arena.md) |
 | Signals | [signals](references/signals.md) |
 | AI Fund | [fund](references/fund.md) |
-| Arena | [arena](references/arena.md) |
-| Crowd | [crowd](references/crowd.md) |
+| Retail intelligence | [crowd](references/crowd.md) |
 | Congress | [congress](references/congress.md) |
 | Hedge funds | [hedge-funds](references/hedge-funds.md) |
 | Insiders | [insiders](references/insiders.md) |

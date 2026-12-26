@@ -1,6 +1,6 @@
 # Tradytics for Claude
 
-Live stock quotes, OHLCV bars, OPRA option chains, options flow, dark pool flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, Signals, AI Fund positions, Arena and prediction markets. Connects Claude to the hosted Tradytics MCP server with OAuth sign-in and a market-research skill.
+Live stock quotes, OHLCV bars, OPRA option chains, options flow, ranked dark pool prints, flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, Signals, AI Fund positions, Arena and prediction markets. Connects Claude to the hosted Tradytics MCP server with OAuth sign-in and a market-research skill.
 
 ## Notice
 
@@ -19,7 +19,7 @@ In Claude, add **Tradytics** from the plugin directory. In Claude Code:
 
 ## Use it
 
-Ask in plain words: what today's options flow says about NVDA, where SPY's gamma walls and flip sit, the intraday dark pool flow and key levels in AAPL, who reports earnings this week, or what tracked hedge funds and verified Crowd traders are positioned in. Claude answers from the Tradytics MCP connector's tools.
+Ask in plain words: what today's options flow says about NVDA, where SPY's gamma walls and flip sit, the largest dark pool prints and key levels in AAPL, who reports earnings this week, or what tracked hedge funds and verified Crowd traders are positioned in. Claude answers from the Tradytics MCP connector's tools.
 
 | Piece | What it does |
 | --- | --- |

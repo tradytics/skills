@@ -1,6 +1,44 @@
 # Dark pool
 
-Live and historical [dark pool block flow](https://tradytics.com/learn/block-trades-vs-dark-pool-prints) aggregated in intraday intervals with buy-side and sell-side pressure and per-venue totals, alongside institutional [price levels](https://tradytics.com/learn/what-are-dark-pool-levels), SPY and QQQ reversals, and 12-month ranked daily summaries.
+Live and historical [dark pool and exchange block prints](https://tradytics.com/learn/what-are-dark-pool-prints) ranked against each stock's rolling 12 months (with saved bid and ask quotes on Pro and Enterprise), intraday aggregated [block flow](https://tradytics.com/learn/block-trades-vs-dark-pool-prints), institutional [price levels](https://tradytics.com/learn/what-are-dark-pool-levels), SPY and QQQ reversals, and 12-month ranked daily summaries.
+
+## Dark pool prints
+
+`GET /darkpool/prints` (scope `darkpool`, cursor-paged)
+
+[Off-exchange block prints](https://tradytics.com/learn/what-are-dark-pool-prints), newest or largest first. Use `venue=exchange` for exchange blocks or `venue=all` for both. Opening and closing auction requests default to exchange venues. Defaults to the live session on paid plans and x402, or the previous completed session (delayed) on Free. Saved `bid` and `ask` quotes are included on Pro and Enterprise (`filled` is returned on all plans). Pass `since` on paid plans or x402 to poll the live session as prints arrive.
+
+| Param | In | Type | Description |
+| --- | --- | --- | --- |
+| `symbol` | query | string | Tickers, comma separated. Default all. |
+| `date` | query | string | One session, `YYYY-MM-DD`. |
+| `from` | query | string | Start: `YYYY-MM-DD` or an RFC 3339 time. |
+| `to` | query | string | End: `YYYY-MM-DD` or an RFC 3339 time. Default now. |
+| `since` | query | integer | Only prints that arrived after the one with this `id`, as they arrived (paid plans and x402). |
+| `min_notional` | query | integer | Minimum notional, USD. Default `0`. |
+| `kind` | query | string | `trade`, `close` or `open` (the auctions). |
+| `venue` | query | string | `dark_pool`, `exchange` or `all`. Defaults to `dark_pool`, or `exchange` for `kind=open` and `kind=close`. |
+| `max_rank` | query | integer | Only prints ranked this high or better in the stock's rolling 12 months. |
+| `sort` | query | string | `time` or `notional`. Default `time`. |
+| `limit` | query | integer | Rows per page, up to 1000. Default `100`. |
+| `cursor` | query | string | `next_cursor` from the previous page. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | integer | Print id, stable across live and archive: the session, the ticker and the tape's sequence number. Unique; pages run by time, then id. |
+| `time` | string | When it printed, UTC. |
+| `symbol` | string | Ticker. |
+| `price` | number | Print price. |
+| `size` | integer | Shares. |
+| `notional_usd` | integer | Price times shares, USD. |
+| `venue` | string | `dark_pool` or the exchange (e.g. `nyse`, `nasdaq`, `nyse_arca`, `cboe_bzx`). |
+| `conditions` | array | [Sale conditions](https://tradytics.com/learn/how-to-read-dark-pool-prints): `form_t`, `average_price`, `prior_reference_price`, `contingent`, `qualified_contingent`, `derivatively_priced`, `cross`, `closing`, `intermarket_sweep`, `seller`, `sold_out_of_sequence`, `stock_option`. |
+| `kind` | string | `trade`, `close` or `open`. |
+| `rank` | integer | [Its place by notional](https://tradytics.com/learn/ranked-dark-pool-prints) among the stock's prints of its kind in the rolling 12 months ending on that session (1 is largest). Null before ranking. |
+| `bid` | number | Saved bid at the print (Pro and Enterprise), or null if unavailable. Omitted on Free, Plus, Business, Scale and x402. |
+| `ask` | number | Saved ask at the print (Pro and Enterprise), or null if unavailable. Omitted on Free, Plus, Business, Scale and x402. |
+| `filled` | string | Print price relative to the saved bid and ask: `below_bid`, `near_bid`, `mid`, `near_ask`, `above_ask`, or null if no usable quote was saved. |
+| `meta.rank_status` | string | For the returned page: `ready` if all prints have a rank, `partial` if some do, `unavailable` if none do, or `empty` if no prints match. |
 
 ## Dark pool flow
 

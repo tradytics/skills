@@ -1,6 +1,6 @@
 # Signals
 
-Track eight [options flow patterns](https://tradytics.com/learn/tradytics-signal-patterns) from entry through partial exits and time limits. Filter by origin to separate live signals from historical replays. The [AI Fund](https://tradytics.com/docs/fund) selects and sizes a subset of these trades.
+Track tested [options flow patterns](https://tradytics.com/learn/tradytics-signal-patterns) from entry through partial exits and time limits. Filter by origin to separate live signals from historical replays. The [AI Fund](https://tradytics.com/docs/fund) selects and sizes a subset of these trades.
 
 ## List signals
 
@@ -10,7 +10,7 @@ Track eight [options flow patterns](https://tradytics.com/learn/tradytics-signal
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
-| `source` | query | string | `open-vol-calls`, `morning-flow-calls`, `breadth-washout-calls`, `pre-earnings-calls`, `bear-bounce-puts`, `close-vol-calls`, `close-macro-calls` or `close-bear-puts`. |
+| `source` | query | string | `open-vol-calls`, `morning-flow-calls`, `repeat-flow-calls`, `breadth-washout-calls`, `pre-earnings-calls`, `bear-bounce-puts`, `close-vol-calls`, `close-macro-calls` or `close-bear-puts`. |
 | `symbol` | query | string | One ticker. |
 | `status` | query | string | `open` or `settled`. |
 | `origin` | query | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
@@ -107,7 +107,7 @@ Full [pattern performance record](https://tradytics.com/learn/options-flow-signa
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
-| `source` | query | string | `open-vol-calls`, `morning-flow-calls`, `breadth-washout-calls`, `pre-earnings-calls`, `bear-bounce-puts`, `close-vol-calls`, `close-macro-calls` or `close-bear-puts`. Omit to include every pattern and their combined results. |
+| `source` | query | string | `open-vol-calls`, `morning-flow-calls`, `repeat-flow-calls`, `breadth-washout-calls`, `pre-earnings-calls`, `bear-bounce-puts`, `close-vol-calls`, `close-macro-calls` or `close-bear-puts`. Omit to include every pattern and their combined results. |
 | `window` | query | string | `7d`, `30d`, `90d` or `all`. Default each. |
 | `status` | query | string | `open` or `settled`. Default both. |
 | `origin` | query | string | `live` (published in real time) or `backtest` (historical real-quote replay). |
