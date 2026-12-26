@@ -16,7 +16,7 @@ Use the Tradytics MCP connector's tools for requests in scope. Follow the user's
 ## Tool routing
 
 - Resolve ambiguous company names with `find_symbol`.
-- For options activity, use `get_options_flow` for smart-aggregated multi-fill sweeps and splits, `get_flow_summary` for net flow, timelines, leaders, strikes, and unusual contracts, `get_option_contracts` for live OPRA option chains, single-contract snapshots, contract screening, and expirations, `get_dealer_positioning` for gamma, delta, vanna, charm, vega, walls, gamma flip, 0DTE, and multi-session shifts, and `get_volatility` for IV, skew, and expected moves.
+- For options activity, use `get_options_flow` for options flow (sweeps and splits on all plans; plus blocks, single-leg prints and live OPRA pricing on OPRA-signed Plus, Pro and Enterprise), `get_flow_summary` for net flow, timelines, leaders, strikes, and unusual contracts, `get_option_contracts` for live OPRA option chains, single-contract snapshots, contract OHLCV bars, contract screening, and expirations, `get_dealer_positioning` for gamma, delta, vanna, charm, vega, walls, gamma flip, 0DTE, and multi-session shifts, and `get_volatility` for IV, skew, and expected moves.
 - For cumulative options flow, use `get_flow_summary` with view=net. Use `get_zero_dte` for same-day gamma and `get_dealer_positioning` for exposure profiles and changes.
 - Use `get_market` with view=channels for stream discovery. Use `get_flat_files` for Parquet datasets and partitions. Request a temporary file link only when the user asks for it.
 - For dark pool activity, use `get_dark_pool` with the requested symbol, dates, and view (`prints`, `flow`, `levels`, `reversals`, or `daily`).

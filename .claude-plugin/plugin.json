@@ -1,7 +1,7 @@
 {
   "name": "tradytics",
   "displayName": "Tradytics",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "description": "Live stock quotes, OHLCV bars, OPRA option chains, options flow, ranked dark pool prints, flow and levels, dealer exposure, stock perpetuals, Crowd positioning, fundamentals, SEC filings, tracked hedge fund and Congress portfolios, Signals, AI Fund positions, Arena and prediction markets.",
   "author": {
     "name": "Tradytics",
