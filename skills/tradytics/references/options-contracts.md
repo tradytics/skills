@@ -1,12 +1,12 @@
 # Options contracts
 
-Live OPRA option chains, single-contract snapshots and historical OHLCV contract bars (Pro and Enterprise), listed expirations, the market-wide contract screener with [greeks](https://tradytics.com/learn/options-greeks-explained), IV and OPRA pricing (Plus, Pro and Enterprise), and [open interest](https://tradytics.com/learn/what-is-open-interest) by strike or expiry.
+Live OPRA option chains, single-contract snapshots and historical OHLCV contract bars (OPRA-signed Plus, Pro and Enterprise), listed expirations, the market-wide contract screener with [greeks](https://tradytics.com/learn/options-greeks-explained), IV and OPRA pricing (Plus, Pro and Enterprise), and [open interest](https://tradytics.com/learn/what-is-open-interest) by strike or expiry.
 
 ## Option chain
 
 `GET /options/chain` (scope `options`, cursor-paged)
 
-A symbol's standard option contracts (100 shares) with live OPRA bid/ask quotes, volume, [open interest](https://tradytics.com/learn/what-is-open-interest), IV and Greeks, live or any historical closing session via `date` (Pro and Enterprise). Sorted by expiry, strike, calls first.
+A symbol's standard option contracts (100 shares) with live OPRA bid/ask quotes, volume, [open interest](https://tradytics.com/learn/what-is-open-interest), IV and Greeks, live or any historical closing session via `date` (OPRA-signed Plus, Pro and Enterprise). Sorted by expiry, strike, calls first.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -125,7 +125,7 @@ Option contracts across US stocks, ETFs and indices at the latest close (or `dat
 
 `GET /options/contracts/{contract}` (scope `options`)
 
-One option contract snapshot with live OPRA bid/ask quote, last trade, session OHLCV, open interest, IV and [Greeks](https://tradytics.com/learn/options-greeks-explained) (Pro and Enterprise). Falls back to the saved closing quote outside regular hours.
+One option contract snapshot with live OPRA bid/ask quote, last trade, session OHLCV, open interest, IV and [Greeks](https://tradytics.com/learn/options-greeks-explained) (OPRA-signed Plus, Pro and Enterprise). Falls back to the saved closing quote outside regular hours.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
@@ -172,7 +172,7 @@ One option contract snapshot with live OPRA bid/ask quote, last trade, session O
 
 `GET /options/contracts/{contract}/bars` (scope `options`, cursor-paged)
 
-[OHLCV bars](https://tradytics.com/learn/options-market-data-api) with VWAP for one option contract, oldest first (Pro and Enterprise after signing the OPRA agreement). Without `from`: 5 days of `1m`, 10 of `5m`, 20 of `15m`, 60 of `1h`, or a year of `1d`.
+[OHLCV bars](https://tradytics.com/learn/options-market-data-api) with VWAP for one option contract, oldest first (OPRA-signed Plus, Pro and Enterprise). Without `from`: 5 days of `1m`, 10 of `5m`, 20 of `15m`, 60 of `1h`, or a year of `1d`.
 
 | Param | In | Type | Description |
 | --- | --- | --- | --- |
